@@ -27,3 +27,5 @@ Muse 舊空間改版完成後，由 Muse 執行同步：
 存檔存在瀏覽器 localStorage，**不同網域不互通**：Muse 舊空間的進度不會自動
 出現在 GitHub Pages 版，需在舊版家長頁「匯出備份檔」，再到新版家長頁
 「匯入備份檔」搬移。iOS 主畫面 App 與 Safari 的存檔也分開，同樣用匯出/匯入。
+
+部署觸發：2026-12-21 10:43 Asia/Taipei（Pages Source 已選 GitHub Actions）
