@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <!-- v1175 PWA App 模式：安裝到主畫面後全螢幕開啟、無網址列 -->
 <!-- v1178 強制更新：SW 版本查詢字串＋updateViaCache none＋新版接管自動重載、bfcache 還原重載，避免 iPad App 停在舊快取 -->
-<!-- v1187 首頁強制選年級：選擇層預設開啟；每次開啟／重載／bfcache 還原／回前景都重開兩張年級卡，點卡才進遊戲，不自動恢復上次勇者 -->
+<!-- v1188 首頁強制選年級：選擇層預設開啟；每次開啟／重載／bfcache 還原／回前景都重開兩張年級卡，點卡才進遊戲，不自動恢復上次勇者 -->
 <meta name="theme-color" content="#070b1d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1288,7 +1288,7 @@
   #th-trial-opts button{margin:0!important;min-height:54px}
   #th-trial-opts button:last-child:nth-child(5){grid-column:1/-1;justify-self:center;width:min(50%,520px)!important}
 
-  /* ===== v1187 首頁五卡版面修正：舊寬版 .sel-card width:470px 造成重疊 ===== */
+  /* ===== v1188 首頁五卡版面修正：舊寬版 .sel-card width:470px 造成重疊 ===== */
   #select-overlay{padding:10px 14px;gap:6px;overflow-x:hidden}
   #select-overlay h2{font-size:clamp(34px,4.6vw,52px);line-height:1.15}
   #select-overlay .sel-sub{font-size:14px;line-height:1.45}
@@ -1470,7 +1470,7 @@
   #btn-install-now{display:none;width:100%;margin:8px 0 2px;font-size:18px;padding:14px 22px}
   #btn-install-now.show{display:block}
 
-  /* ===== v1187 動畫走路＋戰鬥面對面＋中央5秒招式電影 ===== */
+  /* ===== v1188 動畫走路＋戰鬥面對面＋中央5秒招式電影 ===== */
   .battle-stage::before,.battle-stage::after{content:"";position:absolute;bottom:4%;width:34%;height:9%;z-index:1;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 68%);pointer-events:none}
   .battle-stage::before{left:5%}.battle-stage::after{right:5%}
   .battle-stage.idle #b-hero-img{animation:faceoffHero 1.65s ease-in-out infinite}
@@ -1506,7 +1506,7 @@
   .cinema-skip{position:absolute;right:18px;bottom:11%;z-index:9;font-weight:900;color:#dbe7ff;background:rgba(8,12,34,.72);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 14px}
   #skill-cinema.shake{animation:shakeBigA .65s ease-out}
 
-  /* ===== v1187 星塵終焉斬必殺影片：全螢幕 cover 覆蓋 ===== */
+  /* ===== v1188 星塵終焉斬必殺影片：全螢幕 cover 覆蓋 ===== */
   #ult-video{position:fixed;inset:0;z-index:10001;display:none;overflow:hidden;background:#01020a;cursor:pointer;color:#fff}
   #ult-video.show{display:block}
   #ult-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
@@ -1567,7 +1567,7 @@
       <button class="hud-btn" id="mode-touch" type="button">平板模式</button>
       <button class="hud-btn" id="mode-pc" type="button">電腦模式</button>
       <button class="hud-btn install-entry" id="btn-install" type="button">📲 安裝 App（無網址列）</button>
-      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1187，不刪存檔）</button>
+      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1188，不刪存檔）</button>
     </div>
     <h3>試玩目標</h3>
   <nav id="quests" aria-label="雛形試玩目標">
@@ -1941,7 +1941,7 @@
 </div>
 
 
-<!-- v1187 中央5秒招式電影：技能／必殺／變身共用，可點跳過 -->
+<!-- v1188 中央5秒招式電影：技能／必殺／變身共用，可點跳過 -->
 <div id="skill-cinema" aria-hidden="true">
   <div class="cinema-pillar"></div>
   <img class="cinema-mon" id="cinema-mon" alt="">
@@ -1953,7 +1953,7 @@
 </div>
 
 
-<!-- v1187 星塵終焉斬必殺影片：全螢幕 cover、招式名疊字、點跳過 -->
+<!-- v1188 星塵終焉斬必殺影片：全螢幕 cover、招式名疊字、點跳過 -->
 <div id="ult-video" aria-hidden="true">
   <video id="ult-video-el" src="assets/ult-stardust.mp4" preload="auto" muted playsinline webkit-playsinline></video>
   <div class="ult-video-name" id="ult-video-name">星塵終焉斬</div>
@@ -2060,11 +2060,11 @@
       <span class="sel-go">用小學六年級勇者出發</span>
     </button>
   </div>
-  <p class="build-version" id="build-version-sel">版本 v1187（Kling 走路動畫＋五勇者＋家長 PIN 鎖）</p>
-  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1187，不刪存檔）</button>
+  <p class="build-version" id="build-version-sel">版本 v1188（Kling 走路動畫＋五勇者＋家長 PIN 鎖）</p>
+  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1188，不刪存檔）</button>
 </div>
 <script>
-/* v1187 首頁守護：不依賴主程式初始化。iOS App 還原舊 DOM、主程式錯誤或
+/* v1188 首頁守護：不依賴主程式初始化。iOS App 還原舊 DOM、主程式錯誤或
    其他面板蓋住時，只要使用者還沒點年級卡，就把選年級層拉回最上層。 */
 window.__HOME_CHOSEN=false;
 (function(){
@@ -3709,7 +3709,7 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1187"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1188"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
 var GRADES=["g2","g3","g4","g5","g6"];
 var GRADE_NUM={g2:2,g3:3,g4:4,g5:5,g6:6};
@@ -3717,20 +3717,20 @@ var SAVE_KEY={g2:"xiao-si-rpg-save-grade2-v1",g3:"xiao-si-rpg-save-grade3-v1",g4
 var GRADE_NAME={g2:"小學二年級勇者",g3:"小學三年級勇者",g4:"小學四年級勇者",g5:"小學五年級勇者",g6:"小學六年級勇者"};
 var GRADE_LABEL={g2:"小學二年級",g3:"小學三年級",g4:"小學四年級",g5:"小學五年級",g6:"小學六年級"};
 var GRADE_TITLE={g2:"星芽劍士",g3:"風語遊俠",g4:"雷光騎士",g5:"星核法劍士",g6:"星塵王者"};
-/* v1187 三／五／六年級分級補充題：自製模板題，五選項；與既有題庫合併抽題。
+/* v1188 三／五／六年級分級補充題：自製模板題，五選項；與既有題庫合併抽題。
    二年級英文仍只出華盛頓文法範圍；三至六年級逐步加入台灣小學常見句型與詞彙。 */
 function genGradeQ(id,subj,tag,q,ans,wrong,exp,grade,diff){
   var opts=[ans].concat(wrong).slice(0,5),rot=0;
   for(var i=0;i<id.length;i++)rot+=id.charCodeAt(i);
   rot%=5;opts=opts.slice(rot).concat(opts.slice(0,rot));
-  return {id:id,subj:subj,tag:tag,source:"v1187年級分級自製",q:q,options:opts,answer:ans,
+  return {id:id,subj:subj,tag:tag,source:"v1188年級分級自製",q:q,options:opts,answer:ans,
     hint:"先找關鍵字，再逐一排除。",explainHTML:"答案："+ans+"。"+exp,grade:grade,
     difficulty:diff||3,diff:(diff>=4?"challenge":undefined),level:"g"+grade};
 }
 function numWrong(v){return [v+1,v-1,v+10,Math.max(0,v-10)].map(String)}
 function makeSupplementBank(n){
   var out=[],i,a,b,c,v;
-  function add(subj,tag,q,ans,wrong,exp,diff){out.push(genGradeQ("v1187g"+n+"-"+subj+"-"+out.length,subj,tag,q,String(ans),wrong.map(String),exp,n,diff||3));}
+  function add(subj,tag,q,ans,wrong,exp,diff){out.push(genGradeQ("v1188g"+n+"-"+subj+"-"+out.length,subj,tag,q,String(ans),wrong.map(String),exp,n,diff||3));}
   if(n===3){
     for(i=0;i<6;i++){a=236+i*37;b=148+i*29;v=a+b;add("math","數學・三位數加法",a+"＋"+b+"＝？",v,numWrong(v),"個位、十位、百位依序相加並進位。",3);}
     for(i=0;i<5;i++){a=18+i*7;b=4+(i%4);v=a*b;add("math","數學・兩位數乘一位數",a+"×"+b+"＝？",v,numWrong(v),"把兩位數拆成十位與個位分別乘。",3);}
@@ -5696,7 +5696,7 @@ function openSelect(){
   var ov=$("select-overlay");ov.classList.add("open");ov.style.display="flex";ov.style.zIndex="9999";
   modalOpen=true;try{stopAllMovement();}catch(e){}
 }
-/* v1187 首頁強制選年級：每次開啟／重載／bfcache 還原／回前景都先回首頁。
+/* v1188 首頁強制選年級：每次開啟／重載／bfcache 還原／回前景都先回首頁。
    根因：iOS App 從 bfcache／背景還原時，DOM 停在「選擇層已關閉＋上次勇者」
    的狀態，舊版只在 SW 可用時 pageshow 查更新、visibility 只查更新，
    沒有重開選擇層，所以 PIN 在、首頁年級卡卻不見。
@@ -6217,7 +6217,7 @@ function weaponIconImage(it){
   }
   return WEAPON_IMG_CACHE[it.id];
 }
-/* v1187 多幀動畫感走路：預留 Kling walking sprite frames 接口。
+/* v1188 多幀動畫感走路：預留 Kling walking sprite frames 接口。
    之後把走路影片抽幀圖依序放進 window.WALK_SPRITE_FRAMES（Image 或圖片網址），
    地圖會自動逐幀播放；目前無幀時用同一張 Kling 圖分層裁切：
    頭/髮延遲、軀幹重心、左右腿反相擺動、圍巾披風拖尾、殘影與腳步塵土，
@@ -6337,7 +6337,7 @@ function drawMapHero(t){
     ctx.translate(P.x+(P.moving&&!reducedMotion?step*3.2:0),P.y+42-bob);
     ctx.rotate(P.moving&&!reducedMotion?P.dir*.055+step*.045:Math.sin(t*2.4)*0.012);
     ctx.scale(P.dir,1);
-    drawMapHeroPortrait(img,0,0,w,h); /* v1187 分層肢體擺動走路，影子與腳步特效保留 */
+    drawMapHeroPortrait(img,0,0,w,h); /* v1188 分層肢體擺動走路，影子與腳步特效保留 */
     ctx.restore();
   }else{
     drawHeroFallback(ctx,P.x,P.y-bob,5.6,P.dir<0,false,P.moving,P.walkT);
@@ -6888,7 +6888,7 @@ $("btn-install-now").addEventListener("click",async function(){
   syncInstallUI();
 });
 syncInstallUI();
-/* 離線快取＋強制更新（v1187，與 App 版同規格的適用部分）：
+/* 離線快取＋強制更新（v1188，與 App 版同規格的適用部分）：
    先試著接管整個遊戲（根目錄部署時可行）；公開分享環境只提供 assets/
    檔案、作用範圍被限制時，退回只快取主要圖片並如實顯示狀態。
    強制更新：SW 網址帶版本查詢字串、updateViaCache:"none" 不吃 HTTP
@@ -6896,7 +6896,7 @@ syncInstallUI();
    新版安裝完成就叫它立刻接管（SKIP_WAITING），接管後自動重載一次，
    避免 iPad App 還原舊快取、停在沒有選年級／PIN 的舊畫面。
    重載有防迴圈保護（同版本 15 秒內只重載一次），存檔 key 不變。 */
-var APP_UPDATE={swUrl:"sw.js?v=v1187",version:"v1187",reg:null,
+var APP_UPDATE={swUrl:"sw.js?v=v1188",version:"v1188",reg:null,
   hadController:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
   reloading:false};
 function appUpdateReloadOnce(reason){
@@ -6963,7 +6963,7 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
 }else{
   pwaSwState="unsupported";syncInstallUI();
 }
-/* v1187 手動強制更新：只清 Cache Storage + 解除 SW，不動 localStorage/IndexedDB 存檔 */
+/* v1188 手動強制更新：只清 Cache Storage + 解除 SW，不動 localStorage/IndexedDB 存檔 */
 function forceAppUpdate(){
   try{if(typeof saveReady!=="undefined"&&saveReady&&typeof saveGame==="function")saveGame();}catch(e){}
   var jobs=[];
@@ -8124,7 +8124,7 @@ $("item-detail-overlay").addEventListener("click",function(e){
 });
 /* 面板一致關閉：右上角固定「×」＋Esc 關最上層面板。
    背包關閉回到來源（商店／戰鬥／野外）；書庫關閉回到題目或野外；
-   戰鬥中不設 Esc 關閉（避免誤觸離場），選年級畫面 Esc 不關閉（v1187 必須點卡）。 */
+   戰鬥中不設 Esc 關閉（避免誤觸離場），選年級畫面 Esc 不關閉（v1188 必須點卡）。 */
 function closeGuidePanel(){
   $("guide-overlay").classList.remove("open");
   modalOpen=false;stopAllMovement();
@@ -8150,7 +8150,7 @@ window.addEventListener("keydown",function(e){
   if($("forge-overlay").classList.contains("open")){closeOverlay("forge-overlay");return;}
   if($("shop-overlay").classList.contains("open")){closeOverlay("shop-overlay");return;}
   if($("secret-overlay").classList.contains("open")){closeOverlay("secret-overlay");return;}
-  /* v1187：選擇年級層不接受 Esc 關閉——每次開啟／回前景必須點年級卡才進遊戲，
+  /* v1188：選擇年級層不接受 Esc 關閉——每次開啟／回前景必須點年級卡才進遊戲，
      不得用 Esc 繞過、直接恢復上次勇者。 */
 });
 $("btn-battle-bag").addEventListener("click",function(){
@@ -10281,7 +10281,7 @@ function unitSectionHtml(data){
       +SUBJECT_LABEL[subj]+"單元</summary>"+rows+"</details>";
   });
   html+='<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇＋v1177家長PIN鎖與Kling正常人物＋v1178強制更新＋v1187首頁強制選年級）</button></div>'
+    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇＋v1177家長PIN鎖與Kling正常人物＋v1178強制更新＋v1188首頁強制選年級）</button></div>'
     +'<div id="selftest-result"></div></div>';
   return html;
 }
@@ -11095,7 +11095,7 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1187",
+    &&BUILD_VERSION==="v1188",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
@@ -11113,7 +11113,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1187",
+    &&BUILD_VERSION==="v1188",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -11122,7 +11122,7 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1187",
+    &&BUILD_VERSION==="v1188",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
   check("年級選擇說明（v1176）",
@@ -11135,7 +11135,7 @@ function runSelfTests(){
     &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
     &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
     &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
-    &&BUILD_VERSION==="v1187",
+    &&BUILD_VERSION==="v1188",
     "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
     +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
@@ -11229,7 +11229,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1187",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1188",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -11309,7 +11309,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1187",
+    &&BUILD_VERSION==="v1188",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -11413,7 +11413,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1187",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1188",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -11499,7 +11499,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1187",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1188",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11618,7 +11618,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1187",
+    &&BUILD_VERSION==="v1188",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11635,7 +11635,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1187",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1188",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -11909,7 +11909,7 @@ function runSelfTests(){
       parentUnlockUntil=Date.now()-1;sessionOk=sessionOk&&!parentUnlocked();
       parentUnlockUntil=savedUntil;refreshParentBtnLabel();
       pinOk=shaOk&&noPlain&&firstOk&&coolOk&&changeOk&&backupNoPin
-        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1187";
+        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1188";
       pinDetail="SHA-256向量"+(shaOk?"對":"錯")
         +"；首次設定加鹽雜湊不存明文"+(noPlain?"✓":"✗")
         +"、正確PIN解鎖/錯誤拒絕"+(firstOk?"✓":"✗")
@@ -11953,18 +11953,18 @@ function runSelfTests(){
         &&/經驗 \d+\/100/.test($("sel-g4-save").textContent)
         &&/金幣 \d+/.test($("sel-g4-save").textContent);
       lockParent();
-      updOk=BUILD_VERSION==="v1187"
+      updOk=BUILD_VERSION==="v1188"
         &&typeof APP_UPDATE!=="undefined"
-        &&APP_UPDATE.version==="v1187"
-        &&APP_UPDATE.swUrl==="sw.js?v=v1187"
+        &&APP_UPDATE.version==="v1188"
+        &&APP_UPDATE.swUrl==="sw.js?v=v1188"
         &&typeof checkForAppUpdate==="function"
         &&typeof appUpdateReloadOnce==="function"
         &&typeof forceHomeSelect==="function"
         &&selOpen&&sumOk&&!parentUnlocked();
-      updDetail="版本v1187＋SW版本查詢字串/updateViaCache none/前景與bfcache檢查新版、新版接管自動重載（防迴圈）"
+      updDetail="版本v1188＋SW版本查詢字串/updateViaCache none/前景與bfcache檢查新版、新版接管自動重載（防迴圈）"
         +(updOk?"✓":"✗")+"；首頁兩張年級卡＋本機存檔Lv/經驗/金幣摘要、pageshow/回前景強制重開選擇層、家長頁上鎖需PIN";
     }catch(e){updDetail="例外："+(e&&e.message||e);}
-    check("強制更新＋首頁強制選年級（v1187）",updOk,updDetail);
+    check("強制更新＋首頁強制選年級（v1188）",updOk,updDetail);
   })();
   return results;
 }
@@ -13005,7 +13005,7 @@ function playMonsterAttack(hurt,done,hit){
 }
 /* 必殺：特寫 650ms＋衝刺 200ms＋命中 550ms，總長約 1.4 秒（≤1.5 秒）
    3 招分色分軌跡：裂天斬＝青色斜斬光柱、千刃嵐＝紫色光刃雨、龍息破＝蒼焰橫掃 */
-/* v1187 中央5秒招式電影：暗場→人物衝入→招式名→光柱/斬擊/粒子→怪物受擊→回戰鬥。
+/* v1188 中央5秒招式電影：暗場→人物衝入→招式名→光柱/斬擊/粒子→怪物受擊→回戰鬥。
    點一下跳過；reducedMotion 縮短；done 只呼叫一次，答題流程不卡死。 */
 var SKILL_CINEMA_STATE=null;
 function playSkillCinema(opts,done){
@@ -13058,7 +13058,7 @@ function playSkillCinema(opts,done){
 }
 window.playSkillCinema=playSkillCinema;
 
-/* v1187 技能影片播放（必殺星塵終焉斬／星語星河詠唱共用全螢幕覆蓋）：
+/* v1188 技能影片播放（必殺星塵終焉斬／星語星河詠唱共用全螢幕覆蓋）：
    播完／點跳過／逾時／播放失敗都只呼叫一次 done，失敗退回中央招式電影，結算不卡。 */
 var ULT_VIDEO_STATE=null;
 function playSkillVideo(cfg,done){
@@ -13112,6 +13112,13 @@ function playStarwordVideo(sub,done){
     img:"assets/img-4abaea21e657.webp"},done);
 }
 window.playStarwordVideo=playStarwordVideo;
+function playLionIntroVideo(def,done){
+  playSkillVideo({src:"assets/boss-lion-intro.mp4",name:"星焰獅王",
+    sub:(def&&def.attr?def.attr:"精英首領")+"・Lv"+(def?effMonsterLv(def):7)+" 登場！",
+    color:"#ff8a3c",pos:"center center",
+    img:def?def.img:"assets/img-859957c7ea0e.webp"},done);
+}
+window.playLionIntroVideo=playLionIntroVideo;
 function playUlt(skill,dmg,done,plan){
   setIdle(false);
   if(B){B.animating=true;updateAwakenBtn();}
@@ -13733,9 +13740,7 @@ function startBattle(monsterId){
   $("btn-battle-info").setAttribute("aria-expanded","false");
   updateBattleBars();updateAwakenBtn();
   nextQuestion(true);
-  playTransition(def,function(){
-    $("battle-overlay").classList.add("open");
-  },function(){
+  var enterBattle=function(){
     showSkillBanner(def.name+"出現！");
     B.lock=false;updatePeekBtn();updateAwakenBtn();updateRollBtn();updateConfirmBtn();updateStatusIcons();updateIntent();
     if(B.pendingTeach)showMechTeach(B.pendingTeach);
@@ -13748,6 +13753,14 @@ function startBattle(monsterId){
       updateUltNote();
       updateActionBar(false);
     }
+  };
+  playTransition(def,function(){
+    $("battle-overlay").classList.add("open");
+  },function(){
+    /* v1188 星焰獅王登場影片：全螢幕播放，播完／點跳過／逾時才解鎖進戰鬥，結算不卡 */
+    if(monsterId==="lion"&&typeof window.playLionIntroVideo==="function"){
+      window.playLionIntroVideo(def,enterBattle);
+    }else enterBattle();
   });
 }
 /* ===== 戰鬥畫面（輪 3b）：狀態圖示／意圖／底部固定列／兩步驟作答／戰鬥秘笈 ===== */
@@ -20365,8 +20378,8 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
         monImg.classList.toggle("th-mon-boss", !!monDef.boss);
         monImg.classList.toggle("th-mon-elite", !!monDef.elite && !monDef.boss);
       }
-      if (monDef && (monDef.boss || id === "lion" || id === "mirrorhero"))
-        showBossCutin(monDef);
+      if (monDef && ((monDef.boss && id !== "lion") || id === "mirrorhero"))
+        showBossCutin(monDef); /* 獅王改全螢幕登場影片，不疊舊靜態特寫 */
     };
     const origNext = win2.nextQuestion;
     win2.nextQuestion = (keep) => {
