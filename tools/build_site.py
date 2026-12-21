@@ -102,6 +102,48 @@ def main():
     html = html.replace('rel="icon" type="image/png" sizes="192x192" href="apple-touch-icon.png"',
                         'rel="icon" type="image/png" sizes="192x192" href="icon-192.png"')
     html = html.replace("<title>小四 RPG 可玩雛形</title>", "<title>星塵勇者 RPG</title>")
+    # 人物外觀固定規則（2026-12-21 YI 截圖修正）：地圖/城鎮/戰鬥正常狀態
+    # 一律 Kling 正常狀態主圖立牌；舊星痕覺醒翼裝不得因 awakened 存檔出現。
+    # 只有 4 種變身形態啟動時，戰鬥圖才由 FORM_IMG 切換。
+    normal_m = re.search(r'id="b-hero-img" src="(assets/img-[0-9a-f]+\.webp)"', html)
+    assert normal_m, "找不到 Kling 正常狀態主圖"
+    normal_src = normal_m.group(1)
+    old_m = re.search(r'id="t-hero-after" src="(assets/img-[0-9a-f]+\.webp)"', html)
+    if old_m and old_m.group(1) != normal_src:
+        html = html.replace(old_m.group(1), normal_src)
+    html = html.replace('alt="星痕覺醒：白髮、紫金星紋盔甲、青紫水晶羽翼，揮劍斬出青色光弧"',
+                        'alt="正常狀態勇者：深藍頭髮帶銀色挑染、藍色圍巾與皮甲，星光環繞"')
+    replacements = [
+        ('var img=P.awakened?IMG.heroAwk:IMG.hero;', 'var img=IMG.hero; /* 地圖固定 Kling 正常狀態立牌 */'),
+        ('var heroH=P.awakened?146:(GRADE==="g2"?122:140);',
+         'var heroH=GRADE==="g2"?122:140;'),
+        ('var h=heroH,w=P.awakened?h*img.naturalWidth/img.naturalHeight:h*0.75;',
+         'var h=heroH,w=h*0.75;'),
+        ('''    if(P.awakened){
+      ctx.drawImage(img,-w/2,-h,w,h);
+    }else{
+      drawMapHeroPortrait(img,0,0,w,h);
+    }''', '    drawMapHeroPortrait(img,0,0,w,h);'),
+        ('drawHeroFallback(ctx,P.x,P.y-bob,5.6,P.dir<0,P.awakened,P.moving,P.walkT);',
+         'drawHeroFallback(ctx,P.x,P.y-bob,5.6,P.dir<0,false,P.moving,P.walkT);'),
+        ('ctx.fillText(GRADE_NAME[GRADE]+(P.awakened?"・星痕覺醒":""),P.x,P.y+34-heroH-bob);',
+         'ctx.fillText(GRADE_NAME[GRADE],P.x,P.y+34-heroH-bob);'),
+        ('var formAwk=P.awakened||battleAwk;',
+         'var formAwk=false; /* 正常狀態固定 Kling 主圖；變身型態由 FORM_IMG 覆蓋 */'),
+        ('if(P.awakened)parts.push("星痕覺醒中");', ''),
+    ]
+    for old, new in replacements:
+        html = html.replace(old, new)
+    # 勝利/敗北/必殺特寫：非變身型態時固定正常圖
+    html = re.sub(r'defeatHero\.src=activeForm\?img\.src:\(formAwk\?"assets/img-[0-9a-f]+\.webp":"assets/img-[0-9a-f]+\.webp"\);',
+                  f'defeatHero.src=activeForm?img.src:"{normal_src}";', html)
+    html = re.sub(r'\(P\.awakened\?"assets/img-[0-9a-f]+\.webp":"assets/img-[0-9a-f]+\.webp"\)',
+                  f'"{normal_src}"', html)
+    html = re.sub(r':\(P\.awakened\?"assets/img-[0-9a-f]+\.webp"\s*\n\s*:\(B&&B\.awakenActive\)\?"assets/img-[0-9a-f]+\.webp":"assets/img-[0-9a-f]+\.webp"\)',
+                  f':"{normal_src}"', html)
+    assert 'P.awakened?IMG.heroAwk' not in html
+    assert 'GRADE_NAME[GRADE]+(P.awakened' not in html
+    assert 'var img=IMG.hero;' in html
     # preload 去重
     seen = set()
     def dedupe_preload(m):
@@ -136,7 +178,7 @@ def main():
     manifest = {
         "name": "星塵勇者 RPG（小二・小四學習冒險）", "short_name": "星塵勇者",
         "description": "小二・小四學習 RPG：探索地圖、答題戰鬥、變身與收集寶物。安裝到主畫面後全螢幕開啟，沒有網址列。",
-        "lang": "zh-Hant", "id": "./index.html", "start_url": "./index.html", "scope": "./",
+        "lang": "zh-Hant", "id": "./index.html", "start_url": f"./index.html?v={version}", "scope": "./",
         "display": "fullscreen", "display_override": ["fullscreen", "standalone", "minimal-ui"],
         "orientation": "landscape", "background_color": "#070b1d", "theme_color": "#070b1d",
         "categories": ["games", "education"],
@@ -162,25 +204,34 @@ def main():
             "icon-192.png", "icon-512.png", "icon-maskable-512.png"] + \
            sorted(path_of.values()) + sorted(f"assets/{a}" for a in aliases)
     sw = f'''/* 星塵勇者 RPG 離線快取 {version}（GitHub Pages 根目錄部署） */
+var VERSION = "{version}";
 var CACHE = "xingchen-rpg-{version}-{content_hash}";
 var CORE = {json.dumps(core)};
 self.addEventListener("install", function (e) {{
   e.waitUntil(caches.open(CACHE).then(function (c) {{
-    return Promise.allSettled(CORE.map(function (u) {{ return c.add(u); }}));
+    return Promise.allSettled(CORE.map(function (u) {{ return fetch(new Request(u, {{cache:"reload"}})).then(function(res){{ if(res && res.ok) return c.put(u,res); }}); }}));
   }}).then(function () {{ return self.skipWaiting(); }}));
 }});
 self.addEventListener("activate", function (e) {{
   e.waitUntil(caches.keys().then(function (keys) {{
     return Promise.all(keys.filter(function (k) {{ return k !== CACHE; }})
       .map(function (k) {{ return caches.delete(k); }}));
-  }}).then(function () {{ return self.clients.claim(); }}));
+  }}).then(function () {{ return self.clients.claim(); }}).then(function () {{
+    return self.clients.matchAll({{type:"window",includeUncontrolled:true}});
+  }}).then(function(clients){{
+    clients.forEach(function(client){{
+      try{{ var u=new URL(client.url); if(u.searchParams.get("v")!==VERSION){{u.searchParams.set("v",VERSION);client.navigate(u.toString());}} }}catch(err){{}}
+    }});
+  }}));
 }});
 self.addEventListener("fetch", function (e) {{
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  if (e.request.mode === "navigate") {{
-    e.respondWith(fetch(e.request).catch(function () {{
+  if (e.request.mode === "navigate" || /\/(?:index\.html)?$/.test(url.pathname)) {{
+    e.respondWith(fetch(new Request(e.request, {{cache:"no-store"}})).then(function(res){{
+      var copy=res.clone(); caches.open(CACHE).then(function(c){{c.put("index.html",copy);}}); return res;
+    }}).catch(function () {{
       return caches.match("index.html", {{ ignoreSearch: true }});
     }}));
     return;

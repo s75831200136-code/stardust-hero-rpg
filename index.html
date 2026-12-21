@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="星塵勇者" />
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest?v=v1178" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=v1178" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=v1178" />
 <link rel="preload" as="image" href="assets/img-2615896d0c22.webp" />
 <link rel="preload" as="image" href="assets/img-761a1f532c94.webp" />
 <link rel="preload" as="image" href="assets/img-8b711ba22a72.webp" />
@@ -1916,7 +1916,7 @@
       <span class="sel-go">用小學四年級勇者出發</span>
     </button>
   </div>
-  <p class="build-version" id="build-version-sel">版本 v1176（年級選擇說明版）</p>
+  <p class="build-version" id="build-version-sel">版本 v1178（首頁選年級＋家長 PIN＋強制更新版）</p>
 </div>
 
 <!-- v1175 安裝 App 教學 -->
@@ -3543,7 +3543,7 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1177"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1178"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
 var SAVE_KEY={g2:"xiao-si-rpg-save-grade2-v1",g4:"xiao-si-rpg-save-grade4-v1"};
 var GRADE_NAME={g2:"小學二年級勇者",g4:"小學四年級勇者"}; /* v1176 顯示一律完整年級，不用小二／小四縮寫 */
@@ -6477,18 +6477,54 @@ syncInstallUI();
 /* 離線快取：先試著接管整個遊戲（根目錄部署時可行）；公開分享環境只提供
    assets/ 檔案、作用範圍被限制時，退回只快取主要圖片並如實顯示狀態。 */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
-  navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(){
-    pwaSwState="full";syncInstallUI();
+  var swReloaded=false;
+  function reloadForUpdate(tag){
+    if(swReloaded)return;
+    try{
+      var key="xingchen-rpg-update-reload-"+tag;
+      if(sessionStorage.getItem(key))return;
+      sessionStorage.setItem(key,"1");
+    }catch(e){}
+    swReloaded=true;
+    var u=new URL(location.href);u.searchParams.set("v",tag);location.replace(u.toString());
+  }
+  navigator.serviceWorker.addEventListener("controllerchange",function(){reloadForUpdate(BUILD_VERSION)});
+  function watchRegistration(reg){
+    if(!reg)return;
+    function check(){try{reg.update()}catch(e){}}
+    check();
+    window.addEventListener("pageshow",check);
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+    reg.addEventListener("updatefound",function(){
+      var worker=reg.installing;if(!worker)return;
+      worker.addEventListener("statechange",function(){
+        if(worker.state==="installed"&&navigator.serviceWorker.controller)reloadForUpdate(BUILD_VERSION+"-next");
+      });
+    });
+  }
+  navigator.serviceWorker.register("sw.js?v=v1178",{scope:"./",updateViaCache:"none"}).then(function(reg){
+    pwaSwState="full";syncInstallUI();watchRegistration(reg);
   }).catch(function(){
-    navigator.serviceWorker.register("sw.js").then(function(){
-      pwaSwState="assets-only";syncInstallUI();
+    navigator.serviceWorker.register("sw.js?v=v1178",{updateViaCache:"none"}).then(function(reg){
+      pwaSwState="assets-only";syncInstallUI();watchRegistration(reg);
     }).catch(function(){
       pwaSwState="failed";syncInstallUI();
     });
   });
+  /* 版本檢查：直接抓最新 sw.js（no-store），比目前 BUILD_VERSION 新就強制更新一次 */
+  fetch("sw.js?check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/xingchen-rpg-(v\d+)-/);
+    if(m&&m[1]!==BUILD_VERSION)reloadForUpdate(m[1]);
+  }).catch(function(){});
 }else{
   pwaSwState="unsupported";syncInstallUI();
 }
+window.addEventListener("pageshow",function(e){
+  if(e.persisted){
+    if(typeof lockParent==="function")lockParent();
+    if(typeof openSelect==="function")openSelect();
+  }
+});
 var autoTouch=(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||("ontouchstart" in window);
 setMode(autoTouch?"touch":"pc");
 window.addEventListener("keydown",function(e){
@@ -10613,7 +10649,7 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1177",
+    &&BUILD_VERSION==="v1178",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
@@ -10632,7 +10668,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1177",
+    &&BUILD_VERSION==="v1178",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -10641,7 +10677,7 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1177",
+    &&BUILD_VERSION==="v1178",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
   check("年級選擇說明（v1176）",
@@ -10654,7 +10690,7 @@ function runSelfTests(){
     &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
     &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
     &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
-    &&BUILD_VERSION==="v1177",
+    &&BUILD_VERSION==="v1178",
     "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
     +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
@@ -10748,7 +10784,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1177",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1178",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -10828,7 +10864,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1177",
+    &&BUILD_VERSION==="v1178",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -10932,7 +10968,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1177",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1178",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -11018,7 +11054,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1177",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1178",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11137,7 +11173,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1177",
+    &&BUILD_VERSION==="v1178",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11154,7 +11190,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1177",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1178",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -14769,7 +14805,7 @@ function wireSaveSection(){
   });
 }
 
-/* 家長頁 PIN 鎖 v1177：首次設定、5分鐘解鎖、錯5次冷卻5分鐘；PIN只存雜湊 */
+/* 家長頁 PIN 鎖 v1178：首次設定、5分鐘解鎖、錯5次冷卻5分鐘；PIN只存雜湊 */
 var PARENT_PIN_KEY="xiao-si-rpg-parent-pin-v1",parentUnlockUntil=0;
 function parentPinHash(pin){var h=2166136261,str="xingchen-parent:"+pin;for(var r=0;r<50;r++){for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}}return (h>>>0).toString(16)}
 function parentPinRec(){try{return JSON.parse(localStorage.getItem(PARENT_PIN_KEY)||"null")}catch(e){return null}}
