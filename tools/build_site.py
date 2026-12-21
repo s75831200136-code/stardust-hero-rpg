@@ -87,12 +87,14 @@ def main():
     m = re.search(r'rel="manifest" href="data:[^;]+;base64,([A-Za-z0-9+/=]+)"', s)
     if m: manifest_h = sha12(m.group(1))
     m = re.search(r'serviceWorker\.register\("data:application/javascript;base64,([A-Za-z0-9+/=]+)"', s)
+    if not m:  # v1178 起 APP_UPDATE.swUrl:"assets/sw.js?v=NNNN"（匯出後為 data URI）
+        m = re.search(r'swUrl:"data:application/javascript;base64,([A-Za-z0-9+/=]+)"', s)
     if m: sw_h = sha12(m.group(1))
 
     def repl(m):
         h = sha12(m.group(2))
         if h == manifest_h: return "manifest.webmanifest"
-        if h == sw_h: return "sw.js"
+        if h == sw_h: return f"sw.js?v={version}"
         if h in path_of: return path_of[h]
         mime = m.group(1)
         if mime == "image/png": return "apple-touch-icon.png"
@@ -131,6 +133,7 @@ def main():
         ('var formAwk=P.awakened||battleAwk;',
          'var formAwk=false; /* 正常狀態固定 Kling 主圖；變身型態由 FORM_IMG 覆蓋 */'),
         ('if(P.awakened)parts.push("星痕覺醒中");', ''),
+        ('<span class="form">星痕覺醒中</span>', '<span class="form">正常狀態</span>'),
     ]
     for old, new in replacements:
         html = html.replace(old, new)
@@ -144,6 +147,7 @@ def main():
     assert 'P.awakened?IMG.heroAwk' not in html
     assert 'GRADE_NAME[GRADE]+(P.awakened' not in html
     assert 'var img=IMG.hero;' in html
+    assert '星痕覺醒中' not in html
     # preload 去重
     seen = set()
     def dedupe_preload(m):
