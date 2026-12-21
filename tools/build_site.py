@@ -228,12 +228,13 @@ self.addEventListener("activate", function (e) {{
     }});
   }}));
 }});
+self.addEventListener("message", function (e) {{ if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting(); }});
 self.addEventListener("fetch", function (e) {{
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   if (e.request.mode === "navigate" || /\/(?:index\.html)?$/.test(url.pathname)) {{
-    e.respondWith(fetch(new Request(e.request, {{cache:"no-store"}})).then(function(res){{
+    e.respondWith(fetch(url.href, {{cache:"no-store"}}).then(function(res){{
       var copy=res.clone(); caches.open(CACHE).then(function(c){{c.put("index.html",copy);}}); return res;
     }}).catch(function () {{
       return caches.match("index.html", {{ ignoreSearch: true }});
