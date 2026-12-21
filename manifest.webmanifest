@@ -1,10 +1,10 @@
 {
- "name": "星塵勇者 RPG（小二・小四學習冒險）",
+ "name": "星塵勇者 RPG（二至六年級學習冒險）",
  "short_name": "星塵勇者",
- "description": "小二・小四學習 RPG：探索地圖、答題戰鬥、變身與收集寶物。安裝到主畫面後全螢幕開啟，沒有網址列。",
+ "description": "二至六年級學習 RPG：探索地圖、答題戰鬥、變身與收集寶物。安裝到主畫面後全螢幕開啟，沒有網址列。",
  "lang": "zh-Hant",
  "id": "./index.html",
- "start_url": "./index.html?v=v1181",
+ "start_url": "./index.html?v=v1182",
  "scope": "./",
  "display": "fullscreen",
  "display_override": [

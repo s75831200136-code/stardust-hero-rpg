@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <!-- v1175 PWA App 模式：安裝到主畫面後全螢幕開啟、無網址列 -->
 <!-- v1178 強制更新：SW 版本查詢字串＋updateViaCache none＋新版接管自動重載、bfcache 還原重載，避免 iPad App 停在舊快取 -->
-<!-- v1181 首頁強制選年級：選擇層預設開啟；每次開啟／重載／bfcache 還原／回前景都重開兩張年級卡，點卡才進遊戲，不自動恢復上次勇者 -->
+<!-- v1182 首頁強制選年級：選擇層預設開啟；每次開啟／重載／bfcache 還原／回前景都重開兩張年級卡，點卡才進遊戲，不自動恢復上次勇者 -->
 <meta name="theme-color" content="#070b1d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -744,7 +744,18 @@
   #select-overlay h2{margin:0;font-family:"Noto Serif TC","PingFang TC",serif;font-size:clamp(34px,7vw,60px);letter-spacing:.18em;color:#ffe9a8;
     text-shadow:0 0 26px rgba(245,197,66,.65),0 4px 0 rgba(30,16,2,.85);text-align:center}
   #select-overlay .sel-sub{color:#b9c6ff;font-weight:800;text-align:center;line-height:1.7;margin:0}
-  .sel-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(720px,96vw)}
+  .sel-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:min(1240px,98vw)}
+  .sel-card{position:relative;overflow:hidden}.sel-card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--grade-color,#f5c542)}
+  .sel-title{display:block;color:#ffe9a8;font-weight:900;font-size:15px;letter-spacing:.08em}.sel-badge{position:absolute;top:14px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--grade-color);color:#101735;font-size:21px;box-shadow:0 0 18px var(--grade-color)}
+  .sel-card.g2{--grade-color:#ffd75e}.sel-card.g3{--grade-color:#63e6a4}.sel-card.g4{--grade-color:#8be9ff}.sel-card.g5{--grade-color:#c792ff}.sel-card.g6{--grade-color:#ff8ab5}
+  .sel-card.g3 img.kling-portrait{filter:hue-rotate(38deg) saturate(1.15) drop-shadow(0 0 14px rgba(99,230,164,.75))}
+  .sel-card.g4 img.kling-portrait{filter:hue-rotate(8deg) drop-shadow(0 0 14px rgba(139,233,255,.8))}
+  .sel-card.g5 img.kling-portrait{filter:hue-rotate(58deg) saturate(1.25) drop-shadow(0 0 16px rgba(199,146,255,.85))}
+  .sel-card.g6 img.kling-portrait{filter:hue-rotate(-38deg) saturate(1.3) drop-shadow(0 0 16px rgba(255,138,181,.9))}
+  body[data-grade="g3"] #b-hero-img,body[data-grade="g3"] #defeat-hero{filter:hue-rotate(38deg) saturate(1.15) drop-shadow(0 0 18px rgba(99,230,164,.8))}
+  body[data-grade="g5"] #b-hero-img,body[data-grade="g5"] #defeat-hero{filter:hue-rotate(58deg) saturate(1.25) drop-shadow(0 0 20px rgba(199,146,255,.85))}
+  body[data-grade="g6"] #b-hero-img,body[data-grade="g6"] #defeat-hero{filter:hue-rotate(-38deg) saturate(1.3) drop-shadow(0 0 20px rgba(255,138,181,.9))}
+  .sel-card .sel-grade{background:var(--grade-color)!important;color:#101735!important}
   .sel-card{width:100%;min-width:0;background:linear-gradient(180deg,#182154,#0c1233);border:3px solid #3b4c9e;border-radius:20px;
     padding:16px;text-align:center;color:#eef2ff;transition:transform .15s,border-color .15s}
   .sel-card:hover,.sel-card:focus-visible{transform:translateY(-4px);border-color:#ffd75e}
@@ -1002,8 +1013,9 @@
     .codex-card .c-img{height:112px}
     .codex-card .c-img img{max-height:110px}
   }
+  @media (max-width:900px){.sel-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:700px){
-    #select-overlay{justify-content:flex-start;padding:14px 10px}.sel-cards{gap:8px}.sel-card{padding:10px 6px}.sel-card h3{font-size:19px}.sel-card .sel-save{font-size:13px}
+    #select-overlay{justify-content:flex-start;padding:14px 10px}.sel-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sel-card{padding:10px 6px}.sel-card h3{font-size:19px}.sel-card .sel-save{font-size:13px}
     .sel-card img{height:158px}
     .sel-card.g2 img{height:134px}
     .sel-card img.kling-portrait{height:198px;width:min(160px,72%)}
@@ -1481,7 +1493,7 @@
       <button class="hud-btn" id="mode-touch" type="button">平板模式</button>
       <button class="hud-btn" id="mode-pc" type="button">電腦模式</button>
       <button class="hud-btn install-entry" id="btn-install" type="button">📲 安裝 App（無網址列）</button>
-      <button class="hud-btn" id="btn-force-update" type="button">🔄 檢查更新</button>
+      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1182，不刪存檔）</button>
     </div>
     <h3>試玩目標</h3>
   <nav id="quests" aria-label="雛形試玩目標">
@@ -1908,32 +1920,56 @@
 
 <div id="select-overlay" class="open" role="dialog" aria-modal="true" aria-label="先選小學年級，再選勇者">
   <h2>先選小學年級</h2>
-  <p class="sel-sub">你要用小學幾年級的勇者出發？題目難度跟著勇者年級走，怪物強弱看區域推薦等級。<br>小學二年級勇者與小學四年級勇者的存檔分開保存，同一台平板輪流玩不互蓋。</p>
+  <p class="sel-sub">你要用小學幾年級的勇者出發？題目難度跟著勇者年級走，怪物強弱看區域推薦等級。<br>二到六年級五位勇者的存檔分開保存，同一台平板輪流玩不互蓋。</p>
   <button class="install-entry" id="btn-install-sel" type="button">📲 安裝成 App（全螢幕、沒有網址列）</button>
   <p class="install-note">裝到手機／平板主畫面，點圖示就直接全螢幕玩，不用再開瀏覽器。</p>
   <div class="sel-cards">
-    <button class="sel-card g2" id="sel-g2" type="button">
+    <button class="sel-card g2" id="sel-g2" type="button"><span class="sel-badge">🌱</span>
       <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小學二年級勇者正常狀態：深藍頭髮帶銀色挑染、琥珀色眼睛、藍色圍巾與皮甲，持劍迎戰">
-      <h3>小學二年級勇者</h3>
+      <h3>小學二年級勇者</h3><span class="sel-title">星芽劍士・金色星光</span>
       <span class="sel-grade">適合：小學二年級</span>
       <p>題目難度：以小學三年級程度為主（怪物等級越高，三年級題越多）<br>科目：數學・國語古詩・英文，另有每日夜讀 3 題<br>5 個選項、先選再確定作答，答錯就被攻擊（普通難度基礎傷害＝最大 HP 的 9%，精英 15%，首領 19%，連錯怒氣最高 ×1.6，單回合上限 25%；家長頁可調難度）<br>推薦先打 Lv.1 區域</p>
       <p class="sel-save" id="sel-g2-save"></p>
       <span class="sel-go">用小學二年級勇者出發</span>
     </button>
-    <button class="sel-card g4" id="sel-g4" type="button">
+    <button class="sel-card g3" id="sel-g3" type="button"><span class="sel-badge">🍃</span>
+      <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小學三年級勇者：同一位藍髮勇者以綠色風語光效與葉形徽章區分">
+      <h3>小學三年級勇者</h3><span class="sel-title">風語遊俠・綠色風光</span>
+      <span class="sel-grade">適合：小學三年級</span>
+      <p>題目難度：小學三年級程度，英50／國25／數25、五選項</p>
+      <p class="sel-save" id="sel-g3-save"></p>
+      <span class="sel-go">用小學三年級勇者出發</span>
+    </button>
+    <button class="sel-card g4" id="sel-g4" type="button"><span class="sel-badge">⚡</span>
       <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小學四年級勇者正常狀態：深藍頭髮帶銀色挑染、琥珀色眼睛、藍色圍巾與皮甲，腰間掛星星吊飾">
-      <h3>小學四年級勇者</h3>
+      <h3>小學四年級勇者</h3><span class="sel-title">雷光騎士・藍色電光</span>
       <span class="sel-grade">適合：小學四年級</span>
       <p>題目難度：小學四年級程度（數學最高到小學五年級）<br>科目：數學・國語古詩・英文，另有每日夜讀 5 題<br>5 個選項、先選再確定作答，答錯就被攻擊<br>可挑戰 Lv.2 區域今日怪物</p>
       <p class="sel-save" id="sel-g4-save"></p>
       <span class="sel-go">用小學四年級勇者出發</span>
     </button>
+    <button class="sel-card g5" id="sel-g5" type="button"><span class="sel-badge">🔮</span>
+      <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小學五年級勇者：同一位藍髮勇者以紫色星核光效與水晶徽章區分">
+      <h3>小學五年級勇者</h3><span class="sel-title">星核法劍士・紫色星光</span>
+      <span class="sel-grade">適合：小學五年級</span>
+      <p>題目難度：小學五年級程度，英50／國25／數25、五選項</p>
+      <p class="sel-save" id="sel-g5-save"></p>
+      <span class="sel-go">用小學五年級勇者出發</span>
+    </button>
+    <button class="sel-card g6" id="sel-g6" type="button"><span class="sel-badge">👑</span>
+      <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小學六年級勇者：同一位藍髮勇者以粉金王冠光效與王冠徽章區分">
+      <h3>小學六年級勇者</h3><span class="sel-title">星塵王者・粉金王光</span>
+      <span class="sel-grade">適合：小學六年級</span>
+      <p>題目難度：小學六年級程度，英50／國25／數25、五選項</p>
+      <p class="sel-save" id="sel-g6-save"></p>
+      <span class="sel-go">用小學六年級勇者出發</span>
+    </button>
   </div>
-  <p class="build-version" id="build-version-sel">版本 v1181（首頁年級進度卡守護＋家長 PIN 鎖＋強制更新版）</p>
-  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新（不清存檔）</button>
+  <p class="build-version" id="build-version-sel">版本 v1182（2–6年級五勇者＋家長 PIN 鎖＋檢查更新版）</p>
+  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1182，不刪存檔）</button>
 </div>
 <script>
-/* v1181 首頁守護：不依賴主程式初始化。iOS App 還原舊 DOM、主程式錯誤或
+/* v1182 首頁守護：不依賴主程式初始化。iOS App 還原舊 DOM、主程式錯誤或
    其他面板蓋住時，只要使用者還沒點年級卡，就把選年級層拉回最上層。 */
 window.__HOME_CHOSEN=false;
 (function(){
@@ -3509,8 +3545,8 @@ function effMonsterLv(def){return monsterScaleFor(def).effLv}
 /* 測試用解鎖（家長頁開關，雙勇者各自獨立，預設關閉）：
    開啟時正式存檔先快照保存，測試期間所有存檔只寫測試紀錄、不碰正式存檔；
    關閉時還原快照。戰鬥獎勵／掉落／圖鑑／任務／學習紀錄在測試期間另有守衛不寫入。 */
-var TEST_KEY={g2:"xiao-si-rpg-test-grade2-v1",g4:"xiao-si-rpg-test-grade4-v1"};
-var TEST_MODE={g2:false,g4:false},TEST_FORMAL={g2:null,g4:null};
+var TEST_KEY={g2:"xiao-si-rpg-test-grade2-v1",g3:"xiao-si-rpg-test-grade3-v1",g4:"xiao-si-rpg-test-grade4-v1",g5:"xiao-si-rpg-test-grade5-v1",g6:"xiao-si-rpg-test-grade6-v1"};
+var TEST_MODE={g2:false,g3:false,g4:false,g5:false,g6:false},TEST_FORMAL={g2:null,g3:null,g4:null,g5:null,g6:null};
 function readTestState(g){
   try{
     var raw=localStorage.getItem(TEST_KEY[g]);
@@ -3578,11 +3614,151 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1181"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1182"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
-var SAVE_KEY={g2:"xiao-si-rpg-save-grade2-v1",g4:"xiao-si-rpg-save-grade4-v1"};
-var GRADE_NAME={g2:"小學二年級勇者",g4:"小學四年級勇者"}; /* v1176 顯示一律完整年級，不用小二／小四縮寫 */
-var GRADE_LABEL={g2:"小學二年級",g4:"小學四年級"};
+var GRADES=["g2","g3","g4","g5","g6"];
+var GRADE_NUM={g2:2,g3:3,g4:4,g5:5,g6:6};
+var SAVE_KEY={g2:"xiao-si-rpg-save-grade2-v1",g3:"xiao-si-rpg-save-grade3-v1",g4:"xiao-si-rpg-save-grade4-v1",g5:"xiao-si-rpg-save-grade5-v1",g6:"xiao-si-rpg-save-grade6-v1"};
+var GRADE_NAME={g2:"小學二年級勇者",g3:"小學三年級勇者",g4:"小學四年級勇者",g5:"小學五年級勇者",g6:"小學六年級勇者"};
+var GRADE_LABEL={g2:"小學二年級",g3:"小學三年級",g4:"小學四年級",g5:"小學五年級",g6:"小學六年級"};
+var GRADE_TITLE={g2:"星芽劍士",g3:"風語遊俠",g4:"雷光騎士",g5:"星核法劍士",g6:"星塵王者"};
+/* v1182 三／五／六年級分級補充題：自製模板題，五選項；與既有題庫合併抽題。
+   二年級英文仍只出華盛頓文法範圍；三至六年級逐步加入台灣小學常見句型與詞彙。 */
+function genGradeQ(id,subj,tag,q,ans,wrong,exp,grade,diff){
+  var opts=[ans].concat(wrong).slice(0,5),rot=0;
+  for(var i=0;i<id.length;i++)rot+=id.charCodeAt(i);
+  rot%=5;opts=opts.slice(rot).concat(opts.slice(0,rot));
+  return {id:id,subj:subj,tag:tag,source:"v1182年級分級自製",q:q,options:opts,answer:ans,
+    hint:"先找關鍵字，再逐一排除。",explainHTML:"答案："+ans+"。"+exp,grade:grade,
+    difficulty:diff||3,diff:(diff>=4?"challenge":undefined),level:"g"+grade};
+}
+function numWrong(v){return [v+1,v-1,v+10,Math.max(0,v-10)].map(String)}
+function makeSupplementBank(n){
+  var out=[],i,a,b,c,v;
+  function add(subj,tag,q,ans,wrong,exp,diff){out.push(genGradeQ("v1182g"+n+"-"+subj+"-"+out.length,subj,tag,q,String(ans),wrong.map(String),exp,n,diff||3));}
+  if(n===3){
+    for(i=0;i<6;i++){a=236+i*37;b=148+i*29;v=a+b;add("math","數學・三位數加法",a+"＋"+b+"＝？",v,numWrong(v),"個位、十位、百位依序相加並進位。",3);}
+    for(i=0;i<5;i++){a=18+i*7;b=4+(i%4);v=a*b;add("math","數學・兩位數乘一位數",a+"×"+b+"＝？",v,numWrong(v),"把兩位數拆成十位與個位分別乘。",3);}
+    for(i=0;i<5;i++){b=4+i;c=12+i*3;v=b*c;add("math","數學・除法",v+"÷"+b+"＝？",c,numWrong(c),"用乘法想："+b+"×"+c+"＝"+v+"。",3);}
+    [["1/2","1/4"],["3/4","2/4"],["5/8","3/8"],["2/3","1/3"],["7/10","4/10"]].forEach(function(x){add("math","數學・分數比較","哪一個分數比較大？",x[0],[x[1],"一樣大","無法比較","0"],x[0]+" 的分子較大或代表的份量較多。",3);});
+    for(i=0;i<4;i++){a=6+i*2;b=4+i;v=2*(a+b);add("math","數學・周長","長方形長 "+a+" 公分、寬 "+b+" 公分，周長是多少公分？",v,numWrong(v),"周長＝（長＋寬）×2。",4);}
+    [["「專心」的意思最接近哪一個？","認真注意",["粗心大意","東張西望","匆匆忙忙","無精打采"]],
+     ["「立刻」可以換成哪個詞？","馬上",["慢慢","以前","偶爾","常常"]],
+     ["「因為下雨，所以比賽延期。」這句是什麼關係？","因果關係",["轉折關係","並列關係","假設關係","選擇關係"]],
+     ["下列哪個詞是形容詞？","美麗",["跑步","學校","因為","他"]],
+     ["「他把書放在桌上。」主語是誰？","他",["書","桌上","放","把"]],
+     ["「小鳥在枝頭唱歌。」用了哪種修辭？","擬人",["譬喻","誇飾","排比","反問"]],
+     ["「勤奮」的意思是？","努力不懈",["懶惰","聰明","安靜","勇敢"]],
+     ["哪一句標點正確？","你今天要去哪裡？",["你今天要去哪裡。","你今天要去哪裡，","你今天要去哪裡！？","你今天要去哪裡、"]],
+     ["「一目十行」形容什麼？","看書很快",["眼睛很大","走路很快","記性很好","說話很多"]],
+     ["「雖然很累，他還是完成作業。」表示什麼？","克服困難完成事情",["因為太累沒做","作業很容易","他不想寫","他睡著了"]],
+     ["「清澈」的相反詞是？","混濁",["乾淨","明亮","透明","清新"]],
+     ["「我們先洗手，再吃飯。」先後順序是？","洗手後吃飯",["吃飯後洗手","同時進行","只洗手","只吃飯"]]
+    ].forEach(function(x){add("chinese","國語・三年級字詞句",x[0],x[1],x[2],"依詞意與句意判斷。",3);});
+    [["She ___ to school every day.","goes",["go","going","gone","goes to"]],
+     ["I can ___ very fast.","run",["runs","running","ran","runs to"]],
+     ["He likes ___ apples.","eating",["eat","eats","ate","eaten"]],
+     ["___ you like music?","Do",["Does","Is","Are","Did yesterday"]],
+     ["The book is ___ the desk.","on",["in yesterday","at go","under run","between go"]],
+     ["There ___ three cats.","are",["is","am","be","was yesterday"]],
+     ["My mother is a ___. She teaches students.","teacher",["doctor","farmer","driver","cook"]],
+     ["It is raining. Take an ___.","umbrella",["apple","book","chair","shoe"]],
+     ["Tom is taller ___ Ben.","than",["then","to","as","from"]],
+     ["We ___ TV last night.","watched",["watch","watches","watching","watchs"]],
+     ["What time is it? It is ___.","seven o'clock",["Monday","sunny","a book","happy"]],
+     ["I have two ___.","pencils",["pencil","pencilses","a pencil","pencil is"]]
+    ].forEach(function(x){add("english","英文・三年級句型",x[0],x[1],x[2],"依主詞、時態與句意判斷。",3);});
+  }
+  if(n===5){
+    [["1/2＋1/4＝？","3/4",["2/6","1/6","3/8","1"]],["2/3－1/6＝？","1/2",["1/3","3/9","1/6","2/9"]],
+     ["3/5×10＝？","6",["3","5","15","30"]],["0.6＋0.35＝？","0.95",["0.41","1.1","0.91","6.35"]],
+     ["4.8÷0.8＝？","6",["0.6","60","4","8"]],["25% 的 80 是多少？","20",["25","40","55","105"]],
+     ["長方形長12公分、寬5公分，面積？","60平方公分",["17平方公分","34平方公分","70平方公分","120平方公分"]],
+     ["正方體邊長3公分，體積？","27立方公分",["9立方公分","18立方公分","36立方公分","81立方公分"]],
+     ["6、8、10 的平均數？","8",["6","7","9","24"]],["1.25 化成分數？","5/4",["1/4","4/5","5/2","12/5"]],
+     ["三角形底10、高6，面積？","30",["16","26","60","120"]],["x＋7＝15，x＝？","8",["7","9","15","22"]]
+    ].forEach(function(x){add("math","數學・五年級分數小數",x[0],x[1],x[2],"依分數、小數與面積公式計算。",4);});
+    for(i=0;i<8;i++){a=125+i*35;b=24+i*6;v=a*b;add("math","數學・乘法應用","每箱 "+a+" 顆，"+b+" 箱共有多少顆？",v,[v+100,v-100,v+1000,Math.max(0,v-1000)],"總數＝每箱數量×箱數。",4);}
+    [["「畫蛇添足」比喻什麼？","多此一舉",["做事很快","畫畫很好","非常勇敢","互相幫助"]],
+     ["「守株待兔」提醒我們什麼？","不能只靠運氣",["要耐心等待","兔子跑很快","種樹很重要","要守信用"]],
+     ["「他說話像連珠炮一樣快。」用了什麼修辭？","譬喻",["擬人","誇飾","反問","排比"]],
+     ["「這件事非做不可」表示？","一定要做",["不用做","不能做","隨便做","已經做完"]],
+     ["「井井有條」形容什麼？","整齊有秩序",["水很清","道路很長","心情很好","人很多"]],
+     ["哪一句有語病？","我把作業寫完了嗎？是的，我寫完了。",["我寫完作業了。","他去學校上課。","今天天氣很好。","我們一起讀書。"]],
+     ["「雖然失敗了，他卻不灰心。」重點是？","不放棄",["失敗很可怕","他不想再試","他很生氣","他忘記了"]],
+     ["「謙虛」的相反詞是？","驕傲",["禮貌","安靜","誠實","勤勞"]],
+     ["「一絲不苟」形容做事？","非常仔細",["非常快速","非常隨便","非常安靜","非常勇敢"]],
+     ["「他不但會唱歌，還會跳舞。」是什麼關係？","遞進關係",["因果關係","轉折關係","假設關係","選擇關係"]],
+     ["「春風像母親的手。」把春風比作什麼？","母親的手",["春天","母親","風","手套"]],
+     ["「亡羊補牢」的意思是？","出錯後及時補救",["羊跑掉了","修補羊圈很累","不要養羊","做事要快"]]
+    ].forEach(function(x){add("chinese","國語・五年級成語閱讀",x[0],x[1],x[2],"依成語與上下文判斷。",4);});
+    [["We ___ to the zoo yesterday.","went",["go","goes","going","gone to"]],
+     ["She is ___ than her sister.","taller",["tall","tallest","more tall","tallers"]],
+     ["This is the ___ book in the library.","most interesting",["more interesting","interestingest","interestinger","most interest"]],
+     ["I will ___ my homework tonight.","do",["does","did yesterday","doing yesterday","done"]],
+     ["The cat is hiding ___ the box.","under",["between go","at yesterday","on run","in go"]],
+     ["___ he play soccer every Sunday?","Does",["Do","Is","Are","Did yesterday"]],
+     ["They were ___ in the park.","playing",["play yesterday","plays","played tomorrow","playes"]],
+     ["I have lived here ___ 2020.","since",["for yesterday","at","on","to"]],
+     ["If it rains, we ___ at home.","will stay",["stayed yesterday","stays yesterday","stay yesterday","staying yesterday"]],
+     ["The movie was very ___.","exciting",["excited person","excite","excites","excitingly"]],
+     ["Please turn ___ the light.","off",["of","at yesterday","in go","under"]],
+     ["He is good ___ math.","at",["in yesterday","on go","to run","for go"]]
+    ].forEach(function(x){add("english","英文・五年級文法",x[0],x[1],x[2],"依時態、比較級與介系詞判斷。",4);});
+  }
+  if(n===6){
+    [["3:5＝12:□，□＝？","20",["15","18","24","30"]],["一件衣服原價800元，打八折後多少元？","640元",["80元","720元","760元","880元"]],
+     ["汽車2小時行駛120公里，平均時速？","60公里／小時",["40公里／小時","80公里／小時","120公里／小時","240公里／小時"]],
+     ["圓的半徑5公分，圓周長約？（π=3.14）","31.4公分",["15.7公分","25公分","78.5公分","100公分"]],
+     ["3x－5＝16，x＝？","7",["5","6","8","21"]],["2/3÷4/9＝？","3/2",["8/27","2/3","1","6/12"]],
+     ["比例尺1:1000，圖上3公分代表實際？","30公尺",["3公尺","300公尺","30公里","3000公尺"]],
+     ["一個數的40%是28，這個數是？","70",["42","56","68","112"]],
+     ["梯形上底6、下底10、高4，面積？","32",["20","40","64","80"]],
+     ["-3＋7＝？","4",["-4","-10","10","3"]],["甲乙速度比3:4，乙行80公里時甲行？","60公里",["40公里","70公里","90公里","100公里"]],
+     ["圓柱底面積20、高5，體積？","100",["25","50","75","200"]]
+    ].forEach(function(x){add("math","數學・六年級比與百分率",x[0],x[1],x[2],"依比例、百分率與幾何公式計算。",4);});
+    for(i=0;i<8;i++){a=15+i*5;b=200+i*40;v=b*a/100;add("math","數學・百分率應用",b+" 的 "+a+"% 是多少？",v,[v+10,v-10,v+20,Math.max(0,v-20)],"百分率換成小數後相乘。",4);}
+    [["「鍥而不捨」形容什麼？","堅持不放棄",["做事快速","非常聰明","力氣很大","說話流利"]],
+     ["「這篇文章首尾呼應」主要效果是？","結構完整",["字數很多","內容有趣","標點正確","段落很短"]],
+     ["「他不是不努力，而是方法不對。」強調什麼？","方法需要改進",["他完全不努力","他不想成功","方法不重要","他已經放棄"]],
+     ["「言簡意賅」的意思是？","話少但意思完整",["說話很慢","內容很多","意思不清楚","喜歡說話"]],
+     ["「滔滔不絕」形容說話？","連續不停",["非常小聲","斷斷續續","內容精簡","語氣溫柔"]],
+     ["哪一句是反問句？","難道你不明白嗎？",["你明白嗎？","請你說明。","我明白了。","他不明白。"]],
+     ["「春雨貴如油」用了什麼修辭？","譬喻",["擬人","排比","誇飾","設問"]],
+     ["「推敲」一詞常指什麼？","仔細斟酌文字",["推門敲門","努力運動","互相爭吵","快速決定"]],
+     ["「與其等待，不如行動。」表示？","主張主動做事",["等待最好","不要行動","行動很危險","等待和行動一樣"]],
+     ["「畫龍點睛」比喻什麼？","關鍵處使內容更出色",["畫畫技術好","龍很威風","做事很慢","顏色鮮豔"]],
+     ["「他表面平靜，心裡卻波濤洶湧。」表示？","內心激動",["真的看到海","心情完全平靜","他想游泳","他很想睡"]],
+     ["「不恥下問」的意思是？","不以向地位較低或學問較少的人請教為恥",["不喜歡問問題","只問老師","問問題很丟臉","不用學習"]]
+    ].forEach(function(x){add("chinese","國語・六年級閱讀修辭",x[0],x[1],x[2],"依成語、修辭與句意判斷。",4);});
+    [["We are going to ___ a trip tomorrow.","take",["took yesterday","takes yesterday","taking yesterday","taken"]],
+     ["This bag is ___ than that one.","heavier",["heavy","heaviest","more heavy","heavys"]],
+     ["She has ___ her homework already.","finished",["finish yesterday","finishes yesterday","finishing yesterday","finish"]],
+     ["The bridge was built ___ 1990.","in",["at yesterday","on go","since go","for go"]],
+     ["If you study hard, you ___ progress.","will make",["made yesterday","makes yesterday","making yesterday","make yesterday"]],
+     ["He asked me where I ___.","lived",["live yesterday","lives yesterday","living yesterday","live tomorrow yesterday"]],
+     ["The book ___ by many students.","is read",["reads yesterday","read yesterday people","reading yesterday","reades"]],
+     ["I am interested ___ science.","in",["at yesterday","on go","to run","for go"]],
+     ["Neither Tom nor Ben ___ here.","is",["are yesterday","be","were yesterday","am"]],
+     ["The faster you run, the ___ you arrive.","earlier",["early","earliest","more early","earlys"]],
+     ["Please remember ___ the door.","to close",["close yesterday","closes yesterday","closed yesterday","closing yesterday"]],
+     ["By the time we arrived, the movie ___ started.","had",["has yesterday","have yesterday","having yesterday","haves"]]
+    ].forEach(function(x){add("english","英文・六年級文法",x[0],x[1],x[2],"依時態與句型判斷，程度不超小學銜接範圍太多。",4);});
+  }
+  return out;
+}
+var SUPPLEMENT_BANK={g3:makeSupplementBank(3),g5:makeSupplementBank(5),g6:makeSupplementBank(6)};
+function dedupeBank(list){var seen={},out=[];(list||[]).forEach(function(q){if(q&&q.id&&!seen[q.id]){seen[q.id]=1;out.push(q);}});return out;}
+function bankForGrade(g){
+  var g2=(typeof QBANK_G2!=="undefined"?QBANK_G2:[]),g4=(typeof QBANK_G4!=="undefined"?QBANK_G4:[]);
+  if(g==="g2")return g2;
+  if(g==="g4")return g4;
+  if(g==="g3")return dedupeBank(SUPPLEMENT_BANK.g3.concat(g2.filter(function(q){return q.level==="g3";})).concat(g4.filter(function(q){return (q.difficulty||2)<=2&&q.diff!=="challenge";})));
+  if(g==="g5")return dedupeBank(SUPPLEMENT_BANK.g5.concat(g4.filter(function(q){return q.diff==="challenge"||(q.difficulty||2)>=4;})));
+  if(g==="g6")return dedupeBank(SUPPLEMENT_BANK.g6.concat(g4.filter(function(q){return (q.difficulty||2)>=5||q.diff==="challenge";})));
+  return g4;
+}
+
 var P={x:195,y:292,dir:1,face:"side",moving:false,walkT:0,
   level:1,exp:0,coins:150,hp:100,mp:100,atkBase:18,defBase:10,spdBase:12,
   awakened:false,awakenOff:false,rescueChecked:true,rescueV2:true,rescueDebug:""};
@@ -3933,8 +4109,9 @@ var EN_EXAM_TAG_RE=/所有格|比較級|最高級|過去式/;
 function isEnglishExamQ(q){
   return !!q&&q.subj==="english"&&EN_EXAM_TAG_RE.test(q.tag||"");
 }
-function englishDrawAllowed(q){
-  return !q||q.subj!=="english"||isEnglishExamQ(q);
+function englishDrawAllowed(q,grade){
+  var g=grade||(typeof GRADE!=="undefined"?GRADE:"g2");
+  return !q||q.subj!=="english"||g!=="g2"||isEnglishExamQ(q);
 }
 function englishScopeStats(bank){
   var scope=0,disabled=0,byTopic={};
@@ -3952,14 +4129,12 @@ function englishScopeStats(bank){
   return {scope:scope,disabled:disabled,byTopic:byTopic};
 }
 function nightPassages(grade){
-  var bank=grade==="g2"
-    ?(typeof QBANK_G2!=="undefined"?QBANK_G2:[])
-    :(typeof QBANK_G4!=="undefined"?QBANK_G4:[]);
+  var bank=bankForGrade(grade);
   var groups={};
   bank.forEach(function(q){
-    if(q.passage_id&&englishDrawAllowed(q))(groups[q.passage_id]=groups[q.passage_id]||[]).push(q);
+    if(q.passage_id&&englishDrawAllowed(q,grade))(groups[q.passage_id]=groups[q.passage_id]||[]).push(q);
   });
-  var want=grade==="g2"?3:5;
+  var want=grade==="g2"?3:(grade==="g3"?4:5);
   return Object.keys(groups).sort().map(function(pid){
     var qs=groups[pid].slice().sort(function(a,b){
       return (a.passage_order||0)-(b.passage_order||0)});
@@ -4320,8 +4495,8 @@ var SAVE_META_KEY="xiao-si-rpg-save-meta-v1"; /* 異常次數（家長頁顯示�
 var EVENT_STORE_ARCH={dbName:"xiao-si-rpg-events",version:1,enabled:true,
   stores:{events:{keyPath:"id",indexes:["grade","type","at"]}}};
 /* recordEvent 實作見下方「事件紀錄（IndexedDB）」段；測試用模式不記錄 */
-var SAVE_STATE={g2:null,g4:null}; /* 本分頁載入狀態：修訂序號／未知欄位／封鎖原因 */
-var SAVE_CONFLICT={g2:null,g4:null}; /* 多分頁衝突鎖定 {curRev,localRev,at}；一旦鎖定到重新整理（或重新讀檔出發）為止不解除 */
+var SAVE_STATE={g2:null,g3:null,g4:null,g5:null,g6:null}; /* 本分頁載入狀態：修訂序號／未知欄位／封鎖原因 */
+var SAVE_CONFLICT={g2:null,g3:null,g4:null,g5:null,g6:null}; /* 多分頁衝突鎖定 {curRev,localRev,at}；一旦鎖定到重新整理（或重新讀檔出發）為止不解除 */
 var anomalySeen={},saveFailToastAt=0;
 function cloneJson(o){return o===undefined?undefined:JSON.parse(JSON.stringify(o))}
 function hasOwn(o,k){return !!o&&Object.prototype.hasOwnProperty.call(o,k)}
@@ -4929,10 +5104,10 @@ function buildBackupPayload(){
   if(saveReady&&!TEST_MODE[GRADE])saveGame();
   var payload={exportedAt:new Date().toISOString(),gameVersion:BUILD_VERSION,
     saveFormatVersion:SAVE_FORMAT_VERSION,
-    heroGrades:{g2:GRADE_LABEL.g2,g4:GRADE_LABEL.g4},
+    heroGrades:{g2:GRADE_LABEL.g2,g3:GRADE_LABEL.g3,g4:GRADE_LABEL.g4,g5:GRADE_LABEL.g5,g6:GRADE_LABEL.g6},
     saves:{},snapshots:{},upgradeSnapshots:{},
     anomalies:saveAnomalies()};
-  ["g2","g4"].forEach(function(g){
+  GRADES.forEach(function(g){
     var raw=null;try{raw=localStorage.getItem(SAVE_KEY[g]);}catch(e){}
     var parsed=null;
     if(raw){try{parsed=JSON.parse(raw)}catch(e){parsed={_corruptRaw:raw}}}
@@ -4972,10 +5147,13 @@ function backupGradeOf(key,obj,payload){
   var label=(payload.heroGrades&&payload.heroGrades[key])
     ||(obj&&(obj.gradeName||obj.heroGrade||obj.gradeLabel))||"";
   var t=String(label),k=String(key).toLowerCase();
-  if(t.indexOf("二年級")>=0||/^g2$|^grade\s*-?\s*2$/i.test(t))return "g2";
-  if(t.indexOf("四年級")>=0||/^g4$|^grade\s*-?\s*4$/i.test(t))return "g4";
-  if(k==="g2"||k==="grade2"||k==="grade-2"||k.indexOf("二年級")>=0)return "g2";
-  if(k==="g4"||k==="grade4"||k==="grade-4"||k.indexOf("四年級")>=0)return "g4";
+  var cn={"二":"g2","三":"g3","四":"g4","五":"g5","六":"g6"};
+  for(var ch in cn){if(t.indexOf(ch+"年級")>=0)return cn[ch];}
+  var gm=t.match(/^g([2-6])$/i)||t.match(/^grade\s*-?\s*([2-6])$/i);
+  if(gm)return "g"+gm[1];
+  for(var ch2 in cn){if(k.indexOf(ch2+"年級")>=0)return cn[ch2];}
+  var km=k.match(/^g([2-6])$/)||k.match(/^grade-?([2-6])$/);
+  if(km)return "g"+km[1];
   return null;
 }
 function importBackup(payload){
@@ -5296,7 +5474,7 @@ function codexDefeatedCount(codex){
 function updateHUD(){
   ensureNightToday(); /* 跨日換篇／補計每日獎勵後再顯示金幣與進度 */
   $("hud-lv").textContent="Lv."+P.level;
-  $("hud-hero-name").textContent=GRADE_NAME[GRADE];
+  $("hud-hero-name").textContent=GRADE_NAME[GRADE]+"・"+GRADE_TITLE[GRADE];
   var hudMap=$("hud-map");if(hudMap)hudMap.textContent=MAPS[CUR_MAP].name+" "+MAPS[CUR_MAP].lvText
     +(TEST_MODE[GRADE]?"・測試用":"");
   $("hp-fill").style.width=clamp(P.hp/maxHp()*100,0,100)+"%";
@@ -5364,7 +5542,7 @@ function loadGrade(g){
       return null;
     }
   }
-  GRADE=g;
+  GRADE=g;document.body.dataset.grade=g;
   var testRec=readTestState(g);
   TEST_MODE[g]=!!testRec;TEST_FORMAL[g]=testRec?testRec.formal:null;
   var d=testRec?testRec.test:readSave(g);
@@ -5397,8 +5575,8 @@ function loadGrade(g){
   return d.rescuedNote||"";
 }
 function refreshSelectSummaries(){
-  ["g2","g4"].forEach(function(g){
-    var d=readSave(g),el=$("sel-"+g+"-save");
+  GRADES.forEach(function(g){
+    var d=readSave(g),el=$("sel-"+g+"-save"); if(!el)return;
     var has=false;
     try{has=!!localStorage.getItem(SAVE_KEY[g])}catch(e){}
     el.textContent="目前進度：Lv."+d.level
@@ -5423,7 +5601,7 @@ function openSelect(){
   var ov=$("select-overlay");ov.classList.add("open");ov.style.display="flex";ov.style.zIndex="9999";
   modalOpen=true;try{stopAllMovement();}catch(e){}
 }
-/* v1181 首頁強制選年級：每次開啟／重載／bfcache 還原／回前景都先回首頁。
+/* v1182 首頁強制選年級：每次開啟／重載／bfcache 還原／回前景都先回首頁。
    根因：iOS App 從 bfcache／背景還原時，DOM 停在「選擇層已關閉＋上次勇者」
    的狀態，舊版只在 SW 可用時 pageshow 查更新、visibility 只查更新，
    沒有重開選擇層，所以 PIN 在、首頁年級卡卻不見。
@@ -5476,8 +5654,7 @@ function chooseGrade(g){
   if(TEST_MODE[g])startMsg="測試用：全部地圖暫時可通行（不記通關、不給獎勵、不影響圖鑑）。"+startMsg;
   toast((rescuedNote?rescuedNote+" ":"")+startMsg,rescuedNote?7200:5200);
 }
-$("sel-g2").addEventListener("click",function(){chooseGrade("g2")});
-$("sel-g4").addEventListener("click",function(){chooseGrade("g4")});
+GRADES.forEach(function(g){var el=$("sel-"+g);if(el)el.addEventListener("click",function(){chooseGrade(g)});});
 $("btn-switch-hero").addEventListener("click",function(){if(!modalOpen)openSelect()});
 
 /* ================= 像素備援角色（立繪載入前用） ================= */
@@ -6023,7 +6200,7 @@ function drawMapHero(t){
     }
   }
   ctx.fillStyle="#fff";ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-  ctx.fillText(GRADE_NAME[GRADE],P.x,P.y+34-heroH-bob); /* 完整年級名稱，不加舊覺醒標籤 */
+  ctx.fillText(GRADE_NAME[GRADE]+"・"+GRADE_TITLE[GRADE],P.x,P.y+34-heroH-bob); /* 完整年級名稱，不加舊覺醒標籤 */
 }
 function drawMonsterOnMap(def,mx,my,width,t,label,flip,sub){
   ensureMonsterImg(def); /* 水彩立繪未載入前先觸發載入，不用像素備援圖代替 */
@@ -6554,7 +6731,7 @@ $("btn-install-now").addEventListener("click",async function(){
   syncInstallUI();
 });
 syncInstallUI();
-/* 離線快取＋強制更新（v1181，與 App 版同規格的適用部分）：
+/* 離線快取＋強制更新（v1182，與 App 版同規格的適用部分）：
    先試著接管整個遊戲（根目錄部署時可行）；公開分享環境只提供 assets/
    檔案、作用範圍被限制時，退回只快取主要圖片並如實顯示狀態。
    強制更新：SW 網址帶版本查詢字串、updateViaCache:"none" 不吃 HTTP
@@ -6562,7 +6739,7 @@ syncInstallUI();
    新版安裝完成就叫它立刻接管（SKIP_WAITING），接管後自動重載一次，
    避免 iPad App 還原舊快取、停在沒有選年級／PIN 的舊畫面。
    重載有防迴圈保護（同版本 15 秒內只重載一次），存檔 key 不變。 */
-var APP_UPDATE={swUrl:"sw.js?v=v1181",version:"v1181",reg:null,
+var APP_UPDATE={swUrl:"sw.js?v=v1182",version:"v1182",reg:null,
   hadController:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
   reloading:false};
 function appUpdateReloadOnce(reason){
@@ -6629,7 +6806,7 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
 }else{
   pwaSwState="unsupported";syncInstallUI();
 }
-/* v1181 手動強制更新：只清 Cache Storage + 解除 SW，不動 localStorage/IndexedDB 存檔 */
+/* v1182 手動強制更新：只清 Cache Storage + 解除 SW，不動 localStorage/IndexedDB 存檔 */
 function forceAppUpdate(){
   try{if(typeof saveReady!=="undefined"&&saveReady&&typeof saveGame==="function")saveGame();}catch(e){}
   var jobs=[];
@@ -7790,7 +7967,7 @@ $("item-detail-overlay").addEventListener("click",function(e){
 });
 /* 面板一致關閉：右上角固定「×」＋Esc 關最上層面板。
    背包關閉回到來源（商店／戰鬥／野外）；書庫關閉回到題目或野外；
-   戰鬥中不設 Esc 關閉（避免誤觸離場），選年級畫面 Esc 不關閉（v1181 必須點卡）。 */
+   戰鬥中不設 Esc 關閉（避免誤觸離場），選年級畫面 Esc 不關閉（v1182 必須點卡）。 */
 function closeGuidePanel(){
   $("guide-overlay").classList.remove("open");
   modalOpen=false;stopAllMovement();
@@ -7816,7 +7993,7 @@ window.addEventListener("keydown",function(e){
   if($("forge-overlay").classList.contains("open")){closeOverlay("forge-overlay");return;}
   if($("shop-overlay").classList.contains("open")){closeOverlay("shop-overlay");return;}
   if($("secret-overlay").classList.contains("open")){closeOverlay("secret-overlay");return;}
-  /* v1181：選擇年級層不接受 Esc 關閉——每次開啟／回前景必須點年級卡才進遊戲，
+  /* v1182：選擇年級層不接受 Esc 關閉——每次開啟／回前景必須點年級卡才進遊戲，
      不得用 Esc 繞過、直接恢復上次勇者。 */
 });
 $("btn-battle-bag").addEventListener("click",function(){
@@ -8293,7 +8470,7 @@ function syncBattleHero(){
   }
   img.classList.toggle("battle-awakened",!!battleAwk);
   $("battle-stage").classList.toggle("awaken-active",!!battleAwk);
-  $("b-hero-name").textContent=GRADE_NAME[GRADE];
+  $("b-hero-name").textContent=GRADE_NAME[GRADE]+"・"+GRADE_TITLE[GRADE];
   var parts=[];
   
   if(battleAwk)parts.push("戰鬥覺醒 +25%（剩 "+B.awakenTurns+" 題）");
@@ -9896,7 +10073,7 @@ function unitSectionHtml(data){
         +"・英文 "+bySubj.english+"；模板題 "+tmpl+"）；"
         +"科目出題權重英50／國25／數25（YI裁決）。<br>";})()
     +(function(){
-      var bank=parentGrade==="g2"?QBANK_G2:QBANK_G4;
+      var bank=bankForGrade(parentGrade);
       var done=(data.learn&&data.learn.done)||{};
       var byS={chinese:0,math:0,english:0},doneN=0;
       bank.forEach(function(q){
@@ -9912,7 +10089,7 @@ function unitSectionHtml(data){
         +"最近200題內權重大幅降低、錯題隔3場複習、同場不重複）。<br>";
     })()
     +(function(){
-      var es=englishScopeStats(parentGrade==="g2"?QBANK_G2:QBANK_G4);
+      var es=englishScopeStats(bankForGrade(parentGrade));
       var topics=Object.keys(es.byTopic).map(function(t){
         return t+" "+es.byTopic[t];}).join("・");
       return "英文考試範圍（華盛頓2年級文法複習）：可抽 <b>"+es.scope+"</b> 題（"
@@ -9947,7 +10124,7 @@ function unitSectionHtml(data){
       +SUBJECT_LABEL[subj]+"單元</summary>"+rows+"</details>";
   });
   html+='<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇＋v1177家長PIN鎖與Kling正常人物＋v1178強制更新＋v1181首頁強制選年級）</button></div>'
+    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇＋v1177家長PIN鎖與Kling正常人物＋v1178強制更新＋v1182首頁強制選年級）</button></div>'
     +'<div id="selftest-result"></div></div>';
   return html;
 }
@@ -10761,7 +10938,7 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1181",
+    &&BUILD_VERSION==="v1182",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
@@ -10779,7 +10956,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1181",
+    &&BUILD_VERSION==="v1182",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -10788,7 +10965,7 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1181",
+    &&BUILD_VERSION==="v1182",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
   check("年級選擇說明（v1176）",
@@ -10801,7 +10978,7 @@ function runSelfTests(){
     &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
     &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
     &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
-    &&BUILD_VERSION==="v1181",
+    &&BUILD_VERSION==="v1182",
     "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
     +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
@@ -10895,7 +11072,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1181",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1182",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -10975,7 +11152,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1181",
+    &&BUILD_VERSION==="v1182",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -11079,7 +11256,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1181",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1182",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -11165,7 +11342,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1181",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1182",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11284,7 +11461,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1181",
+    &&BUILD_VERSION==="v1182",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11301,7 +11478,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1181",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1182",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -11575,7 +11752,7 @@ function runSelfTests(){
       parentUnlockUntil=Date.now()-1;sessionOk=sessionOk&&!parentUnlocked();
       parentUnlockUntil=savedUntil;refreshParentBtnLabel();
       pinOk=shaOk&&noPlain&&firstOk&&coolOk&&changeOk&&backupNoPin
-        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1181";
+        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1182";
       pinDetail="SHA-256向量"+(shaOk?"對":"錯")
         +"；首次設定加鹽雜湊不存明文"+(noPlain?"✓":"✗")
         +"、正確PIN解鎖/錯誤拒絕"+(firstOk?"✓":"✗")
@@ -11610,7 +11787,7 @@ function runSelfTests(){
     check("Kling正常人物一致（v1177）",heroOk,heroDetail);
     var updOk=false,updDetail="";
     try{
-      var selOpen=!!$("select-overlay")&&!!$("sel-g2")&&!!$("sel-g4");
+      var selOpen=!!$("select-overlay")&&GRADES.every(function(g){return !!$("sel-"+g)&&!!$("sel-"+g+"-save")});
       refreshSelectSummaries();
       var sumOk=/Lv\.\d+/.test($("sel-g2-save").textContent)
         &&/經驗 \d+\/100/.test($("sel-g2-save").textContent)
@@ -11619,18 +11796,18 @@ function runSelfTests(){
         &&/經驗 \d+\/100/.test($("sel-g4-save").textContent)
         &&/金幣 \d+/.test($("sel-g4-save").textContent);
       lockParent();
-      updOk=BUILD_VERSION==="v1181"
+      updOk=BUILD_VERSION==="v1182"
         &&typeof APP_UPDATE!=="undefined"
-        &&APP_UPDATE.version==="v1181"
-        &&APP_UPDATE.swUrl==="sw.js?v=v1181"
+        &&APP_UPDATE.version==="v1182"
+        &&APP_UPDATE.swUrl==="sw.js?v=v1182"
         &&typeof checkForAppUpdate==="function"
         &&typeof appUpdateReloadOnce==="function"
         &&typeof forceHomeSelect==="function"
         &&selOpen&&sumOk&&!parentUnlocked();
-      updDetail="版本v1181＋SW版本查詢字串/updateViaCache none/前景與bfcache檢查新版、新版接管自動重載（防迴圈）"
+      updDetail="版本v1182＋SW版本查詢字串/updateViaCache none/前景與bfcache檢查新版、新版接管自動重載（防迴圈）"
         +(updOk?"✓":"✗")+"；首頁兩張年級卡＋本機存檔Lv/經驗/金幣摘要、pageshow/回前景強制重開選擇層、家長頁上鎖需PIN";
     }catch(e){updDetail="例外："+(e&&e.message||e);}
-    check("強制更新＋首頁強制選年級（v1181）",updOk,updDetail);
+    check("強制更新＋首頁強制選年級（v1182）",updOk,updDetail);
   })();
   return results;
 }
@@ -11739,7 +11916,7 @@ function pickSubjectQuota(){
   return {chinese:1,math:2,english:3};
 }
 function buildQuestions(def,opts){
-  var bank=(GRADE==="g2"?QBANK_G2:QBANK_G4).filter(function(q){
+  var bank=bankForGrade(GRADE).filter(function(q){
     var m=QBANK_BY_ID[q.id];
     /* 待補單元／轉換失敗不上線、不刪除；英文只出考試範圍（v1169）：
        一般/追擊/弱點/錯題複習/夜讀填題全從此 bank 抽，非範圍英文題停用 */
@@ -12021,7 +12198,7 @@ function bossGiftedQ(q){
 function buildBossQuestions(def){
   var base=buildQuestions(def);
   var used={};base.forEach(function(q){used[q.id]=true});
-  var bank=(GRADE==="g2"?QBANK_G2:QBANK_G4).filter(function(q){
+  var bank=bankForGrade(GRADE).filter(function(q){
     var m=QBANK_BY_ID[q.id];
     return (!m||m.status==="online")&&englishDrawAllowed(q)
       &&!q.passage_id&&!used[q.id]; /* 英文只出考試範圍（v1169） */
@@ -12233,8 +12410,8 @@ var DIFFICULTIES={
     hpBoss:2.0,dmg:{normal:10,elite:16,boss:20},challengeShift:2,rewardMult:1.15,regenMult:1.5}
 };
 function normalizeParentSettings(raw){
-  var out={g2:{insight:true,difficulty:"normal"},g4:{insight:true,difficulty:"normal"}};
-  if(raw&&typeof raw==="object")["g2","g4"].forEach(function(g){
+  var out={};GRADES.forEach(function(g){out[g]={insight:true,difficulty:"normal"}});
+  if(raw&&typeof raw==="object")GRADES.forEach(function(g){
     if(raw[g]&&raw[g].insight===false)out[g].insight=false;
     if(raw[g]&&DIFFICULTIES[raw[g].difficulty])out[g].difficulty=raw[g].difficulty;
   });
@@ -14913,7 +15090,7 @@ function badgesFor(data){
 }
 /* 家長頁存檔區（輪 1 只加這區）：兩勇者等級＋最後存檔、快照清單／還原、匯出、異常次數 */
 function saveSectionHtml(){
-  var rows=["g2","g4"].map(function(g){
+  var rows=GRADES.map(function(g){
     var d=readSave(g),info=d._info||{};
     return GRADE_NAME[g]+"：Lv."+d.level+"・最後存檔 "+fmtSaveTime(info.lastPlayedAt)
       +"・存檔格式 "+(info.exists?"v"+info.formatVersion:"尚未建立")
@@ -15465,8 +15642,7 @@ function renderParentBox(){
     +'<img class="kling-portrait parent-hero-thumb" src="assets/img-761a1f532c94.webp" alt="目前查看勇者的正常狀態立繪">'
     +'<h3>家長看：收集與學習進度</h3>'
     +'<div class="parent-tabs">'
-    +'<button type="button" data-parent="g2" class="'+(parentGrade==="g2"?"on":"")+'">小學二年級勇者</button>'
-    +'<button type="button" data-parent="g4" class="'+(parentGrade==="g4"?"on":"")+'">小學四年級勇者</button>'
+    +GRADES.map(function(g){return '<button type="button" data-parent="'+g+'" class="'+(parentGrade===g?"on":"")+'">'+GRADE_NAME[g]+'</button>';}).join("")
     +'</div>'
     +GRADE_NAME[parentGrade]+"：目前在"+MAPS[clamp(Math.floor(Number(data.mapIdx))||0,0,MAPS.length-1)].name
     +"・Lv."+data.level+"・金幣 "+data.coins
