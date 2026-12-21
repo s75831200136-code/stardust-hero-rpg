@@ -1567,7 +1567,7 @@
       <button class="hud-btn" id="mode-touch" type="button">平板模式</button>
       <button class="hud-btn" id="mode-pc" type="button">電腦模式</button>
       <button class="hud-btn install-entry" id="btn-install" type="button">📲 安裝 App（無網址列）</button>
-      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1190，不刪存檔）</button>
+      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1192，不刪存檔）</button>
     </div>
     <h3>試玩目標</h3>
   <nav id="quests" aria-label="雛形試玩目標">
@@ -2060,8 +2060,8 @@
       <span class="sel-go">用小學六年級勇者出發</span>
     </button>
   </div>
-  <p class="build-version" id="build-version-sel">版本 v1190（獅王焚天獅吼＋Kling 走路動畫＋五勇者＋家長 PIN 鎖）</p>
-  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1190，不刪存檔）</button>
+  <p class="build-version" id="build-version-sel">版本 v1192（四形態技能影片＋獅王登場技能＋Kling 走路＋五勇者＋家長 PIN 鎖）</p>
+  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1192，不刪存檔）</button>
 </div>
 <script>
 /* v1188 首頁守護：不依賴主程式初始化。iOS App 還原舊 DOM、主程式錯誤或
@@ -3709,7 +3709,7 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1190"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1192"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
 var GRADES=["g2","g3","g4","g5","g6"];
 var GRADE_NUM={g2:2,g3:3,g4:4,g5:5,g6:6};
@@ -6896,7 +6896,7 @@ syncInstallUI();
    新版安裝完成就叫它立刻接管（SKIP_WAITING），接管後自動重載一次，
    避免 iPad App 還原舊快取、停在沒有選年級／PIN 的舊畫面。
    重載有防迴圈保護（同版本 15 秒內只重載一次），存檔 key 不變。 */
-var APP_UPDATE={swUrl:"sw.js?v=v1190",version:"v1190",reg:null,
+var APP_UPDATE={swUrl:"sw.js?v=v1192",version:"v1192",reg:null,
   hadController:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
   reloading:false};
 function appUpdateReloadOnce(reason){
@@ -11095,7 +11095,7 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1190",
+    &&BUILD_VERSION==="v1192",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
@@ -11113,7 +11113,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1190",
+    &&BUILD_VERSION==="v1192",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -11122,7 +11122,7 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1190",
+    &&BUILD_VERSION==="v1192",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
   check("年級選擇說明（v1176）",
@@ -11135,7 +11135,7 @@ function runSelfTests(){
     &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
     &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
     &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
-    &&BUILD_VERSION==="v1190",
+    &&BUILD_VERSION==="v1192",
     "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
     +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
@@ -11229,7 +11229,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1190",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1192",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -11309,7 +11309,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1190",
+    &&BUILD_VERSION==="v1192",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -11413,7 +11413,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1190",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1192",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -11499,7 +11499,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1190",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1192",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11618,7 +11618,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1190",
+    &&BUILD_VERSION==="v1192",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11635,7 +11635,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1190",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1192",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -11909,7 +11909,7 @@ function runSelfTests(){
       parentUnlockUntil=Date.now()-1;sessionOk=sessionOk&&!parentUnlocked();
       parentUnlockUntil=savedUntil;refreshParentBtnLabel();
       pinOk=shaOk&&noPlain&&firstOk&&coolOk&&changeOk&&backupNoPin
-        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1190";
+        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1192";
       pinDetail="SHA-256向量"+(shaOk?"對":"錯")
         +"；首次設定加鹽雜湊不存明文"+(noPlain?"✓":"✗")
         +"、正確PIN解鎖/錯誤拒絕"+(firstOk?"✓":"✗")
@@ -11953,10 +11953,10 @@ function runSelfTests(){
         &&/經驗 \d+\/100/.test($("sel-g4-save").textContent)
         &&/金幣 \d+/.test($("sel-g4-save").textContent);
       lockParent();
-      updOk=BUILD_VERSION==="v1190"
+      updOk=BUILD_VERSION==="v1192"
         &&typeof APP_UPDATE!=="undefined"
-        &&APP_UPDATE.version==="v1190"
-        &&APP_UPDATE.swUrl==="sw.js?v=v1190"
+        &&APP_UPDATE.version==="v1192"
+        &&APP_UPDATE.swUrl==="sw.js?v=v1192"
         &&typeof checkForAppUpdate==="function"
         &&typeof appUpdateReloadOnce==="function"
         &&typeof forceHomeSelect==="function"
@@ -13112,6 +13112,17 @@ function playStarwordVideo(sub,done){
     img:"assets/img-4abaea21e657.webp"},done);
 }
 window.playStarwordVideo=playStarwordVideo;
+var FORM_VIDEOS={
+  gear:{src:"assets/skill-gear.mp4",name:"萬機轟鳴",color:"#ffb03c",img:"assets/img-d4011774f2b7.webp"},
+  poemsword:{src:"assets/skill-poemsword.mp4",name:"千里江陵",color:"#2ee6a8",img:"assets/img-969c75747d7f.webp"},
+  stardust:{src:"assets/skill-stardust.mp4",name:"創世星塵爆",color:"#b98bff",img:"assets/img-c49eefad0901.webp"}
+};
+function playFormVideo(formId,sub,done){
+  var cfg=FORM_VIDEOS[formId];
+  if(!cfg){if(done)done();return;}
+  playSkillVideo({src:cfg.src,name:cfg.name,sub:sub||cfg.name,color:cfg.color,pos:"center center",img:cfg.img},done);
+}
+window.playFormVideo=playFormVideo;
 function playLionIntroVideo(def,done){
   playSkillVideo({src:"assets/boss-lion-intro.mp4",name:"星焰獅王",
     sub:(def&&def.attr?def.attr:"精英首領")+"・Lv"+(def?effMonsterLv(def):7)+" 登場！",
@@ -14803,7 +14814,7 @@ function onWrong(btn){
     if(lethalRes.lethal){defeat(msg+note);return;}
     proceedAfterQuestion(msg+note);
   };
-  /* v1190 星焰獅王答錯／首領技能：全螢幕焚天獅吼，傷害已於上方結算一次，
+  /* v1192 星焰獅王答錯／首領技能：全螢幕焚天獅吼，傷害已於上方結算一次，
      影片播完／點跳過／逾時只進一次怪物攻擊動畫與後續結算 */
   if(B.monsterId==="lion"&&typeof window.playLionSkillVideo==="function"){
     window.playLionSkillVideo((chargedFire?"蓄力重擊・":"")+"星焰獅王使出焚天獅吼！",function(){
@@ -16618,7 +16629,7 @@ const MAP_SPECS = [
                     { mech: "charge", name: "熔火蓄力", every: 3, cd: 3 },
                     { mech: "shield", name: "熔岩護盾", every: 4, cd: 3, breakSubj: "weak" },
                 ] },
-            { id: "abyssdemon", name: "深淵炎魔", lv: 56, recLv: 54, hp: 380, power: 66, shape: "dragon", elite: true, boss: true,
+            { id: "abyssdemon", name: "深淵炎魔", lv: 56, recLv: 54, hp: 380, power: 66, shape: "dragon", elite: true, boss: true, img: "assets/boss-05-abyss-flame.webp", attackImg: "assets/boss-05-abyss-flame.webp",
                 pal: { body: "#6e1503", dark: "#2a0601", belly: "#ff9a5c", accent: "#ffe14d", eye: "#fff7cc" },
                 feat: { horns: true, bigWings: true, glowEyes: true }, attr: "炎魔・首領", skill: "深淵炎獄",
                 line: "打倒我，霜封雪原的門才會為你而開！", aura: "255,90,20",
@@ -17083,7 +17094,7 @@ function installNewMaps() {
             MONSTERS[mon.id] = {
                 id: mon.id, name: mon.name, lv: mon.lv,
                 ...(mon.elite ? { elite: true } : {}), ...(mon.boss ? { boss: true } : {}),
-                mapIdx: spec.idx, shape: mon.shape, pal: mon.pal, feat: mon.feat ?? {},
+                mapIdx: spec.idx, shape: mon.shape, pal: mon.pal, feat: mon.feat ?? {}, ...(mon.img ? { img: mon.img, attackImg: mon.attackImg || mon.img } : {}),
                 alt: mon.alt, attr: mon.attr, subj: null, region: spec.name,
                 recLv: mon.recLv, power: mon.power, hp: mon.hp,
                 challengeCount: 3, challengePct: 50,
@@ -20160,6 +20171,10 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
       if (B) B.animating = true;
       window.playStarwordVideo(`星語形態 Lv${s.forms[formId].lv}・${form.passive}｜持續2題，答錯立即解除`,
         () => { if (B) B.animating = false; updateBattleUi(); });
+    } else if (typeof window.playFormVideo === "function") {
+      if (B) B.animating = true;
+      window.playFormVideo(formId, `${form.name} Lv${s.forms[formId].lv}・${form.passive}｜持續2題，答錯立即解除`,
+        () => { if (B) B.animating = false; updateBattleUi(); });
     } else if (typeof window.playSkillCinema === "function") {
       if (B) B.animating = true;
       window.playSkillCinema({
@@ -20176,7 +20191,7 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
   function formImgTag(id, cls, extra) {
     return `<img class="${cls || "th-form-img"}" src="${FORM_IMG[id]}" alt="${FORM_ALT[id]}" loading="lazy" decoding="async" ${extra || ""}>`;
   }
-  const BOSS_ART = { lion: "assets/img-859957c7ea0e.webp", eldertree: "assets/boss-02-ancient-tree.webp", stormeagle: "assets/boss-03-storm-eagle.webp", ruinlord: "assets/boss-04-relic-starlord.webp" }; /* Kling 首領主圖：登場特寫 */
+  const BOSS_ART = { lion: "assets/img-859957c7ea0e.webp", eldertree: "assets/boss-02-ancient-tree.webp", stormeagle: "assets/boss-03-storm-eagle.webp", ruinlord: "assets/boss-04-relic-starlord.webp", abyssdemon: "assets/boss-05-abyss-flame.webp" }; /* Kling 首領主圖：登場特寫 */
   function showBossCutin(def) {
     let el = document.getElementById("th-boss-cutin");
     if (!el) {
@@ -20318,7 +20333,14 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
         mul: "步驟：①先想每份多少、有幾份 ②用乘法：先算個位、再算十位 ③檢查單位。",
         div: "步驟：①想乘法：除數×？＝被除數 ②那個數就是每份的量 ③用乘法驗算。"
       };
-      win2.toast(`機關步驟提示：${unit && steps[unit] || q?.hint || "先圈出題目給的數字，想想用加減乘除哪一種。"}（不直接給答案）`, 6000);
+      const hintMsg = `機關步驟提示：${unit && steps[unit] || q?.hint || "先圈出題目給的數字，想想用加減乘除哪一種。"}（不直接給答案）`;
+      if (typeof window.playFormVideo === "function") {
+        B.animating = true;
+        window.playFormVideo("gear", "機關形態・萬機轟鳴",
+          () => { B.animating = false; win2.toast(hintMsg, 6000); updateBattleUi(); });
+      } else {
+        win2.toast(hintMsg, 6000);
+      }
     } else if (formId === "poemsword" || formId === "stardust") {
       B.__thSkillUsed = true;
       const hadShield = !!B.es?.shield?.active;
@@ -20328,7 +20350,11 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
       B.monHp = Math.max(1, B.monHp - dmg);
       win2.toast(`${FORMS[formId].skillName}！${hadShield ? "護盾打破！" : ""}額外一擊 -${dmg}。`, 4200);
       win2.updateBattleBars?.();
-      if (typeof window.playSkillCinema === "function") {
+      if (typeof window.playFormVideo === "function") {
+        B.animating = true;
+        window.playFormVideo(formId, `${FORMS[formId].skillName}・額外一擊 -${dmg}${hadShield ? "・護盾打破！" : ""}`,
+          () => { B.animating = false; updateBattleUi(); });
+      } else if (typeof window.playSkillCinema === "function") {
         B.animating = true;
         window.playSkillCinema({name: FORMS[formId].skillName, sub: `額外一擊 -${dmg}${hadShield ? "・護盾打破！" : ""}`,
           img: FORM_IMG[formId], monImg: B.def?.img || "", color: FORMS[formId].color, duration: 5000},
