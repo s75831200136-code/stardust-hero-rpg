@@ -4,7 +4,7 @@
  "description": "小二・小四學習 RPG：探索地圖、答題戰鬥、變身與收集寶物。安裝到主畫面後全螢幕開啟，沒有網址列。",
  "lang": "zh-Hant",
  "id": "./index.html",
- "start_url": "./index.html?v=v1178",
+ "start_url": "./index.html?v=v1179",
  "scope": "./",
  "display": "fullscreen",
  "display_override": [
