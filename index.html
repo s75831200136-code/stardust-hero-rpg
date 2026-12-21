@@ -1567,7 +1567,7 @@
       <button class="hud-btn" id="mode-touch" type="button">平板模式</button>
       <button class="hud-btn" id="mode-pc" type="button">電腦模式</button>
       <button class="hud-btn install-entry" id="btn-install" type="button">📲 安裝 App（無網址列）</button>
-      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1192，不刪存檔）</button>
+      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1199，不刪存檔）</button>
     </div>
     <h3>試玩目標</h3>
   <nav id="quests" aria-label="雛形試玩目標">
@@ -2060,8 +2060,8 @@
       <span class="sel-go">用小學六年級勇者出發</span>
     </button>
   </div>
-  <p class="build-version" id="build-version-sel">版本 v1192（四形態技能影片＋獅王登場技能＋Kling 走路＋五勇者＋家長 PIN 鎖）</p>
-  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1192，不刪存檔）</button>
+  <p class="build-version" id="build-version-sel">版本 v1199（四形態技能影片＋獅王登場技能＋Kling 走路＋五勇者＋家長 PIN 鎖）</p>
+  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1199，不刪存檔）</button>
 </div>
 <script>
 /* v1188 首頁守護：不依賴主程式初始化。iOS App 還原舊 DOM、主程式錯誤或
@@ -3709,7 +3709,7 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1192"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1199"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
 var GRADES=["g2","g3","g4","g5","g6"];
 var GRADE_NUM={g2:2,g3:3,g4:4,g5:5,g6:6};
@@ -6896,7 +6896,7 @@ syncInstallUI();
    新版安裝完成就叫它立刻接管（SKIP_WAITING），接管後自動重載一次，
    避免 iPad App 還原舊快取、停在沒有選年級／PIN 的舊畫面。
    重載有防迴圈保護（同版本 15 秒內只重載一次），存檔 key 不變。 */
-var APP_UPDATE={swUrl:"sw.js?v=v1192",version:"v1192",reg:null,
+var APP_UPDATE={swUrl:"sw.js?v=v1199",version:"v1199",reg:null,
   hadController:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
   reloading:false};
 function appUpdateReloadOnce(reason){
@@ -11095,7 +11095,7 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1192",
+    &&BUILD_VERSION==="v1199",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
@@ -11113,7 +11113,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1192",
+    &&BUILD_VERSION==="v1199",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -11122,7 +11122,7 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1192",
+    &&BUILD_VERSION==="v1199",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
   check("年級選擇說明（v1176）",
@@ -11135,7 +11135,7 @@ function runSelfTests(){
     &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
     &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
     &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
-    &&BUILD_VERSION==="v1192",
+    &&BUILD_VERSION==="v1199",
     "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
     +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
@@ -11229,7 +11229,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1192",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1199",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -11309,7 +11309,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1192",
+    &&BUILD_VERSION==="v1199",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -11413,7 +11413,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1192",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1199",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -11499,7 +11499,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1192",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1199",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11618,7 +11618,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1192",
+    &&BUILD_VERSION==="v1199",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11635,7 +11635,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1192",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1199",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -11909,7 +11909,7 @@ function runSelfTests(){
       parentUnlockUntil=Date.now()-1;sessionOk=sessionOk&&!parentUnlocked();
       parentUnlockUntil=savedUntil;refreshParentBtnLabel();
       pinOk=shaOk&&noPlain&&firstOk&&coolOk&&changeOk&&backupNoPin
-        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1192";
+        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1199";
       pinDetail="SHA-256向量"+(shaOk?"對":"錯")
         +"；首次設定加鹽雜湊不存明文"+(noPlain?"✓":"✗")
         +"、正確PIN解鎖/錯誤拒絕"+(firstOk?"✓":"✗")
@@ -11953,10 +11953,10 @@ function runSelfTests(){
         &&/經驗 \d+\/100/.test($("sel-g4-save").textContent)
         &&/金幣 \d+/.test($("sel-g4-save").textContent);
       lockParent();
-      updOk=BUILD_VERSION==="v1192"
+      updOk=BUILD_VERSION==="v1199"
         &&typeof APP_UPDATE!=="undefined"
-        &&APP_UPDATE.version==="v1192"
-        &&APP_UPDATE.swUrl==="sw.js?v=v1192"
+        &&APP_UPDATE.version==="v1199"
+        &&APP_UPDATE.swUrl==="sw.js?v=v1199"
         &&typeof checkForAppUpdate==="function"
         &&typeof appUpdateReloadOnce==="function"
         &&typeof forceHomeSelect==="function"
@@ -13123,6 +13123,24 @@ function playFormVideo(formId,sub,done){
   playSkillVideo({src:cfg.src,name:cfg.name,sub:sub||cfg.name,color:cfg.color,pos:"center center",img:cfg.img},done);
 }
 window.playFormVideo=playFormVideo;
+/* 進化動畫（基本形態→目標形態）：變身時先播進化、再接技能影片。
+   四形態進化影片已齊（星語／機關／詩劍／星塵完全體）。
+   播完／跳過／逾時／失敗都只呼叫一次 done
+   （沿用 playSkillVideo 保底，失敗退回中央招式電影）。 */
+var EVOLUTION_VIDEOS={
+  starword:{src:"assets/evo-starword.mp4",name:"星語形態進化",color:"#37d5ff",img:"assets/img-4abaea21e657.webp"},
+  gear:{src:"assets/evo-gear.mp4",name:"機關形態進化",color:"#ffb03c",img:"assets/img-d4011774f2b7.webp"},
+  poemsword:{src:"assets/evo-poemsword.mp4",name:"詩劍形態進化",color:"#2ee6a8",img:"assets/img-969c75747d7f.webp"},
+  stardust:{src:"assets/evo-stardust.mp4",name:"星塵完全體進化",color:"#b98bff",img:"assets/img-c49eefad0901.webp"}
+};
+function hasEvolutionVideo(formId){return !!EVOLUTION_VIDEOS[formId];}
+window.hasEvolutionVideo=hasEvolutionVideo;
+function playEvolutionVideo(formId,sub,done){
+  var cfg=EVOLUTION_VIDEOS[formId];
+  if(!cfg){if(done)done();return;}
+  playSkillVideo({src:cfg.src,name:cfg.name,sub:sub||cfg.name,color:cfg.color,pos:"center center",img:cfg.img},done);
+}
+window.playEvolutionVideo=playEvolutionVideo;
 function playLionIntroVideo(def,done){
   playSkillVideo({src:"assets/boss-lion-intro.mp4",name:"星焰獅王",
     sub:(def&&def.attr?def.attr:"精英首領")+"・Lv"+(def?effMonsterLv(def):7)+" 登場！",
@@ -14814,7 +14832,7 @@ function onWrong(btn){
     if(lethalRes.lethal){defeat(msg+note);return;}
     proceedAfterQuestion(msg+note);
   };
-  /* v1192 星焰獅王答錯／首領技能：全螢幕焚天獅吼，傷害已於上方結算一次，
+  /* v1199 星焰獅王答錯／首領技能：全螢幕焚天獅吼，傷害已於上方結算一次，
      影片播完／點跳過／逾時只進一次怪物攻擊動畫與後續結算 */
   if(B.monsterId==="lion"&&typeof window.playLionSkillVideo==="function"){
     window.playLionSkillVideo((chargedFire?"蓄力重擊・":"")+"星焰獅王使出焚天獅吼！",function(){
@@ -16681,7 +16699,7 @@ const MAP_SPECS = [
                     { mech: "shield", name: "冰晶護盾", every: 4, cd: 3, breakSubj: "weak" },
                     { mech: "shuffle", name: "暴風雪亂流", every: 4, cd: 4 },
                 ] },
-            { id: "polardragon", name: "極地冰龍", lv: 66, recLv: 64, hp: 425, power: 78, shape: "dragon", elite: true, boss: true,
+            { id: "polardragon", name: "極地冰龍", lv: 66, recLv: 64, hp: 425, power: 78, shape: "dragon", elite: true, boss: true, img: "assets/boss-06-ice-dragon.webp", attackImg: "assets/boss-06-ice-dragon.webp",
                 pal: { body: "#7fc4ee", dark: "#24507a", belly: "#eaf8ff", accent: "#ffffff", eye: "#bdf0ff" },
                 feat: { horns: true, bigWings: true, crystal: true, glowEyes: true }, attr: "冰龍・首領", skill: "極地冰獄",
                 line: "打倒我，雷霆天空島的門才會為你而開！", aura: "120,210,255",
@@ -16733,11 +16751,11 @@ const MAP_SPECS = [
                     { mech: "charge", name: "雷霆蓄力", every: 3, cd: 3 },
                     { mech: "doublebite", name: "雷爪連擊", prob: 0.3, cd: 2 },
                 ] },
-            { id: "stormgod", name: "天空島雷神", lv: 80, recLv: 77, hp: 475, power: 92, shape: "golem", elite: true, boss: true,
+            { id: "stormgod", name: "天空島雷神", lv: 80, recLv: 77, hp: 475, power: 92, shape: "golem", elite: true, boss: true, img: "assets/boss-07-thunder-god.webp", attackImg: "assets/boss-07-thunder-god.webp",
                 pal: { body: "#2b3566", dark: "#0e1430", belly: "#8fa3e8", accent: "#ffe14d", eye: "#fff7cc" },
                 feat: { crown: true, cape: true, crystal: true, glowEyes: true }, attr: "雷神・首領", skill: "萬雷審判",
                 line: "打倒我，虛空星海的門才會為你而開！", aura: "255,215,60",
-                alt: "天空島雷神：戴雷冠、披深藍披風的雷神，胸口雷晶發光",
+                alt: "天空島雷神：白金雷甲、巨大金色雷翼，持雷霆長槍站在天空島上",
                 skills: [
                     { mech: "charge", name: "萬雷蓄力", every: 3, cd: 3 },
                     { mech: "roar", name: "雷神咆哮", every: 3, cd: 3 },
@@ -16785,11 +16803,11 @@ const MAP_SPECS = [
                     { mech: "shield", name: "虛空護盾", every: 4, cd: 3, breakSubj: "weak" },
                     { mech: "root", name: "星塵再生", every: 3, cd: 3 },
                 ] },
-            { id: "voidlord", name: "星海主宰", lv: 96, recLv: 93, hp: 530, power: 110, shape: "dragon", elite: true, boss: true,
+            { id: "voidlord", name: "星海主宰", lv: 96, recLv: 93, hp: 530, power: 110, shape: "dragon", elite: true, boss: true, img: "assets/boss-08-star-sea.webp", attackImg: "assets/boss-08-star-sea.webp",
                 pal: { body: "#1d1440", dark: "#08041c", belly: "#7a68c9", accent: "#ffd75e", eye: "#ffe9a8" },
                 feat: { horns: true, bigWings: true, crystal: true, glowEyes: true }, attr: "主宰・首領", skill: "星海終焉",
                 line: "走到星海盡頭的勇者啊，讓我看看你最後的星光！", aura: "200,150,255",
-                alt: "星海主宰：深紫色巨龍，雙角與翅膀灑滿星塵，胸口星核發光",
+                alt: "星海主宰：深紫星辰鎧甲與星雲披風，持星光大劍，行星環繞",
                 skills: [
                     { mech: "charge", name: "終焉蓄力", every: 3, cd: 3 },
                     { mech: "roar", name: "主宰咆哮", every: 3, cd: 3 },
@@ -16838,11 +16856,11 @@ const MAP_SPECS = [
                     { mech: "shield", name: "海藍護盾", every: 4, cd: 3, breakSubj: "weak" },
                     { mech: "shuffle", name: "深海亂流", every: 4, cd: 4 },
                 ] },
-            { id: "abyssemperor", name: "深海海皇", lv: 106, recLv: 104, hp: 600, power: 132, shape: "serpent", elite: true, boss: true,
+            { id: "abyssemperor", name: "深海海皇", lv: 106, recLv: 104, hp: 600, power: 132, shape: "serpent", elite: true, boss: true, img: "assets/boss-09-sea-emperor.webp", attackImg: "assets/boss-09-sea-emperor.webp",
                 pal: { body: "#0c3558", dark: "#04182c", belly: "#6ab8e8", accent: "#ffd75e", eye: "#ffe9a8" },
                 feat: { horns: true, fins: true, crystal: true, glowEyes: true }, attr: "海皇・首領", skill: "深海終焉潮",
                 line: "打倒我，還要認識這座城的其他守護者，機械廢都的門才會為你而開！", aura: "90,190,255",
-                alt: "深海海皇：深藍色巨蛟，雙角與鰭鑲著金色珍珠，胸口海核發光",
+                alt: "深海海皇：銀白長髮、深藍金珊瑚鎧與珍珠冠，持藍電三叉戟，水母與沉城環繞",
                 skills: [
                     { mech: "charge", name: "終焉潮蓄力", every: 3, cd: 3 },
                     { mech: "shield", name: "海皇護盾", every: 4, cd: 3, breakSubj: "weak" },
@@ -16890,11 +16908,11 @@ const MAP_SPECS = [
                     { mech: "charge", name: "齒輪蓄力", every: 3, cd: 3 },
                     { mech: "shield", name: "合金護盾", every: 4, cd: 3, breakSubj: "weak" },
                 ] },
-            { id: "mechking", name: "機械君王", lv: 119, recLv: 117, hp: 670, power: 154, shape: "golem", elite: true, boss: true,
+            { id: "mechking", name: "機械君王", lv: 119, recLv: 117, hp: 670, power: 154, shape: "golem", elite: true, boss: true, img: "assets/boss-10-mecha-king.webp", attackImg: "assets/boss-10-mecha-king.webp",
                 pal: { body: "#4a4238", dark: "#1a1610", belly: "#a89a82", accent: "#ff8a3d", eye: "#ffd75e" },
                 feat: { crown: true, cape: true, crystal: true, glowEyes: true }, attr: "君王・首領", skill: "廢都終焉炮",
                 line: "打倒我，還要認識廢都的其他守護者，夢境迴廊的門才會為你而開！", aura: "255,180,80",
-                alt: "機械君王：戴鐵冠、披深灰披風的機械君王，胸口齒輪核心發光",
+                alt: "機械君王：齒輪王冠與機械翼，胸口紅色核心，巨炮臂與紅光能量劍",
                 skills: [
                     { mech: "charge", name: "終焉炮蓄力", every: 3, cd: 3 },
                     { mech: "roar", name: "君王汽笛", every: 3, cd: 3 },
@@ -16956,11 +16974,11 @@ const MAP_SPECS = [
                     { mech: "mist", name: "織夢幻影", every: 3, cd: 3 },
                     { mech: "root", name: "夢絲再生", every: 3, cd: 3 },
                 ] },
-            { id: "nightmareking", name: "夢魘君王", lv: 132, recLv: 130, hp: 740, power: 176, shape: "beast", elite: true, boss: true,
+            { id: "nightmareking", name: "夢魘君王", lv: 132, recLv: 130, hp: 740, power: 176, shape: "beast", elite: true, boss: true, img: "assets/boss-11-nightmare.webp", attackImg: "assets/boss-11-nightmare.webp",
                 pal: { body: "#241040", dark: "#0a0418", belly: "#6a529f", accent: "#ff6ec7", eye: "#ffd7f2" },
                 feat: { horns: true, cape: true, crystal: true, glowEyes: true }, attr: "夢魘・首領", skill: "夢魘終焉",
                 line: "打倒我，還要認識迴廊的其他守護者，創世神殿的門才會為你而開！", aura: "230,140,255",
-                alt: "夢魘君王：深紫色巨獸，雙角與披風灑滿夢塵，胸口夢核發光",
+                alt: "夢魘君王：銀白長髮、黑紫夢魘鎧與彎月冠，持紫光巨鐮，夢境鏡片環繞",
                 skills: [
                     { mech: "charge", name: "夢魘蓄力", every: 3, cd: 3 },
                     { mech: "roar", name: "夢魘咆哮", every: 3, cd: 3 },
@@ -17022,11 +17040,11 @@ const MAP_SPECS = [
                     { mech: "charge", name: "創世蓄力", every: 3, cd: 3 },
                     { mech: "root", name: "原石再生", every: 3, cd: 3 },
                 ] },
-            { id: "genesisgod", name: "創世神王", lv: 142, recLv: 140, hp: 810, power: 202, shape: "golem", elite: true, boss: true,
+            { id: "genesisgod", name: "創世神王", lv: 142, recLv: 140, hp: 810, power: 202, shape: "golem", elite: true, boss: true, img: "assets/boss-12-creation.webp", attackImg: "assets/boss-12-creation.webp",
                 pal: { body: "#3d3418", dark: "#141004", belly: "#c9b06a", accent: "#ffe14d", eye: "#fff7cc" },
                 feat: { crown: true, cape: true, crystal: true, glowEyes: true }, attr: "神王・首領", skill: "創世終焉",
                 line: "走到創世神殿盡頭的勇者啊，讓我看看你全部的星光！", aura: "255,225,120",
-                alt: "創世神王：戴創世金冠、披星塵披風的神王，胸口原石如太陽發光",
+                alt: "創世神王：白金神鎧與十二翼光翼，持創世光劍，行星與星雲環繞",
                 skills: [
                     { mech: "charge", name: "創世蓄力", every: 3, cd: 2 },
                     { mech: "roar", name: "神王咆哮", every: 3, cd: 3 },
@@ -19766,12 +19784,12 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
       name: "鏡像勇者",
       lv: 95,
       elite: true,
-      boss: true,
+      boss: true, img: "assets/mirror-hero.webp", attackImg: "assets/mirror-hero.webp",
       mapIdx: 3,
       shape: "ghost",
       pal: { body: "#8f8fe0", dark: "#22224e", belly: "#e6e6ff", accent: "#ffd75e", eye: "#ffffff" },
       feat: { cape: true, glowEyes: true },
-      alt: "鏡像勇者：和勇者一模一樣、由星塵凝成的影子",
+      alt: "鏡像勇者：藍銀短髮紫眼、黑紫碎鏡鎧甲與碎鏡大劍的暗黑鏡像",
       attr: "鏡像・隱藏首領",
       subj: null,
       region: "星塵通道",
@@ -20167,14 +20185,23 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
     B.__thFormTurns = 2;
     B.__thSkillUsed = false;
     save();
-    if (formId === "starword" && typeof window.playStarwordVideo === "function") {
+    const formSub = `${form.name} Lv${s.forms[formId].lv}・${form.passive}｜持續2題，答錯立即解除`;
+    const playFormSkill = () => {
+      if (formId === "starword" && typeof window.playStarwordVideo === "function") {
+        window.playStarwordVideo(formSub,
+          () => { if (B) B.animating = false; updateBattleUi(); });
+      } else if (typeof window.playFormVideo === "function") {
+        window.playFormVideo(formId, formSub,
+          () => { if (B) B.animating = false; updateBattleUi(); });
+      } else { if (B) B.animating = false; updateBattleUi(); }
+    };
+    if (typeof window.playEvolutionVideo === "function" && typeof window.hasEvolutionVideo === "function" && window.hasEvolutionVideo(formId)) {
+      /* 先播進化動畫（基本→目標形態），播完／跳過後再接技能影片，全程鎖定答題 */
       if (B) B.animating = true;
-      window.playStarwordVideo(`星語形態 Lv${s.forms[formId].lv}・${form.passive}｜持續2題，答錯立即解除`,
-        () => { if (B) B.animating = false; updateBattleUi(); });
-    } else if (typeof window.playFormVideo === "function") {
+      window.playEvolutionVideo(formId, `基本形態 → ${form.name} Lv${s.forms[formId].lv}`, playFormSkill);
+    } else if (formId === "starword" || typeof window.playFormVideo === "function") {
       if (B) B.animating = true;
-      window.playFormVideo(formId, `${form.name} Lv${s.forms[formId].lv}・${form.passive}｜持續2題，答錯立即解除`,
-        () => { if (B) B.animating = false; updateBattleUi(); });
+      playFormSkill();
     } else if (typeof window.playSkillCinema === "function") {
       if (B) B.animating = true;
       window.playSkillCinema({
@@ -20191,7 +20218,7 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
   function formImgTag(id, cls, extra) {
     return `<img class="${cls || "th-form-img"}" src="${FORM_IMG[id]}" alt="${FORM_ALT[id]}" loading="lazy" decoding="async" ${extra || ""}>`;
   }
-  const BOSS_ART = { lion: "assets/img-859957c7ea0e.webp", eldertree: "assets/boss-02-ancient-tree.webp", stormeagle: "assets/boss-03-storm-eagle.webp", ruinlord: "assets/boss-04-relic-starlord.webp", abyssdemon: "assets/boss-05-abyss-flame.webp" }; /* Kling 首領主圖：登場特寫 */
+  const BOSS_ART = { lion: "assets/img-859957c7ea0e.webp", eldertree: "assets/boss-02-ancient-tree.webp", stormeagle: "assets/boss-03-storm-eagle.webp", ruinlord: "assets/boss-04-relic-starlord.webp", abyssdemon: "assets/boss-05-abyss-flame.webp", polardragon: "assets/boss-06-ice-dragon.webp", stormgod: "assets/boss-07-thunder-god.webp", voidlord: "assets/boss-08-star-sea.webp", abyssemperor: "assets/boss-09-sea-emperor.webp", mechking: "assets/boss-10-mecha-king.webp", nightmareking: "assets/boss-11-nightmare.webp", genesisgod: "assets/boss-12-creation.webp", mirrorhero: "assets/mirror-hero.webp" }; /* Kling 首領主圖：登場特寫 */
   function showBossCutin(def) {
     let el = document.getElementById("th-boss-cutin");
     if (!el) {
