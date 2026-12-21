@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <!-- v1175 PWA App 模式：安裝到主畫面後全螢幕開啟、無網址列 -->
 <!-- v1178 強制更新：SW 版本查詢字串＋updateViaCache none＋新版接管自動重載、bfcache 還原重載，避免 iPad App 停在舊快取 -->
-<!-- v1183 首頁強制選年級：選擇層預設開啟；每次開啟／重載／bfcache 還原／回前景都重開兩張年級卡，點卡才進遊戲，不自動恢復上次勇者 -->
+<!-- v1184 首頁強制選年級：選擇層預設開啟；每次開啟／重載／bfcache 還原／回前景都重開兩張年級卡，點卡才進遊戲，不自動恢復上次勇者 -->
 <meta name="theme-color" content="#070b1d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1288,7 +1288,7 @@
   #th-trial-opts button{margin:0!important;min-height:54px}
   #th-trial-opts button:last-child:nth-child(5){grid-column:1/-1;justify-self:center;width:min(50%,520px)!important}
 
-  /* ===== v1183 首頁五卡版面修正：舊寬版 .sel-card width:470px 造成重疊 ===== */
+  /* ===== v1184 首頁五卡版面修正：舊寬版 .sel-card width:470px 造成重疊 ===== */
   #select-overlay{padding:10px 14px;gap:6px;overflow-x:hidden}
   #select-overlay h2{font-size:clamp(34px,4.6vw,52px);line-height:1.15}
   #select-overlay .sel-sub{font-size:14px;line-height:1.45}
@@ -1469,6 +1469,43 @@
   #install-status{font-size:13.5px;line-height:1.7;color:#8fa0dd;font-weight:700;margin:10px 2px 0}
   #btn-install-now{display:none;width:100%;margin:8px 0 2px;font-size:18px;padding:14px 22px}
   #btn-install-now.show{display:block}
+
+  /* ===== v1184 動畫走路＋戰鬥面對面＋中央5秒招式電影 ===== */
+  .battle-stage::before,.battle-stage::after{content:"";position:absolute;bottom:4%;width:34%;height:9%;z-index:1;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 68%);pointer-events:none}
+  .battle-stage::before{left:5%}.battle-stage::after{right:5%}
+  .battle-stage.idle #b-hero-img{animation:faceoffHero 1.65s ease-in-out infinite}
+  .battle-stage.idle #b-mon-img{animation:faceoffMon 1.9s ease-in-out infinite}
+  @keyframes faceoffHero{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-10px) rotate(.7deg)}}
+  @keyframes faceoffMon{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.022)}}
+  .plate.hp-shake{animation:hpPlateShake .55s ease-out}
+  @keyframes hpPlateShake{0%,100%{transform:skewX(-8deg) translateX(0)}18%{transform:skewX(-8deg) translateX(-9px)}38%{transform:skewX(-8deg) translateX(8px)}58%{transform:skewX(-8deg) translateX(-6px)}78%{transform:skewX(-8deg) translateX(4px)}}
+  #skill-cinema{position:fixed;inset:0;z-index:10000;display:none;overflow:hidden;background:radial-gradient(circle at 50% 46%,rgba(38,52,130,.88),rgba(2,4,18,.985) 72%);cursor:pointer;color:#fff}
+  #skill-cinema.show{display:block}
+  #skill-cinema::before,#skill-cinema::after{content:"";position:absolute;left:0;right:0;height:9%;background:#01020a;z-index:8}
+  #skill-cinema::before{top:0}#skill-cinema::after{bottom:0}
+  .cinema-pillar{position:absolute;left:50%;top:0;bottom:0;width:min(48vw,460px);transform:translateX(-50%) scaleX(.25);background:linear-gradient(90deg,transparent,var(--cinema-color,#37d5ff),#fff,var(--cinema-color,#37d5ff),transparent);opacity:0;filter:blur(2px)}
+  #skill-cinema.show .cinema-pillar{animation:cinemaPillar 5s ease-out both}
+  @keyframes cinemaPillar{0%{opacity:0;transform:translateX(-50%) scaleX(.2)}18%{opacity:.78}42%{opacity:.42;transform:translateX(-50%) scaleX(1)}72%{opacity:.9}100%{opacity:0;transform:translateX(-50%) scaleX(1.25)}}
+  .cinema-hero{position:absolute;left:50%;bottom:5%;height:min(82dvh,780px);max-width:72vw;object-fit:contain;border-radius:28px;-webkit-mask-image:radial-gradient(ellipse 72% 88% at 50% 48%,#000 58%,transparent 98%);mask-image:radial-gradient(ellipse 72% 88% at 50% 48%,#000 58%,transparent 98%);transform:translateX(-50%);filter:drop-shadow(0 22px 28px rgba(0,0,0,.72)) drop-shadow(0 0 34px var(--cinema-color,#37d5ff));z-index:3}
+  #skill-cinema.show .cinema-hero{animation:cinemaHero 5s cubic-bezier(.16,.9,.3,1) both}
+  @keyframes cinemaHero{0%{opacity:0;transform:translateX(-125%) translateY(5%) scale(.82) rotate(-5deg)}16%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.03) rotate(0)}34%{transform:translateX(-50%) translateY(-2.5%) scale(1.07)}55%{transform:translateX(-42%) translateY(-5%) scale(1.12) rotate(2deg)}72%{transform:translateX(-30%) translateY(-2%) scale(1.08) rotate(4deg)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+  .cinema-mon{position:absolute;right:4%;bottom:9%;height:min(42dvh,390px);max-width:34vw;object-fit:contain;border-radius:24px;-webkit-mask-image:radial-gradient(ellipse 74% 88% at 50% 48%,#000 60%,transparent 98%);mask-image:radial-gradient(ellipse 74% 88% at 50% 48%,#000 60%,transparent 98%);z-index:2;filter:drop-shadow(0 16px 20px rgba(0,0,0,.7))}
+  #skill-cinema.hit .cinema-mon{animation:cinemaMonHit .8s ease-out both}
+  @keyframes cinemaMonHit{0%{transform:translateX(0) rotate(0);filter:brightness(2.4) drop-shadow(0 0 34px #fff)}35%{transform:translateX(58px) rotate(7deg) scale(.96)}100%{transform:translateX(34px) rotate(4deg)}}
+  .cinema-name{position:absolute;left:50%;top:15%;z-index:6;transform:translate(-50%,-50%) rotate(-4deg);font-size:clamp(42px,8vw,96px);line-height:1.05;font-weight:1000;letter-spacing:.04em;text-align:center;color:#fff;text-shadow:0 0 18px var(--cinema-color,#37d5ff),0 0 46px var(--cinema-color,#37d5ff),0 6px 0 rgba(0,0,0,.45);white-space:nowrap}
+  #skill-cinema.show .cinema-name{animation:cinemaName 5s cubic-bezier(.16,1.25,.3,1) both}
+  @keyframes cinemaName{0%,10%{opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(2.3)}24%,78%{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) rotate(-4deg) scale(1.06)}}
+  .cinema-sub{position:absolute;left:50%;bottom:11%;z-index:6;transform:translateX(-50%);font-size:clamp(16px,2.6vw,26px);font-weight:900;color:#ffe9a8;text-shadow:0 3px 12px #000;text-align:center;width:min(92vw,900px)}
+  #skill-cinema.show .cinema-sub{animation:cinemaSub 5s ease-out both}
+  @keyframes cinemaSub{0%,20%{opacity:0;transform:translate(-50%,24px)}34%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+  .cinema-slash{position:absolute;left:8%;top:24%;width:84%;height:18px;z-index:5;border-radius:999px;background:linear-gradient(90deg,transparent,#fff,var(--cinema-color,#37d5ff),transparent);box-shadow:0 0 28px var(--cinema-color,#37d5ff);opacity:0;transform:rotate(-24deg) scaleX(.2)}
+  #skill-cinema.hit .cinema-slash{animation:cinemaSlash .75s ease-out both}
+  @keyframes cinemaSlash{0%{opacity:0;transform:rotate(-24deg) scaleX(.2)}28%{opacity:1}100%{opacity:0;transform:rotate(-24deg) scaleX(1.15)}}
+  .cinema-particle{position:absolute;z-index:4;width:7px;height:7px;border-radius:50%;background:var(--cinema-color,#37d5ff);box-shadow:0 0 14px var(--cinema-color,#37d5ff);animation:cinemaParticle 2.8s ease-out both}
+  @keyframes cinemaParticle{0%{opacity:0;transform:translate(0,0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}}
+  .cinema-skip{position:absolute;right:18px;bottom:11%;z-index:9;font-weight:900;color:#dbe7ff;background:rgba(8,12,34,.72);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 14px}
+  #skill-cinema.shake{animation:shakeBigA .65s ease-out}
+
 </style>
 </head>
 <body>
@@ -1519,7 +1556,7 @@
       <button class="hud-btn" id="mode-touch" type="button">平板模式</button>
       <button class="hud-btn" id="mode-pc" type="button">電腦模式</button>
       <button class="hud-btn install-entry" id="btn-install" type="button">📲 安裝 App（無網址列）</button>
-      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1183，不刪存檔）</button>
+      <button class="hud-btn" id="btn-force-update" type="button" style="grid-column:1/-1;background:linear-gradient(135deg,#f5c542,#e08a1e);color:#231a00;font-size:17px;padding:13px">🔄 檢查更新版本（目前 v1184，不刪存檔）</button>
     </div>
     <h3>試玩目標</h3>
   <nav id="quests" aria-label="雛形試玩目標">
@@ -1892,6 +1929,18 @@
   </div>
 </div>
 
+
+<!-- v1184 中央5秒招式電影：技能／必殺／變身共用，可點跳過 -->
+<div id="skill-cinema" aria-hidden="true">
+  <div class="cinema-pillar"></div>
+  <img class="cinema-mon" id="cinema-mon" alt="">
+  <img class="cinema-hero" id="cinema-hero" src="assets/img-761a1f532c94.webp" alt="">
+  <div class="cinema-slash"></div>
+  <div class="cinema-name" id="cinema-name"></div>
+  <div class="cinema-sub" id="cinema-sub"></div>
+  <div class="cinema-skip">點一下跳過</div>
+</div>
+
 <!-- 必殺技全螢幕特寫 -->
 <div id="ult-cutin" aria-hidden="true">
   <div id="cutin-bg"></div>
@@ -1991,11 +2040,11 @@
       <span class="sel-go">用小學六年級勇者出發</span>
     </button>
   </div>
-  <p class="build-version" id="build-version-sel">版本 v1183（2–6年級五勇者＋家長 PIN 鎖＋檢查更新版）</p>
-  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1183，不刪存檔）</button>
+  <p class="build-version" id="build-version-sel">版本 v1184（2–6年級五勇者＋家長 PIN 鎖＋檢查更新版）</p>
+  <button class="install-entry" id="btn-force-update-sel" type="button">🔄 檢查更新版本（目前 v1184，不刪存檔）</button>
 </div>
 <script>
-/* v1183 首頁守護：不依賴主程式初始化。iOS App 還原舊 DOM、主程式錯誤或
+/* v1184 首頁守護：不依賴主程式初始化。iOS App 還原舊 DOM、主程式錯誤或
    其他面板蓋住時，只要使用者還沒點年級卡，就把選年級層拉回最上層。 */
 window.__HOME_CHOSEN=false;
 (function(){
@@ -3640,7 +3689,7 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1183"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1184"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
 var GRADES=["g2","g3","g4","g5","g6"];
 var GRADE_NUM={g2:2,g3:3,g4:4,g5:5,g6:6};
@@ -3648,20 +3697,20 @@ var SAVE_KEY={g2:"xiao-si-rpg-save-grade2-v1",g3:"xiao-si-rpg-save-grade3-v1",g4
 var GRADE_NAME={g2:"小學二年級勇者",g3:"小學三年級勇者",g4:"小學四年級勇者",g5:"小學五年級勇者",g6:"小學六年級勇者"};
 var GRADE_LABEL={g2:"小學二年級",g3:"小學三年級",g4:"小學四年級",g5:"小學五年級",g6:"小學六年級"};
 var GRADE_TITLE={g2:"星芽劍士",g3:"風語遊俠",g4:"雷光騎士",g5:"星核法劍士",g6:"星塵王者"};
-/* v1183 三／五／六年級分級補充題：自製模板題，五選項；與既有題庫合併抽題。
+/* v1184 三／五／六年級分級補充題：自製模板題，五選項；與既有題庫合併抽題。
    二年級英文仍只出華盛頓文法範圍；三至六年級逐步加入台灣小學常見句型與詞彙。 */
 function genGradeQ(id,subj,tag,q,ans,wrong,exp,grade,diff){
   var opts=[ans].concat(wrong).slice(0,5),rot=0;
   for(var i=0;i<id.length;i++)rot+=id.charCodeAt(i);
   rot%=5;opts=opts.slice(rot).concat(opts.slice(0,rot));
-  return {id:id,subj:subj,tag:tag,source:"v1183年級分級自製",q:q,options:opts,answer:ans,
+  return {id:id,subj:subj,tag:tag,source:"v1184年級分級自製",q:q,options:opts,answer:ans,
     hint:"先找關鍵字，再逐一排除。",explainHTML:"答案："+ans+"。"+exp,grade:grade,
     difficulty:diff||3,diff:(diff>=4?"challenge":undefined),level:"g"+grade};
 }
 function numWrong(v){return [v+1,v-1,v+10,Math.max(0,v-10)].map(String)}
 function makeSupplementBank(n){
   var out=[],i,a,b,c,v;
-  function add(subj,tag,q,ans,wrong,exp,diff){out.push(genGradeQ("v1183g"+n+"-"+subj+"-"+out.length,subj,tag,q,String(ans),wrong.map(String),exp,n,diff||3));}
+  function add(subj,tag,q,ans,wrong,exp,diff){out.push(genGradeQ("v1184g"+n+"-"+subj+"-"+out.length,subj,tag,q,String(ans),wrong.map(String),exp,n,diff||3));}
   if(n===3){
     for(i=0;i<6;i++){a=236+i*37;b=148+i*29;v=a+b;add("math","數學・三位數加法",a+"＋"+b+"＝？",v,numWrong(v),"個位、十位、百位依序相加並進位。",3);}
     for(i=0;i<5;i++){a=18+i*7;b=4+(i%4);v=a*b;add("math","數學・兩位數乘一位數",a+"×"+b+"＝？",v,numWrong(v),"把兩位數拆成十位與個位分別乘。",3);}
@@ -5627,7 +5676,7 @@ function openSelect(){
   var ov=$("select-overlay");ov.classList.add("open");ov.style.display="flex";ov.style.zIndex="9999";
   modalOpen=true;try{stopAllMovement();}catch(e){}
 }
-/* v1183 首頁強制選年級：每次開啟／重載／bfcache 還原／回前景都先回首頁。
+/* v1184 首頁強制選年級：每次開啟／重載／bfcache 還原／回前景都先回首頁。
    根因：iOS App 從 bfcache／背景還原時，DOM 停在「選擇層已關閉＋上次勇者」
    的狀態，舊版只在 SW 可用時 pageshow 查更新、visibility 只查更新，
    沒有重開選擇層，所以 PIN 在、首頁年級卡卻不見。
@@ -6148,21 +6197,80 @@ function weaponIconImage(it){
   }
   return WEAPON_IMG_CACHE[it.id];
 }
+/* v1184 多幀動畫感走路：預留 Kling walking sprite frames 接口。
+   之後把走路影片抽幀圖依序放進 window.WALK_SPRITE_FRAMES（Image 或圖片網址），
+   地圖會自動逐幀播放；目前無幀時用同一張 Kling 圖分層裁切：
+   頭/髮延遲、軀幹重心、左右腿反相擺動、圍巾披風拖尾、殘影與腳步塵土，
+   不再只是整張照片上下跳。 */
+var WALK_SPRITE_FRAMES=window.WALK_SPRITE_FRAMES||[];
+window.WALK_SPRITE_FRAMES=WALK_SPRITE_FRAMES;
+var WALK_FRAME_CACHE={};
+function walkFrameImage(frame){
+  if(!frame)return null;
+  if(typeof frame!=="string")return imgReady(frame)?frame:null;
+  if(!WALK_FRAME_CACHE[frame]){var im=new Image();im.src=frame;WALK_FRAME_CACHE[frame]=im;}
+  return imgReady(WALK_FRAME_CACHE[frame])?WALK_FRAME_CACHE[frame]:null;
+}
+function drawHeroSlice(img,x,y,w,h,y0,y1,dx,dy,rot){
+  var ih=img.naturalHeight||h,iw=img.naturalWidth||w;
+  var sy=ih*y0,sh=ih*(y1-y0),dyPx=h*y0, dh=h*(y1-y0);
+  ctx.save();
+  ctx.translate(x+dx,y-h+dyPx+dh/2+(dy||0));ctx.rotate(rot||0);
+  ctx.drawImage(img,0,sy,iw,sh,-w/2,-dh/2-2,w,dh+4);
+  ctx.restore();
+}
+function drawHeroLegSlice(img,x,y,w,h,side,swing,lift){
+  var ih=img.naturalHeight||h,iw=img.naturalWidth||w;
+  var sx=side<0?0:iw/2,sw=iw/2;
+  ctx.save();
+  ctx.translate(x+side*w*.18+swing,y-h*.34);
+  ctx.rotate(swing*.012);
+  ctx.drawImage(img,sx,ih*.66,sw,ih*.34,-w*.25,-2,w*.5,h*.36+lift);
+  ctx.restore();
+}
 function drawMapHeroPortrait(img,x,y,w,h){
+  var moving=!!(typeof P!=="undefined"&&P.moving&&!reducedMotion);
+  var phase=moving?P.walkT*11:(typeof performance!=="undefined"?performance.now()/620:0);
+  var stride=moving?Math.sin(phase):Math.sin(phase)*.18;
+  var counter=moving?Math.sin(phase+Math.PI):-stride;
+  var frame=null;
+  if(moving&&WALK_SPRITE_FRAMES.length){
+    frame=walkFrameImage(WALK_SPRITE_FRAMES[Math.floor(P.walkT*9)%WALK_SPRITE_FRAMES.length]);
+  }
   ctx.save();
   ctx.shadowColor="rgba(55,213,255,.55)";ctx.shadowBlur=16;
   ctx.beginPath();
-  ctx.moveTo(x-w/2,y);
-  ctx.lineTo(x-w/2,y-h+w/2);
+  ctx.moveTo(x-w/2,y);ctx.lineTo(x-w/2,y-h+w/2);
   ctx.quadraticCurveTo(x-w/2,y-h,x,y-h);
   ctx.quadraticCurveTo(x+w/2,y-h,x+w/2,y-h+w/2);
-  ctx.lineTo(x+w/2,y);
-  ctx.quadraticCurveTo(x,y+10,x-w/2,y);
-  ctx.closePath();ctx.clip();
-  ctx.drawImage(img,x-w/2,y-h,w,h);
+  ctx.lineTo(x+w/2,y);ctx.quadraticCurveTo(x,y+10,x-w/2,y);ctx.closePath();ctx.clip();
+  var bg=ctx.createLinearGradient(0,y-h,0,y);
+  bg.addColorStop(0,"rgba(24,42,96,.94)");bg.addColorStop(1,"rgba(8,14,42,.96)");
+  ctx.fillStyle=bg;ctx.fillRect(x-w/2,y-h,w,h+12);
   ctx.shadowBlur=0;
+  if(frame){
+    ctx.drawImage(frame,x-w/2,y-h,w,h);
+  }else{
+    /* 圍巾／披風拖尾：先畫延遲殘影，再分層本體 */
+    if(moving){
+      ctx.save();ctx.globalAlpha=.20;
+      ctx.drawImage(img,x-w/2-stride*7-8,y-h+3,w,h);
+      ctx.globalAlpha=.12;ctx.drawImage(img,x-w/2-stride*12-15,y-h+6,w,h);ctx.restore();
+      ctx.strokeStyle="rgba(55,213,255,.72)";ctx.lineWidth=5;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(x-w*.18,y-h*.76);
+      ctx.quadraticCurveTo(x-w*.62,y-h*.68+counter*7,x-w*.78,y-h*.52+stride*10);ctx.stroke();
+      ctx.strokeStyle="rgba(255,233,168,.55)";ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x-w*.12,y-h*.72);
+      ctx.quadraticCurveTo(x-w*.5,y-h*.6+stride*6,x-w*.66,y-h*.44+counter*9);ctx.stroke();
+    }
+    drawHeroLegSlice(img,x,y,w,h,-1,stride*9,moving?Math.max(0,stride)*5:0);
+    drawHeroLegSlice(img,x,y,w,h,1,counter*9,moving?Math.max(0,counter)*5:0);
+    drawHeroSlice(img,x,y,w,h,.52,.78,stride*2.4,moving?Math.abs(stride)*2:0,stride*.018);
+    drawHeroSlice(img,x,y,w,h,.25,.58,counter*3.2,moving?Math.abs(counter)*1.6:0,counter*.026);
+    drawHeroSlice(img,x,y,w,h,0,.32,Math.sin(phase-.65)*(moving?4.2:1.2),moving?Math.abs(Math.sin(phase-.65))*2.2:0,Math.sin(phase-.65)*.032);
+  }
   var fade=ctx.createLinearGradient(0,y-h*.24,0,y+8);
-  fade.addColorStop(0,"rgba(10,16,48,0)");fade.addColorStop(1,"rgba(10,16,48,.42)");
+  fade.addColorStop(0,"rgba(10,16,48,0)");fade.addColorStop(1,"rgba(10,16,48,.34)");
   ctx.fillStyle=fade;ctx.fillRect(x-w/2,y-h,w,h+10);
   ctx.restore();
 }
@@ -6206,7 +6314,7 @@ function drawMapHero(t){
     ctx.translate(P.x+(P.moving&&!reducedMotion?step*3.2:0),P.y+42-bob);
     ctx.rotate(P.moving&&!reducedMotion?P.dir*.055+step*.045:Math.sin(t*2.4)*0.012);
     ctx.scale(P.dir,1);
-    drawMapHeroPortrait(img,0,0,w,h); /* 圓角立牌＋走路彈跳/傾斜，影子與腳步特效保留 */
+    drawMapHeroPortrait(img,0,0,w,h); /* v1184 分層肢體擺動走路，影子與腳步特效保留 */
     ctx.restore();
   }else{
     drawHeroFallback(ctx,P.x,P.y-bob,5.6,P.dir<0,false,P.moving,P.walkT);
@@ -6757,7 +6865,7 @@ $("btn-install-now").addEventListener("click",async function(){
   syncInstallUI();
 });
 syncInstallUI();
-/* 離線快取＋強制更新（v1183，與 App 版同規格的適用部分）：
+/* 離線快取＋強制更新（v1184，與 App 版同規格的適用部分）：
    先試著接管整個遊戲（根目錄部署時可行）；公開分享環境只提供 assets/
    檔案、作用範圍被限制時，退回只快取主要圖片並如實顯示狀態。
    強制更新：SW 網址帶版本查詢字串、updateViaCache:"none" 不吃 HTTP
@@ -6765,7 +6873,7 @@ syncInstallUI();
    新版安裝完成就叫它立刻接管（SKIP_WAITING），接管後自動重載一次，
    避免 iPad App 還原舊快取、停在沒有選年級／PIN 的舊畫面。
    重載有防迴圈保護（同版本 15 秒內只重載一次），存檔 key 不變。 */
-var APP_UPDATE={swUrl:"sw.js?v=v1183",version:"v1183",reg:null,
+var APP_UPDATE={swUrl:"sw.js?v=v1184",version:"v1184",reg:null,
   hadController:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
   reloading:false};
 function appUpdateReloadOnce(reason){
@@ -6832,7 +6940,7 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
 }else{
   pwaSwState="unsupported";syncInstallUI();
 }
-/* v1183 手動強制更新：只清 Cache Storage + 解除 SW，不動 localStorage/IndexedDB 存檔 */
+/* v1184 手動強制更新：只清 Cache Storage + 解除 SW，不動 localStorage/IndexedDB 存檔 */
 function forceAppUpdate(){
   try{if(typeof saveReady!=="undefined"&&saveReady&&typeof saveGame==="function")saveGame();}catch(e){}
   var jobs=[];
@@ -7993,7 +8101,7 @@ $("item-detail-overlay").addEventListener("click",function(e){
 });
 /* 面板一致關閉：右上角固定「×」＋Esc 關最上層面板。
    背包關閉回到來源（商店／戰鬥／野外）；書庫關閉回到題目或野外；
-   戰鬥中不設 Esc 關閉（避免誤觸離場），選年級畫面 Esc 不關閉（v1183 必須點卡）。 */
+   戰鬥中不設 Esc 關閉（避免誤觸離場），選年級畫面 Esc 不關閉（v1184 必須點卡）。 */
 function closeGuidePanel(){
   $("guide-overlay").classList.remove("open");
   modalOpen=false;stopAllMovement();
@@ -8019,7 +8127,7 @@ window.addEventListener("keydown",function(e){
   if($("forge-overlay").classList.contains("open")){closeOverlay("forge-overlay");return;}
   if($("shop-overlay").classList.contains("open")){closeOverlay("shop-overlay");return;}
   if($("secret-overlay").classList.contains("open")){closeOverlay("secret-overlay");return;}
-  /* v1183：選擇年級層不接受 Esc 關閉——每次開啟／回前景必須點年級卡才進遊戲，
+  /* v1184：選擇年級層不接受 Esc 關閉——每次開啟／回前景必須點年級卡才進遊戲，
      不得用 Esc 繞過、直接恢復上次勇者。 */
 });
 $("btn-battle-bag").addEventListener("click",function(){
@@ -10150,7 +10258,7 @@ function unitSectionHtml(data){
       +SUBJECT_LABEL[subj]+"單元</summary>"+rows+"</details>";
   });
   html+='<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇＋v1177家長PIN鎖與Kling正常人物＋v1178強制更新＋v1183首頁強制選年級）</button></div>'
+    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇＋v1177家長PIN鎖與Kling正常人物＋v1178強制更新＋v1184首頁強制選年級）</button></div>'
     +'<div id="selftest-result"></div></div>';
   return html;
 }
@@ -10964,7 +11072,7 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1183",
+    &&BUILD_VERSION==="v1184",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
@@ -10982,7 +11090,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1183",
+    &&BUILD_VERSION==="v1184",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -10991,7 +11099,7 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1183",
+    &&BUILD_VERSION==="v1184",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
   check("年級選擇說明（v1176）",
@@ -11004,7 +11112,7 @@ function runSelfTests(){
     &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
     &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
     &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
-    &&BUILD_VERSION==="v1183",
+    &&BUILD_VERSION==="v1184",
     "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
     +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
@@ -11098,7 +11206,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1183",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1184",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -11178,7 +11286,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1183",
+    &&BUILD_VERSION==="v1184",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -11282,7 +11390,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1183",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1184",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -11368,7 +11476,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1183",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1184",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11487,7 +11595,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1183",
+    &&BUILD_VERSION==="v1184",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11504,7 +11612,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1183",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1184",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -11778,7 +11886,7 @@ function runSelfTests(){
       parentUnlockUntil=Date.now()-1;sessionOk=sessionOk&&!parentUnlocked();
       parentUnlockUntil=savedUntil;refreshParentBtnLabel();
       pinOk=shaOk&&noPlain&&firstOk&&coolOk&&changeOk&&backupNoPin
-        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1183";
+        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1184";
       pinDetail="SHA-256向量"+(shaOk?"對":"錯")
         +"；首次設定加鹽雜湊不存明文"+(noPlain?"✓":"✗")
         +"、正確PIN解鎖/錯誤拒絕"+(firstOk?"✓":"✗")
@@ -11822,18 +11930,18 @@ function runSelfTests(){
         &&/經驗 \d+\/100/.test($("sel-g4-save").textContent)
         &&/金幣 \d+/.test($("sel-g4-save").textContent);
       lockParent();
-      updOk=BUILD_VERSION==="v1183"
+      updOk=BUILD_VERSION==="v1184"
         &&typeof APP_UPDATE!=="undefined"
-        &&APP_UPDATE.version==="v1183"
-        &&APP_UPDATE.swUrl==="sw.js?v=v1183"
+        &&APP_UPDATE.version==="v1184"
+        &&APP_UPDATE.swUrl==="sw.js?v=v1184"
         &&typeof checkForAppUpdate==="function"
         &&typeof appUpdateReloadOnce==="function"
         &&typeof forceHomeSelect==="function"
         &&selOpen&&sumOk&&!parentUnlocked();
-      updDetail="版本v1183＋SW版本查詢字串/updateViaCache none/前景與bfcache檢查新版、新版接管自動重載（防迴圈）"
+      updDetail="版本v1184＋SW版本查詢字串/updateViaCache none/前景與bfcache檢查新版、新版接管自動重載（防迴圈）"
         +(updOk?"✓":"✗")+"；首頁兩張年級卡＋本機存檔Lv/經驗/金幣摘要、pageshow/回前景強制重開選擇層、家長頁上鎖需PIN";
     }catch(e){updDetail="例外："+(e&&e.message||e);}
-    check("強制更新＋首頁強制選年級（v1183）",updOk,updDetail);
+    check("強制更新＋首頁強制選年級（v1184）",updOk,updDetail);
   })();
   return results;
 }
@@ -12784,6 +12892,11 @@ function holdHeroHpBar(prevHp){
   });
   $("b-hero-hp-num").textContent="HP "+Math.max(0,prevHp)+" / "+maxHp();
 }
+function shakeHpPlate(id){
+  var el=$(id);if(!el)return;
+  el.classList.remove("hp-shake");void el.offsetWidth;el.classList.add("hp-shake");
+  setTimeout(function(){el.classList.remove("hp-shake")},620);
+}
 function showSkillBanner(name,fx){
   var b=$("skill-banner");b.textContent=name;
   b.className=fx?("fx-"+fx):"";
@@ -12817,7 +12930,7 @@ function playHeroAttack(dmg,weak,done,crit){
       spawnFx(slashArc(weak?"#ffd75e":"#37d5ff",false,false),900);
       ringFx(74,46,weak?"gold":"",0);ringFx(74,46,"gold",0.13);
       spawnSparks($("fx"),weak?30:22,["#bfefff","#37d5ff","#ffd75e"],74,46);
-      mon.classList.add("hurt");
+      mon.classList.add("hurt");shakeHpPlate("mon-plate");
       var awk=!!(B&&B.awakenActive);
       dmgPop(dmg,false,weak,(crit?"crit ":"")+(awk?"awaken":""),
         crit?"會心一擊！":weak&&awk?"弱點命中！覺醒 +25%":awk?"覺醒 +25%":null);
@@ -12852,7 +12965,7 @@ function playMonsterAttack(hurt,done,hit){
     if(tier>=4)ringFx(20,46,"gold",0.24);
     spawnSparks($("fx"),18+tier*10,["#ffb3c0","#ff5d73","#ffb35c"],20,46);
     hero.classList.add("hurt","hurt-t"+tier);
-    playHurtFx(tier);
+    playHurtFx(tier);shakeHpPlate("hero-plate");
     dmgPop(hurt,true,false,"hurt-t"+tier,
       hit&&hit.shieldShown?"敵人怒氣爆表！保護盾擋下了多餘的傷害"
       :hit&&hit.rolled&&hit.guarded?"翻滾＋守護，傷害減半再減半！"
@@ -12869,18 +12982,70 @@ function playMonsterAttack(hurt,done,hit){
 }
 /* 必殺：特寫 650ms＋衝刺 200ms＋命中 550ms，總長約 1.4 秒（≤1.5 秒）
    3 招分色分軌跡：裂天斬＝青色斜斬光柱、千刃嵐＝紫色光刃雨、龍息破＝蒼焰橫掃 */
+/* v1184 中央5秒招式電影：暗場→人物衝入→招式名→光柱/斬擊/粒子→怪物受擊→回戰鬥。
+   點一下跳過；reducedMotion 縮短；done 只呼叫一次，答題流程不卡死。 */
+var SKILL_CINEMA_STATE=null;
+function playSkillCinema(opts,done){
+  opts=opts||{};
+  var box=$("skill-cinema");
+  if(!box){if(done)done();return;}
+  if(SKILL_CINEMA_STATE&&SKILL_CINEMA_STATE.finish)SKILL_CINEMA_STATE.finish(true);
+  var duration=reducedMotion?650:(opts.duration||5000);
+  var hitAt=reducedMotion?260:Math.round(duration*.68);
+  var finished=false,timers=[];
+  box.className="show";box.setAttribute("aria-hidden","false");
+  box.style.setProperty("--cinema-color",opts.color||"#37d5ff");
+  var hero=$("cinema-hero"),mon=$("cinema-mon");
+  hero.src=opts.img||$("b-hero-img").src;
+  hero.alt=opts.alt||"勇者施展招式";
+  if(opts.monImg){mon.src=opts.monImg;mon.style.display="block";}else mon.style.display="none";
+  $("cinema-name").textContent=opts.name||"招式解放";
+  $("cinema-sub").textContent=opts.sub||"";
+  box.querySelectorAll(".cinema-particle").forEach(function(el){el.remove()});
+  var pn=FXSET&&FXSET.lowPerf?18:42;
+  for(var i=0;i<pn;i++){
+    var pt=document.createElement("span");pt.className="cinema-particle";
+    pt.style.left=(18+Math.random()*64)+"%";pt.style.top=(22+Math.random()*58)+"%";
+    pt.style.setProperty("--dx",Math.round((Math.random()-.5)*420)+"px");
+    pt.style.setProperty("--dy",Math.round(-80-Math.random()*300)+"px");
+    pt.style.animationDelay=(Math.random()*1.7)+"s";box.appendChild(pt);
+  }
+  function cleanup(){
+    timers.forEach(clearTimeout);timers=[];
+    box.className="";box.setAttribute("aria-hidden","true");box.onclick=null;
+    if(SKILL_CINEMA_STATE&&SKILL_CINEMA_STATE.finish===finish)SKILL_CINEMA_STATE=null;
+  }
+  function hit(){
+    if(finished||box.classList.contains("hit"))return;
+    box.classList.add("hit","shake");
+    shakeHpPlate("mon-plate");
+    if(opts.onHit)opts.onHit();
+    timers.push(setTimeout(function(){box.classList.remove("shake")},700));
+  }
+  function finish(skipped){
+    if(finished)return;finished=true;
+    if(skipped)hit();
+    cleanup();
+    if(done)done();
+  }
+  SKILL_CINEMA_STATE={finish:finish};
+  box.onclick=function(){finish(true)};
+  timers.push(setTimeout(hit,hitAt));
+  timers.push(setTimeout(function(){finish(false)},duration));
+}
+window.playSkillCinema=playSkillCinema;
 function playUlt(skill,dmg,done,plan){
   setIdle(false);
   if(B){B.animating=true;updateAwakenBtn();}
-  var cutin=$("ult-cutin"),img=$("cutin-img"),name=$("cutin-name");
-  cutin.className="show blue"+(P.awakened?" awakened":"")+(skill.fx!=="slash"?" fx-"+skill.fx:"");
   var heroImg=$("b-hero-img");
-  img.src=heroImg.dataset.thFormImg?heroImg.src:"assets/img-761a1f532c94.webp"; /* 必殺特寫同正常/變身圖，不用舊翼裝 */
-  name.textContent=skill.name;
-  name.className=skill.fx==="slash"?"":("fx-"+skill.fx);
-  $("cutin-sub").textContent=(P.awakened?"星痕覺醒・一階解放":"全力一擊")+"——"+skill.sub;
-  setTimeout(function(){
-    cutin.className="";
+  var cinemaColor=skill.fx==="blades"?"#b98bff":skill.fx==="flame"?"#ff8a3c":"#37d5ff";
+  playSkillCinema({
+    name:skill.name,
+    sub:(P.awakened?"星痕覺醒・一階解放":"全力一擊")+"——"+skill.sub,
+    img:heroImg.dataset.thFormImg?heroImg.src:"assets/img-761a1f532c94.webp",
+    monImg:B&&B.def?B.def.img:"",
+    color:cinemaColor,duration:5000
+  },function(){
     var hero=$("b-hero-img"),mon=$("b-mon-img"),cam=$("battle-camera");
     clearFighterClasses();syncBattleHero();
     var swordEl=$("b-hero-sword");if(swordEl)swordEl.style.display="none";
@@ -12929,7 +13094,7 @@ function playUlt(skill,dmg,done,plan){
         if(done)done();
       },T(550));
     },T(200));
-  },T(650));
+  });
 }
 
 /* ================= 遭遇轉場：斜切碎裂＋閃光 ================= */
@@ -13786,8 +13951,14 @@ function useMpSkill(skillId){
   }
   recordEvent("mp-skill",{battleId:B.battleId,monsterId:B.monsterId,
     skill:sk.id,cost:sk.cost,mpLeft:Math.floor(P.mp)});
-  toast(msg,4200);
-  updateBattleBars();updateMpSkillBtns();updateStatusIcons();saveGame();
+  B.animating=true;updateMpSkillBtns();
+  playSkillCinema({name:sk.name,sub:msg,img:$("b-hero-img").src,
+    monImg:B.def?B.def.img:"",color:sk.id==="heal"?"#7CFC9B":sk.id==="guard"?"#ffd75e":"#b98bff",
+    duration:5000},function(){
+      if(B)B.animating=false;
+      toast(msg,4200);
+      updateBattleBars();updateMpSkillBtns();updateStatusIcons();saveGame();
+    });
 }
 MP_SKILLS.forEach(function(sk){
   var btn=$("btn-mp-"+sk.id);
@@ -19885,20 +20056,13 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
     B.__thFormTurns = 2;
     B.__thSkillUsed = false;
     save();
-    const card = document.getElementById("th-transform-card");
-    if (card) {
-      card.style.setProperty("--th-aura", form.color);
-      card.className = `th-lv${s.forms[formId].lv}`;
-      card.innerHTML = `<div class="th-pillar"></div>${formImgTag(formId, `th-transform-img th-lv${s.forms[formId].lv}`)}<div class="big">✦ ${form.name} Lv${s.forms[formId].lv} ✦</div>
-      <div style="color:#eef2ff;font-weight:900;font-size:18px;position:relative">${form.passive}<br>變身技：${form.skillName}・持續2題，答錯立即解除</div>
-      <div class="th-skip">點一下跳過</div>`;
-      card.style.display = "flex";
-      const hideCard = () => {
-        card.style.display = "none";
-        card.onclick = null;
-      };
-      card.onclick = hideCard;
-      setTimeout(hideCard, 1700);
+    if (typeof window.playSkillCinema === "function") {
+      if (B) B.animating = true;
+      window.playSkillCinema({
+        name: `✦ ${form.name} Lv${s.forms[formId].lv} ✦`,
+        sub: `${form.passive}｜變身技：${form.skillName}・持續2題，答錯立即解除`,
+        img: FORM_IMG[formId], monImg: B.def?.img || "", color: form.color, duration: 5000
+      }, () => { if (B) B.animating = false; updateBattleUi(); });
     }
     applyFormVisual(formId);
     updateBattleUi();
@@ -20054,6 +20218,12 @@ window.__RPG_INFLATION__={detail:function(){return curInflation()}};
       B.monHp = Math.max(1, B.monHp - dmg);
       win2.toast(`${FORMS[formId].skillName}！${hadShield ? "護盾打破！" : ""}額外一擊 -${dmg}。`, 4200);
       win2.updateBattleBars?.();
+      if (typeof window.playSkillCinema === "function") {
+        B.animating = true;
+        window.playSkillCinema({name: FORMS[formId].skillName, sub: `額外一擊 -${dmg}${hadShield ? "・護盾打破！" : ""}`,
+          img: FORM_IMG[formId], monImg: B.def?.img || "", color: FORMS[formId].color, duration: 5000},
+          () => { B.animating = false; updateBattleUi(); });
+      }
     }
     updateBattleUi();
   }
