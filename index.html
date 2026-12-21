@@ -1893,7 +1893,7 @@
 <!-- 開場選擇勇者 -->
 <div id="map-transition" aria-hidden="true"><p class="mt-name" id="mt-name">迷霧森林</p><p class="mt-sub" id="mt-sub"></p></div>
 
-<div id="select-overlay" role="dialog" aria-label="先選小學年級，再選勇者">
+<div id="select-overlay" class="open" role="dialog" aria-label="先選小學年級，再選勇者">
   <h2>先選小學年級</h2>
   <p class="sel-sub">你要用小學幾年級的勇者出發？題目難度跟著勇者年級走，怪物強弱看區域推薦等級。<br>小學二年級勇者與小學四年級勇者的存檔分開保存，同一台平板輪流玩不互蓋。</p>
   <button class="install-entry" id="btn-install-sel" type="button">📲 安裝成 App（全螢幕、沒有網址列）</button>
@@ -3543,7 +3543,7 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1176"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1177"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
 var SAVE_KEY={g2:"xiao-si-rpg-save-grade2-v1",g4:"xiao-si-rpg-save-grade4-v1"};
 var GRADE_NAME={g2:"小學二年級勇者",g4:"小學四年級勇者"}; /* v1176 顯示一律完整年級，不用小二／小四縮寫 */
@@ -6690,7 +6690,7 @@ function campTeleport(){
   }else goToMap(0,{x:195,y:292},true);
 }
 function openOverlay(id){if(typeof setStatsDrawer==="function")setStatsDrawer(false,false);$(id).classList.add("open");modalOpen=true;stopAllMovement();}
-function closeOverlay(id){$(id).classList.remove("open");modalOpen=false;stopAllMovement();}
+function closeOverlay(id){if(id==="codex-overlay")lockParent();$(id).classList.remove("open");modalOpen=false;stopAllMovement();}
 document.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",function(){closeOverlay(b.getAttribute("data-close"))});
 });
@@ -10613,7 +10613,7 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1176",
+    &&BUILD_VERSION==="v1177",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
@@ -10632,7 +10632,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1176",
+    &&BUILD_VERSION==="v1177",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -10641,7 +10641,7 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1176",
+    &&BUILD_VERSION==="v1177",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
   check("年級選擇說明（v1176）",
@@ -10654,7 +10654,7 @@ function runSelfTests(){
     &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
     &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
     &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
-    &&BUILD_VERSION==="v1176",
+    &&BUILD_VERSION==="v1177",
     "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
     +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
@@ -10748,7 +10748,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1176",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1177",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -10828,7 +10828,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1176",
+    &&BUILD_VERSION==="v1177",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -10932,7 +10932,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1176",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1177",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -11018,7 +11018,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1176",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1177",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11137,7 +11137,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1176",
+    &&BUILD_VERSION==="v1177",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11154,7 +11154,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1176",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1177",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -14768,7 +14768,38 @@ function wireSaveSection(){
     });
   });
 }
+
+/* 家長頁 PIN 鎖 v1177：首次設定、5分鐘解鎖、錯5次冷卻5分鐘；PIN只存雜湊 */
+var PARENT_PIN_KEY="xiao-si-rpg-parent-pin-v1",parentUnlockUntil=0;
+function parentPinHash(pin){var h=2166136261,str="xingchen-parent:"+pin;for(var r=0;r<50;r++){for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}}return (h>>>0).toString(16)}
+function parentPinRec(){try{return JSON.parse(localStorage.getItem(PARENT_PIN_KEY)||"null")}catch(e){return null}}
+function parentLocked(){return Date.now()>=parentUnlockUntil}
+function lockParent(){parentUnlockUntil=0}
+document.addEventListener("visibilitychange",function(){if(document.hidden){lockParent();if($("parent-box"))renderParentBox()}});
+function renderParentLock(){
+ var rec=parentPinRec(),setup=!rec||!rec.hash,locked=rec&&rec.lockUntil&&Date.now()<rec.lockUntil;
+ $("parent-box").innerHTML='<h3>🔒 家長頁已鎖定</h3><p>'+(setup?'第一次使用，請家長設定 4–6 位數字 PIN。設定後，匯入／匯出／重置／存檔管理都要輸入 PIN，小孩不能隨便更改。':'請輸入家長 PIN 才能查看與更改。解鎖 5 分鐘，離開或切到背景自動上鎖。')+'</p>'
+ +(locked?'<p>錯誤次數太多，請等冷卻結束再試。</p>':'<label>'+(setup?'設定 PIN':'家長 PIN')+' <input id="parent-pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="6" style="font-size:22px;letter-spacing:6px;width:170px"></label>'
+ +(setup?'<br><label>再輸入一次 <input id="parent-pin-confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="6" style="font-size:22px;letter-spacing:6px;width:170px"></label>':'')
+ +'<br><button type="button" id="parent-pin-go" class="primary-btn">'+(setup?'設定 PIN 並進入家長頁':'解鎖家長頁')+'</button> <span id="parent-pin-msg"></span>');
+ if(locked)return;
+ $("parent-pin-go").addEventListener("click",function(){
+  var pin=$("parent-pin-input").value.trim(),msg=$("parent-pin-msg");
+  if(!/^\d{4,6}$/.test(pin)){msg.textContent="請輸入 4–6 位數字";return}
+  rec=parentPinRec()||{};
+  if(setup){
+   if(pin!==$("parent-pin-confirm").value.trim()){msg.textContent="兩次 PIN 不一樣";return}
+   localStorage.setItem(PARENT_PIN_KEY,JSON.stringify({hash:parentPinHash(pin),fails:0,lockUntil:0}));
+  }else if(parentPinHash(pin)!==rec.hash){
+   rec.fails=(rec.fails||0)+1;if(rec.fails>=5){rec.lockUntil=Date.now()+5*60*1000;rec.fails=0}
+   localStorage.setItem(PARENT_PIN_KEY,JSON.stringify(rec));renderParentBox();return;
+  }else{rec.fails=0;rec.lockUntil=0;localStorage.setItem(PARENT_PIN_KEY,JSON.stringify(rec))}
+  parentUnlockUntil=Date.now()+5*60*1000;renderParentBox();
+  setTimeout(function(){var b=$("parent-box");if(b)b.scrollIntoView({block:"start"})},50);
+ });
+}
 function renderParentBox(){
+  if(parentLocked()){renderParentLock();return}
   var testOn=testEnabledFor(parentGrade);
   var data=(parentGrade===GRADE&&!testOn)?snapshot():readSave(parentGrade);
   var defeated=codexDefeatedCount(data.codex);
