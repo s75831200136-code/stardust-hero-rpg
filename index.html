@@ -10,15 +10,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="星塵勇者" />
-<link rel="manifest" href="manifest.webmanifest?v=v1178" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=v1178" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=v1178" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="preload" as="image" href="assets/img-2615896d0c22.webp" />
 <link rel="preload" as="image" href="assets/img-761a1f532c94.webp" />
-<link rel="preload" as="image" href="assets/img-8b711ba22a72.webp" />
 <link rel="preload" as="image" href="assets/img-6e1e58f2967b.webp" />
 <link rel="preload" as="image" href="assets/img-469da09cb2fe.webp" />
-<link rel="preload" as="image" href="assets/img-6460b55f1865.webp" />
 <link rel="preload" as="image" href="assets/img-bf3afb890da5.webp" />
 <link rel="preload" as="image" href="assets/img-e00b0cbb065f.webp" />
 <link rel="preload" as="image" href="assets/img-cbdc14f940e1.webp" />
@@ -294,7 +292,7 @@
   #b-hero-img.kling-form-lv3{border-width:3px;border-color:#fff3b0;
     box-shadow:0 16px 34px rgba(0,0,0,.66),0 0 38px rgba(255,215,94,.72),0 0 70px rgba(139,233,255,.42)}
   #defeat-hero.kling-portrait,#victory-hero.kling-portrait{height:min(82%,500px);max-width:42%}
-  .t-stage img#t-hero-before.kling-portrait{height:min(94%,610px);max-width:74vw}
+  .t-stage img#t-hero-before.kling-portrait,.t-stage img#t-hero-after.kling-portrait{height:min(94%,610px);max-width:74vw}
   .bag-hero-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
   .bag-hero-head img{width:86px;height:119px;flex:0 0 auto}
   .bag-hero-head h2{margin:0 0 4px}.bag-hero-head .sub{margin:0}
@@ -681,6 +679,18 @@
   .parent-box{background:#0c1233;border:2px solid #2b6f86;border-radius:14px;padding:12px 16px;margin-bottom:12px;line-height:1.75;font-size:14.5px;color:#dbe4ff}
   .parent-box h3{margin:0 0 4px;font-size:16px;color:#8be9ff}
   .parent-box b{color:#ffd75e}
+  /* v1177 家長頁 PIN 鎖 */
+  .pin-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+  .pin-label{display:flex;flex-direction:column;gap:4px;font-weight:900;color:#8be9ff;font-size:13.5px}
+  .pin-input{width:190px;max-width:72vw;padding:10px 12px;border-radius:12px;border:2px solid #46579f;
+    background:#070b1d;color:#fff;font-size:22px;font-weight:900;letter-spacing:.35em;text-align:center}
+  .pin-input:disabled{opacity:.45}
+  .preview-btn.pin-submit{background:#f5c542;color:#231a00;border-color:#f5c542;font-size:15.5px;padding:10px 20px}
+  .preview-btn.pin-submit:disabled{opacity:.45}
+  .pin-msg{color:#ffb3b3;font-weight:900;min-height:1.4em;margin:6px 0}
+  .pin-note{color:#aebcf5;font-size:13.5px;line-height:1.7}
+  .pin-bar{border:2px solid #2b6f86;border-radius:12px;padding:10px 12px;margin-bottom:12px;background:#0a1030}
+  .pin-bar-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .daily-box{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#2a1450,#101736);
     border:2.5px solid #8b2ee5;border-radius:16px;padding:14px 16px;margin-bottom:14px;flex-wrap:wrap}
   .daily-box img{height:132px;width:auto;max-width:240px;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))}
@@ -1607,7 +1617,7 @@
   <div class="panel" id="codex-panel" role="dialog" aria-label="怪物圖鑑">
     <div class="panel-closebar"><button class="panel-x" id="btn-codex-x" type="button" aria-label="關閉怪物圖鑑">×</button></div>
     <h2>怪物圖鑑・家長頁</h2>
-    <p class="sub">打倒怪物會自動收錄完整資料；遇見後就能看掉落表與機率（打哪隻怪、掉什麼、幾 %、保底進度）。想找特定道具，點主畫面「尋寶指引」。家長可在下方調整難度（簡單／普通／困難，預設普通），並切換查看兩位勇者的進度。</p>
+    <p class="sub">打倒怪物會自動收錄完整資料；遇見後就能看掉落表與機率（打哪隻怪、掉什麼、幾 %、保底進度）。想找特定道具，點主畫面「尋寶指引」。家長頁需輸入家長 PIN 解鎖後，才能在下方調整難度（簡單／普通／困難，預設普通）、切換查看兩位勇者的進度與管理存檔；怪物圖鑑本身不用 PIN。</p>
     <div class="codex-progress">
       <span style="font-weight:900">收集進度</span>
       <div class="bar"><i id="codex-fill"></i></div>
@@ -1859,7 +1869,7 @@
   <div class="t-stage">
     <div class="transform-ring"></div>
     <img id="t-hero-before" class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="覺醒前的正常狀態勇者：深藍頭髮帶銀色挑染、藍色圍巾與皮甲">
-    <img id="t-hero-after" src="assets/img-8b711ba22a72.webp" alt="星痕覺醒：白髮、紫金星紋盔甲、青紫水晶羽翼，揮劍斬出青色光弧">
+    <img id="t-hero-after" class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="星痕覺醒後的正常狀態勇者：深藍頭髮帶銀色挑染、藍色圍巾與皮甲，能力提升、外觀維持 Kling 正常狀態">
     <div class="cocoon">
       <svg class="cocoon-cracks" viewBox="0 0 300 420" aria-hidden="true">
         <path d="M150 30 L138 110 L168 168 L140 240 L162 330 L148 400"/>
@@ -1893,7 +1903,7 @@
 <!-- 開場選擇勇者 -->
 <div id="map-transition" aria-hidden="true"><p class="mt-name" id="mt-name">迷霧森林</p><p class="mt-sub" id="mt-sub"></p></div>
 
-<div id="select-overlay" class="open" role="dialog" aria-label="先選小學年級，再選勇者">
+<div id="select-overlay" role="dialog" aria-label="先選小學年級，再選勇者">
   <h2>先選小學年級</h2>
   <p class="sel-sub">你要用小學幾年級的勇者出發？題目難度跟著勇者年級走，怪物強弱看區域推薦等級。<br>小學二年級勇者與小學四年級勇者的存檔分開保存，同一台平板輪流玩不互蓋。</p>
   <button class="install-entry" id="btn-install-sel" type="button">📲 安裝成 App（全螢幕、沒有網址列）</button>
@@ -1916,7 +1926,7 @@
       <span class="sel-go">用小學四年級勇者出發</span>
     </button>
   </div>
-  <p class="build-version" id="build-version-sel">版本 v1178（首頁選年級＋家長 PIN＋強制更新版）</p>
+  <p class="build-version" id="build-version-sel">版本 v1177（家長 PIN 鎖＋Kling 正常狀態人物版）</p>
 </div>
 
 <!-- v1175 安裝 App 教學 -->
@@ -1944,7 +1954,7 @@
         <li>回主畫面點「星塵勇者」圖示，就是全螢幕 App 了。</li>
       </ol>
       <p>小提醒：iPhone／iPad 沒有自動安裝按鈕，一定要照上面四步手動加入。</p>
-      <p><b>存檔提醒（重要）：</b>iOS 主畫面 App 和 Safari 的存檔是分開的，加入主畫面後第一次開啟可能是新進度，Safari 裡的舊進度不會消失、還在 Safari 裡。想把進度搬進 App：先在 Safari 開遊戲 → 能力 → 家長頁 →「匯出備份檔」；裝好 App 後在 App 裡進家長頁 →「匯入備份檔」選剛才的檔案即可（匯入前會自動另存目前進度快照）。</p>
+      <p><b>存檔提醒（重要）：</b>iOS 主畫面 App 和 Safari 的存檔是分開的，加入主畫面後第一次開啟可能是新進度，Safari 裡的舊進度不會消失、還在 Safari 裡。想把進度搬進 App：先在 Safari 開遊戲 → 能力 → 家長頁（首次需設定家長 PIN）→「匯出備份檔」；裝好 App 後在 App 裡進家長頁輸入家長 PIN 解鎖 →「匯入備份檔」選剛才的檔案即可（匯入前會自動另存目前進度快照；PIN 不會跟著備份檔搬過去，App 裡要另外設定）。</p>
     </div>
     <div class="install-sec" id="install-sec-inapp">
       <h3>在 LINE 裡打開的？</h3>
@@ -3543,7 +3553,7 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1178"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1177"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
 var SAVE_KEY={g2:"xiao-si-rpg-save-grade2-v1",g4:"xiao-si-rpg-save-grade4-v1"};
 var GRADE_NAME={g2:"小學二年級勇者",g4:"小學四年級勇者"}; /* v1176 顯示一律完整年級，不用小二／小四縮寫 */
@@ -4887,8 +4897,10 @@ function restoreSnapshot(g,snapId){
   return {ok:true,msg:GRADE_NAME[g]+"已還原到快照（"+fmtSaveTime(entry.createdAt)
     +"・"+entry.reason+"）。還原前的進度也已另存快照，可再還原回來。"};
 }
-/* 匯出備份檔：兩位勇者正式存檔＋各自快照＋異常紀錄（JSON 下載） */
-function exportBackup(){
+/* 匯出備份檔：兩位勇者正式存檔＋各自快照＋異常紀錄（JSON 下載）。
+   備份檔不含家長 PIN：PIN 只存本機加鹽雜湊（PARENT_PIN_KEY），
+   不進備份、不跨裝置；忘記 PIN 時備份檔只用來驗證身分重設。 */
+function buildBackupPayload(){
   if(saveReady&&!TEST_MODE[GRADE])saveGame();
   var payload={exportedAt:new Date().toISOString(),gameVersion:BUILD_VERSION,
     saveFormatVersion:SAVE_FORMAT_VERSION,
@@ -4903,11 +4915,26 @@ function exportBackup(){
     payload.snapshots[g]=readSnapshots(g);
     payload.upgradeSnapshots[g]=readUpgradeSnapshots(g);
   });
+  /* 家長復原鑰匙（不含 PIN 本身）：忘記 PIN 時驗證身分重設用。
+     只有鑰匙與本機 PIN 紀錄雜湊相符時才寫入。 */
+  var pinRec=(typeof loadPinRecord==="function")?loadPinRecord():null;
+  var recSecret=(typeof loadRecoverySecret==="function")?loadRecoverySecret():null;
+  if(pinRec&&recSecret&&sha256Hex(recSecret)===pinRec.recHash)
+    payload.parentRecovery=recSecret;
+  return payload;
+}
+function exportBackup(){
+  if(typeof parentUnlocked==="function"&&!parentUnlocked()){
+    toast("家長頁已上鎖，請先輸入家長 PIN 解鎖再匯出備份。",4200);return false;
+  }
+  var payload=buildBackupPayload();
   var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   var url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download="小四RPG存檔備份-"+todayKey()+".json";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},4000);
+  var pinSet=(typeof loadPinRecord==="function")&&!!loadPinRecord();
+  return (pinSet&&!payload.parentRecovery)?"no-recovery":true;
 }
 /* 匯入備份檔（v1175，v1176 年級歸位）：把匯出的兩位勇者存檔搬進目前裝置／App。
    沿用快照還原的保護：匯入前先另存目前進度快照、較新格式不覆寫、驗證寫入。
@@ -4927,6 +4954,8 @@ function backupGradeOf(key,obj,payload){
   return null;
 }
 function importBackup(payload){
+  if(typeof parentUnlocked==="function"&&!parentUnlocked())
+    return {ok:false,msg:"家長頁已上鎖，請先輸入家長 PIN 解鎖再匯入備份。沒有更動任何進度。"};
   if(!payload||typeof payload!=="object"||!payload.saves||typeof payload.saves!=="object")
     return {ok:false,msg:"這不是遊戲的備份檔（找不到存檔內容），沒有更動任何進度。"};
   var fmt=Number(payload.saveFormatVersion)||0;
@@ -5447,7 +5476,7 @@ function blocked(x,y){
 function hash2(x,y){var n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}
 var IMG={};
 [["map","assets/img-bf3afb890da5.webp"],["hero","assets/img-761a1f532c94.webp"],
- ["heroAwk","assets/img-8b711ba22a72.webp"],["wolf","assets/img-6e1e58f2967b.webp"],
+ ["wolf","assets/img-6e1e58f2967b.webp"],
  ["shopkeeper","assets/img-e00b0cbb065f.webp"],["crystal","assets/img-cbdc14f940e1.webp"],
  ["ink","assets/img-6c380808f81c.webp"],["dragon","assets/img-8bbf94a16386.webp"],
  ["slime","assets/img-54a0e246a3f9.webp"],["turtle","assets/img-ffbcbcbbb8b2.webp"],
@@ -5873,7 +5902,7 @@ function drawMapHeroPortrait(img,x,y,w,h){
   ctx.restore();
 }
 function drawMapHero(t){
-  var img=P.awakened?IMG.heroAwk:IMG.hero;
+  var img=IMG.hero; /* v1177 地圖一律 Kling 正常狀態立牌；awakened 只加能力與光環，不換舊翼裝 */
   var step=P.moving&&!reducedMotion?Math.sin(P.walkT*11):0;
   var bob=P.moving&&!reducedMotion?Math.abs(step)*9:Math.sin(t*2.4)*1.8;
   var shadowScale=1-Math.min(.32,bob*.026);
@@ -5905,47 +5934,34 @@ function drawMapHero(t){
     ctx.strokeStyle="rgba(139,233,255,.8)";ctx.lineWidth=2.5;
     ctx.beginPath();ctx.ellipse(P.x,P.y+40,44+Math.sin(t*4)*3,11,0,0,Math.PI*2);ctx.stroke();
   }
-  var heroH=P.awakened?146:(GRADE==="g2"?122:140);
+  var heroH=GRADE==="g2"?122:140;
   if(imgReady(img)){
-    var h=heroH,w=P.awakened?h*img.naturalWidth/img.naturalHeight:h*0.75;
+    var h=heroH,w=h*0.75;
     ctx.save();
     ctx.translate(P.x+(P.moving&&!reducedMotion?step*3.2:0),P.y+42-bob);
     ctx.rotate(P.moving&&!reducedMotion?P.dir*.055+step*.045:Math.sin(t*2.4)*0.012);
     ctx.scale(P.dir,1);
-    if(P.awakened){
-      ctx.drawImage(img,-w/2,-h,w,h);
-    }else{
-      drawMapHeroPortrait(img,0,0,w,h);
-    }
+    drawMapHeroPortrait(img,0,0,w,h); /* 圓角立牌＋走路彈跳/傾斜，影子與腳步特效保留 */
     ctx.restore();
   }else{
-    drawHeroFallback(ctx,P.x,P.y-bob,5.6,P.dir<0,P.awakened,P.moving,P.walkT);
+    drawHeroFallback(ctx,P.x,P.y-bob,5.6,P.dir<0,false,P.moving,P.walkT);
   }
   var weapon=equippedItem("weapon");
   if(weapon){
     var wimg=weaponIconImage(weapon);
     if(imgReady(wimg)){
       ctx.save();
-      if(P.awakened){
-        ctx.translate(P.x+P.dir*42,P.y-54-bob);
-        ctx.scale(P.dir,1);
-        ctx.rotate(0.62+(P.moving?Math.sin(P.walkT*11)*0.10:Math.sin(t*2.4)*0.04));
-        ctx.shadowColor=RARITY_COLORS[rarityOf(weapon)];
-        ctx.shadowBlur=rarityOf(weapon)>=3?16:8;
-        ctx.drawImage(wimg,-30,-30,60,60);
-      }else{
-        var badgeX=P.x+P.dir*(heroH*0.36-4),badgeY=P.y+34-bob;
-        ctx.beginPath();ctx.arc(badgeX,badgeY,24,0,Math.PI*2);
-        ctx.fillStyle="rgba(10,14,40,.94)";ctx.fill();
-        ctx.strokeStyle=RARITY_COLORS[rarityOf(weapon)];ctx.lineWidth=2.5;ctx.stroke();
-        ctx.shadowColor=RARITY_COLORS[rarityOf(weapon)];ctx.shadowBlur=rarityOf(weapon)>=3?14:7;
-        ctx.drawImage(wimg,badgeX-21,badgeY-21,42,42);
-      }
+      var badgeX=P.x+P.dir*(heroH*0.36-4),badgeY=P.y+34-bob;
+      ctx.beginPath();ctx.arc(badgeX,badgeY,24,0,Math.PI*2);
+      ctx.fillStyle="rgba(10,14,40,.94)";ctx.fill();
+      ctx.strokeStyle=RARITY_COLORS[rarityOf(weapon)];ctx.lineWidth=2.5;ctx.stroke();
+      ctx.shadowColor=RARITY_COLORS[rarityOf(weapon)];ctx.shadowBlur=rarityOf(weapon)>=3?14:7;
+      ctx.drawImage(wimg,badgeX-21,badgeY-21,42,42);
       ctx.restore();
     }
   }
   ctx.fillStyle="#fff";ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-  ctx.fillText(GRADE_NAME[GRADE]+(P.awakened?"・星痕覺醒":""),P.x,P.y+34-heroH-bob);
+  ctx.fillText(GRADE_NAME[GRADE],P.x,P.y+34-heroH-bob); /* 完整年級名稱，不加舊覺醒標籤 */
 }
 function drawMonsterOnMap(def,mx,my,width,t,label,flip,sub){
   ensureMonsterImg(def); /* 水彩立繪未載入前先觸發載入，不用像素備援圖代替 */
@@ -6477,54 +6493,18 @@ syncInstallUI();
 /* 離線快取：先試著接管整個遊戲（根目錄部署時可行）；公開分享環境只提供
    assets/ 檔案、作用範圍被限制時，退回只快取主要圖片並如實顯示狀態。 */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
-  var swReloaded=false;
-  function reloadForUpdate(tag){
-    if(swReloaded)return;
-    try{
-      var key="xingchen-rpg-update-reload-"+tag;
-      if(sessionStorage.getItem(key))return;
-      sessionStorage.setItem(key,"1");
-    }catch(e){}
-    swReloaded=true;
-    var u=new URL(location.href);u.searchParams.set("v",tag);location.replace(u.toString());
-  }
-  navigator.serviceWorker.addEventListener("controllerchange",function(){reloadForUpdate(BUILD_VERSION)});
-  function watchRegistration(reg){
-    if(!reg)return;
-    function check(){try{reg.update()}catch(e){}}
-    check();
-    window.addEventListener("pageshow",check);
-    document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
-    reg.addEventListener("updatefound",function(){
-      var worker=reg.installing;if(!worker)return;
-      worker.addEventListener("statechange",function(){
-        if(worker.state==="installed"&&navigator.serviceWorker.controller)reloadForUpdate(BUILD_VERSION+"-next");
-      });
-    });
-  }
-  navigator.serviceWorker.register("sw.js?v=v1178",{scope:"./",updateViaCache:"none"}).then(function(reg){
-    pwaSwState="full";syncInstallUI();watchRegistration(reg);
+  navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(){
+    pwaSwState="full";syncInstallUI();
   }).catch(function(){
-    navigator.serviceWorker.register("sw.js?v=v1178",{updateViaCache:"none"}).then(function(reg){
-      pwaSwState="assets-only";syncInstallUI();watchRegistration(reg);
+    navigator.serviceWorker.register("sw.js").then(function(){
+      pwaSwState="assets-only";syncInstallUI();
     }).catch(function(){
       pwaSwState="failed";syncInstallUI();
     });
   });
-  /* 版本檢查：直接抓最新 sw.js（no-store），比目前 BUILD_VERSION 新就強制更新一次 */
-  fetch("sw.js?check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
-    var m=t.match(/xingchen-rpg-(v\d+)-/);
-    if(m&&m[1]!==BUILD_VERSION)reloadForUpdate(m[1]);
-  }).catch(function(){});
 }else{
   pwaSwState="unsupported";syncInstallUI();
 }
-window.addEventListener("pageshow",function(e){
-  if(e.persisted){
-    if(typeof lockParent==="function")lockParent();
-    if(typeof openSelect==="function")openSelect();
-  }
-});
 var autoTouch=(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||("ontouchstart" in window);
 setMode(autoTouch?"touch":"pc");
 window.addEventListener("keydown",function(e){
@@ -6726,7 +6706,8 @@ function campTeleport(){
   }else goToMap(0,{x:195,y:292},true);
 }
 function openOverlay(id){if(typeof setStatsDrawer==="function")setStatsDrawer(false,false);$(id).classList.add("open");modalOpen=true;stopAllMovement();}
-function closeOverlay(id){if(id==="codex-overlay")lockParent();$(id).classList.remove("open");modalOpen=false;stopAllMovement();}
+function closeOverlay(id){$(id).classList.remove("open");modalOpen=false;stopAllMovement();
+  if(id==="codex-overlay"&&typeof lockParent==="function")lockParent(); /* 離開家長頁自動上鎖 */}
 document.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",function(){closeOverlay(b.getAttribute("data-close"))});
 });
@@ -8153,25 +8134,21 @@ $("btn-guidebook-unowned").addEventListener("click",function(){
   guideUnownedOnly=!guideUnownedOnly;renderGuidebook();
 });
 
-/* ================= 星痕覺醒：全螢幕光繭→爆裂→新造型 ================= */
+/* ================= 星痕覺醒：全螢幕光繭→爆裂→能力提升（外觀維持 Kling 正常狀態，v1177） ================= */
 function syncBattleHero(){
   var img=$("b-hero-img");
   var battleAwk=(typeof B!=="undefined"&&B&&B.awakenActive);
-  var formAwk=P.awakened||battleAwk;
-  var activeForm=img.dataset.thFormImg; /* v1173 變身中不被一般同步覆蓋回正常/覺醒圖 */
+  var activeForm=img.dataset.thFormImg; /* 變身中不被一般同步覆蓋；未變身一律 Kling 正常狀態圖（v1177，覺醒只加能力/光效，不換舊翼裝） */
   if(!activeForm){
-    img.src=formAwk?"assets/img-8b711ba22a72.webp":"assets/img-761a1f532c94.webp";
-    img.alt=formAwk?"星痕覺醒的勇者：白髮、紫金星紋盔甲、青紫水晶羽翼"
-                       :"正常狀態勇者：深藍頭髮帶銀色挑染、琥珀色眼睛、藍色圍巾與皮甲，腰間掛星星吊飾，持劍迎戰";
+    img.src="assets/img-761a1f532c94.webp";
+    img.alt="正常狀態勇者：深藍頭髮帶銀色挑染、琥珀色眼睛、藍色圍巾與皮甲，腰間掛星星吊飾，持劍迎戰";
     img.classList.remove("kling-form-lv2","kling-form-lv3");
   }
-  img.classList.toggle("kling-portrait",!!activeForm||!formAwk);
-  img.style.height=(activeForm||!formAwk)&&GRADE==="g2"?"min(80%,480px)":"";
+  img.classList.add("kling-portrait");
+  img.style.height=GRADE==="g2"?"min(80%,480px)":"";
   /* 武器徽章以舞台實際高度（cqh）推算定位；Kling 立繪比例 3:4 */
-  var heroH=(activeForm||!formAwk)
-    ?(GRADE==="g2"?"min(80cqh,480px)":"min(86cqh,520px)")
-    :"min(88cqh,560px)";
-  var heroRatio=(activeForm||!formAwk)?"0.72":"1.007";
+  var heroH=GRADE==="g2"?"min(80cqh,480px)":"min(86cqh,520px)";
+  var heroRatio="0.72";
   var swordEl=$("b-hero-sword");
   if(swordEl){
     swordEl.style.setProperty("--hero-h",heroH);
@@ -8183,7 +8160,7 @@ function syncBattleHero(){
   $("battle-stage").classList.toggle("awaken-active",!!battleAwk);
   $("b-hero-name").textContent=GRADE_NAME[GRADE];
   var parts=[];
-  if(P.awakened)parts.push("星痕覺醒中");
+  
   if(battleAwk)parts.push("戰鬥覺醒 +25%（剩 "+B.awakenTurns+" 題）");
   if(typeof B!=="undefined"&&B&&B.bonusActive&&!B.over)parts.push("秘笈攻擊 +10%");
   var weapon=equippedItem("weapon");
@@ -8191,7 +8168,7 @@ function syncBattleHero(){
   $("b-hero-form").textContent=parts.join("・");
   var weaponEl=$("b-hero-weapon");
   if(weaponEl){
-    weaponEl.classList.toggle("kling-weapon-badge",!!activeForm||!formAwk);
+    weaponEl.classList.add("kling-weapon-badge");
     weaponEl.style.setProperty("--hero-h",heroH);
     weaponEl.style.setProperty("--hero-ratio",heroRatio);
     weaponEl.style.visibility="";
@@ -8206,8 +8183,8 @@ function syncBattleHero(){
     }
   }
   var defeatHero=$("defeat-hero");
-  defeatHero.src=activeForm?img.src:(formAwk?"assets/img-8b711ba22a72.webp":"assets/img-761a1f532c94.webp");
-  defeatHero.classList.toggle("kling-portrait",!!activeForm||!formAwk);
+  defeatHero.src=activeForm?img.src:"assets/img-761a1f532c94.webp";
+  defeatHero.classList.add("kling-portrait");
 }
 function toggleTransform(){
   if(modalOpen)return;
@@ -9835,7 +9812,7 @@ function unitSectionHtml(data){
       +SUBJECT_LABEL[subj]+"單元</summary>"+rows+"</details>";
   });
   html+='<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇）</button></div>'
+    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇＋v1177家長PIN鎖與Kling正常人物）</button></div>'
     +'<div id="selftest-result"></div></div>';
   return html;
 }
@@ -10649,17 +10626,16 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1178",
+    &&BUILD_VERSION==="v1177",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
   check("Kling正常/變身立繪（v1173）",
     (function(){var img=$("b-hero-img");var cs=getComputedStyle(img);
       var kling=img.src.indexOf("kling-")>=0&&img.classList.contains("kling-portrait")&&cs.objectFit==="contain";
-      var awakened=img.src.indexOf("hero-awakened.png")>=0&&cs.objectFit==="contain";
-      return (kling||awakened)&&$("b-hero-sword").style.display==="none"
+      return kling&&img.src.indexOf("hero-awakened")<0&&$("b-hero-sword").style.display==="none"
         &&MONSTERS.lion.img==="assets/img-859957c7ea0e.webp";})(),
-    "正常狀態與四形態使用720×956壓縮WebP，3:4 contain 全身完整不裁切，星痕覺醒維持透明立繪；"
+    "正常狀態與四形態使用720×956壓縮WebP，3:4 contain 全身完整不裁切，星痕覺醒外觀同Kling正常圖（v1177舊翼裝停用）；"
     +"攻擊/受擊/必殺沿用目前立繪不跳回舊圖，星焰獅王圖鑑/登場/戰鬥共用Kling主圖");
   check("上方能力值抽屜（v1174）",
     !!$("btn-stats")&&!!$("stats-drawer")
@@ -10668,7 +10644,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1178",
+    &&BUILD_VERSION==="v1177",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -10677,7 +10653,7 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1178",
+    &&BUILD_VERSION==="v1177",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
   check("年級選擇說明（v1176）",
@@ -10690,7 +10666,7 @@ function runSelfTests(){
     &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
     &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
     &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
-    &&BUILD_VERSION==="v1178",
+    &&BUILD_VERSION==="v1177",
     "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
     +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
@@ -10784,7 +10760,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1178",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1177",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -10864,7 +10840,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1178",
+    &&BUILD_VERSION==="v1177",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -10968,7 +10944,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1178",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1177",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -11054,7 +11030,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1178",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1177",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11173,7 +11149,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1178",
+    &&BUILD_VERSION==="v1177",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11190,7 +11166,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1178",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1177",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -11419,6 +11395,84 @@ function runSelfTests(){
       +"抽樣"+enBattles+"場（含夜讀/錯題到期）＋首領補題，英文"+enDrawn+"題，"
       +"非考試範圍出現"+enBad+"題（100%所有格/比較級/最高級/過去式）；"
       +"英50/國25/數25不變，非範圍題不刪、歷史紀錄保留");
+  })();
+  /* ===== 家長頁 PIN 鎖＋Kling 正常人物（v1177）自測 ===== */
+  (function(){
+    var pinOk=false,pinDetail="";
+    try{
+      var shaOk=sha256Hex("abc")
+        ==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+      var rec=makePinRecord("246810",null);
+      var noPlain=!("pin" in rec)&&rec.hash!=="246810"
+        &&rec.salt.length===32&&rec.hash.length===64;
+      var firstOk=verifyPinRecord(rec,"246810")&&!verifyPinRecord(rec,"246811");
+      var now0=1700000000000,att=null;
+      for(var i=0;i<PIN_MAX_FAILS;i++)att=pinAttempt(rec,"000000",now0);
+      var coolOk=!!att&&att.reason==="cooldown"
+        &&rec.lockUntil===now0+PIN_COOLDOWN_MS
+        &&pinAttempt(rec,"246810",now0+1000).ok===false
+        &&pinAttempt(rec,"246810",now0+PIN_COOLDOWN_MS+1).ok===true
+        &&rec.fails===0&&rec.lockUntil===0;
+      var rec2=makePinRecord("135790",rec);
+      var changeOk=verifyPinRecord(rec2,"135790")
+        &&!verifyPinRecord(rec2,"246810")&&rec2.createdAt===rec.createdAt;
+      var payload=buildBackupPayload();
+      var allowedKeys={anomalies:1,exportedAt:1,gameVersion:1,heroGrades:1,
+        saveFormatVersion:1,saves:1,snapshots:1,upgradeSnapshots:1,parentRecovery:1};
+      var backupNoPin=Object.keys(payload).every(function(k){return allowedKeys[k]})
+        &&!("pin" in payload)&&!("parentPin" in payload);
+      var recS=makePinRecord("246810",null,"test-recovery-secret-0123456789");
+      var goodBackup={saveFormatVersion:1,heroGrades:{g2:"小學二年級"},
+        saves:{g2:{level:93}},parentRecovery:"test-recovery-secret-0123456789"};
+      var recoverOk=validateBackupPayload(goodBackup,recS).ok
+        &&!validateBackupPayload({saveFormatVersion:1,
+            heroGrades:{g2:"小學二年級"},saves:{g2:{level:93}}},recS).ok
+        &&!validateBackupPayload({saves:{g2:{level:1}}},recS).ok
+        &&!validateBackupPayload({saveFormatVersion:1,
+            heroGrades:{g2:"小學二年級"},saves:{g2:{level:93}},
+            parentRecovery:"forged-key"},recS).ok
+        &&!validateBackupPayload({saves:{}},recS).ok
+        &&!validateBackupPayload({hello:1},recS).ok
+        &&!validateBackupPayload(null,recS).ok;
+      var savedUntil=parentUnlockUntil;
+      unlockParentSession();var sessionOk=parentUnlocked();
+      lockParent();sessionOk=sessionOk&&!parentUnlocked();
+      parentUnlockUntil=Date.now()-1;sessionOk=sessionOk&&!parentUnlocked();
+      parentUnlockUntil=savedUntil;refreshParentBtnLabel();
+      pinOk=shaOk&&noPlain&&firstOk&&coolOk&&changeOk&&backupNoPin
+        &&recoverOk&&sessionOk&&BUILD_VERSION==="v1177";
+      pinDetail="SHA-256向量"+(shaOk?"對":"錯")
+        +"；首次設定加鹽雜湊不存明文"+(noPlain?"✓":"✗")
+        +"、正確PIN解鎖/錯誤拒絕"+(firstOk?"✓":"✗")
+        +"；錯"+PIN_MAX_FAILS+"次冷卻"+(PIN_COOLDOWN_MS/60000)
+        +"分鐘、冷卻中正確PIN也拒絕、到期恢復"+(coolOk?"✓":"✗")
+        +"；改PIN後新PIN有效舊PIN失效"+(changeOk?"✓":"✗")
+        +"；備份檔欄位不含PIN"+(backupNoPin?"✓":"✗")
+        +"；復原鑰匙驗證（偽造/舊備份拒絕）"+(recoverOk?"✓":"✗")
+        +"；離開/逾時自動上鎖"+(sessionOk?"✓":"✗");
+    }catch(e){pinDetail="例外："+(e&&e.message||e);}
+    check("家長頁PIN鎖（v1177）",pinOk,pinDetail);
+    var heroOk=false,heroDetail="";
+    try{
+      var savedAwk=P.awakened,imgEl=$("b-hero-img"),
+        savedForm=imgEl.dataset.thFormImg;
+      delete imgEl.dataset.thFormImg;
+      P.awakened=true;syncBattleHero();
+      var battleNormal=imgEl.src.indexOf("kling-hero-normal.webp")>=0
+        &&imgEl.src.indexOf("hero-awakened")<0
+        &&$("defeat-hero").src.indexOf("kling-hero-normal.webp")>=0;
+      P.awakened=savedAwk;
+      if(savedForm)imgEl.dataset.thFormImg=savedForm;
+      syncBattleHero();
+      heroOk=battleNormal&&typeof IMG.heroAwk==="undefined"
+        &&IMG.hero.src.indexOf("kling-hero-normal.webp")>=0
+        &&GRADE_NAME.g2==="小學二年級勇者"&&GRADE_NAME.g4==="小學四年級勇者";
+      heroDetail="awakened=true戰鬥/敗北仍Kling正常圖"+(battleNormal?"✓":"✗")
+        +"；地圖只載Kling正常立牌、無舊翼裝引用"
+        +(typeof IMG.heroAwk==="undefined"?"✓":"✗")
+        +"；地圖標籤完整年級名稱；只有4種變身形態才切Kling形態圖";
+    }catch(e){heroDetail="例外："+(e&&e.message||e);}
+    check("Kling正常人物一致（v1177）",heroOk,heroDetail);
   })();
   return results;
 }
@@ -12280,7 +12334,7 @@ function updateBattleBars(){
 function clearFighterClasses(){
   var heroImg=$("b-hero-img");
   heroImg.className="fighter-img"+(B&&B.awakenActive?" battle-awakened":"")
-    +((heroImg.dataset.thFormImg||!(P.awakened||(B&&B.awakenActive)))?" kling-portrait":"")
+    +" kling-portrait"
     +(heroImg.dataset.thFormLv==="2"?" kling-form-lv2":heroImg.dataset.thFormLv==="3"?" kling-form-lv3":"");
   $("battle-stage").classList.toggle("awaken-active",!!(B&&B.awakenActive));
   var mon=$("b-mon-img");mon.className="fighter-img"+(B&&B.def.id==="lion"?" kling-portrait":"");
@@ -12458,11 +12512,9 @@ function playUlt(skill,dmg,done,plan){
   setIdle(false);
   if(B){B.animating=true;updateAwakenBtn();}
   var cutin=$("ult-cutin"),img=$("cutin-img"),name=$("cutin-name");
-  cutin.className="show "+(P.awakened?"awakened":"blue")+(skill.fx!=="slash"?" fx-"+skill.fx:"");
+  cutin.className="show blue"+(P.awakened?" awakened":"")+(skill.fx!=="slash"?" fx-"+skill.fx:"");
   var heroImg=$("b-hero-img");
-  img.src=heroImg.dataset.thFormImg?heroImg.src
-    :(P.awakened?"assets/img-6460b55f1865.webp"
-      :(B&&B.awakenActive)?"assets/img-8b711ba22a72.webp":"assets/img-761a1f532c94.webp");
+  img.src=heroImg.dataset.thFormImg?heroImg.src:"assets/img-761a1f532c94.webp"; /* 必殺特寫同正常/變身圖，不用舊翼裝 */
   name.textContent=skill.name;
   name.className=skill.fx==="slash"?"":("fx-"+skill.fx);
   $("cutin-sub").textContent=(P.awakened?"星痕覺醒・一階解放":"全力一擊")+"——"+skill.sub;
@@ -14263,8 +14315,8 @@ function victory(msg){
       var el=$(id);if(el)el.style.visibility="hidden";});
     var victoryHero=$("victory-hero"),battleHero=$("b-hero-img");
     victoryHero.src=battleHero.dataset.thFormImg?battleHero.src
-      :(P.awakened?"assets/img-8b711ba22a72.webp":"assets/img-761a1f532c94.webp");
-    victoryHero.classList.toggle("kling-portrait",!!battleHero.dataset.thFormImg||!P.awakened);
+      :"assets/img-761a1f532c94.webp";
+    victoryHero.classList.add("kling-portrait");
     $("victory-reward").innerHTML="打倒了"+B.def.name+"！<br>"
       +(isTestMode()?"測試用：不給勝利獎勵、不記圖鑑與通關。<br>"
                     :"勝利獎勵：EXP +"+vrw.exp+"、金幣 +"+vrw.coins+"<br>")
@@ -14739,6 +14791,7 @@ function saveSectionHtml(){
     +'<button type="button" class="preview-btn" id="btn-import-backup">匯入備份檔（搬進度到這台／App）</button>'
     +'<input type="file" id="import-backup-file" accept=".json,application/json" style="display:none"></div>'
     +'<p class="save-note">雲端版匯出的備份檔：高等級那份（例如 Lv.93）是<b>小學二年級勇者</b>，匯入時會歸入小學二年級勇者，不會跑到小學四年級勇者；匯入完成訊息會列出每位勇者的年級與等級，請對照確認。'
+    +'備份檔不含 PIN 本身（PIN 只存這台裝置的加鹽雜湊），但內含家長復原鑰匙：忘記 PIN 時靠它驗證重設，請把備份檔收在小孩拿不到的地方。換裝置／App 後要在新裝置重新設定 PIN 並重新匯出備份。'
     +'還原前會先把目前進度另存成快照，並顯示還原前／後對照；'
     +'較新格式的存檔不會被這個版本覆寫。清除存檔時快照仍保留，可在此還原。</p></div>';
 }
@@ -14750,13 +14803,21 @@ function wireSaveSection(){
   });
   var exp=$("btn-export-backup");
   if(exp)exp.addEventListener("click",function(){
-    exportBackup();
-    toast("備份檔已匯出（兩位勇者存檔＋快照）。",3600);
+    var r=exportBackup();
+    if(r==="no-recovery")
+      toast("備份檔已匯出，但這台裝置找不到家長復原鑰匙，這份備份不能用來重設 PIN；請更改一次 PIN 後重新匯出。",6400);
+    else if(r)
+      toast("備份檔已匯出（兩位勇者存檔＋快照＋家長復原鑰匙），請收在小孩拿不到的地方。",4600);
   });
   var imp=$("btn-import-backup"),impFile=$("import-backup-file");
   if(imp&&impFile){
-    imp.addEventListener("click",function(){impFile.click();});
+    imp.addEventListener("click",function(){
+      if(typeof parentFilePickingUntil!=="undefined")
+        parentFilePickingUntil=Date.now()+120000;
+      impFile.click();
+    });
     impFile.addEventListener("change",function(){
+      if(typeof parentFilePickingUntil!=="undefined")parentFilePickingUntil=0;
       var f=impFile.files&&impFile.files[0];
       impFile.value="";
       if(!f)return;
@@ -14804,38 +14865,436 @@ function wireSaveSection(){
     });
   });
 }
-
-/* 家長頁 PIN 鎖 v1178：首次設定、5分鐘解鎖、錯5次冷卻5分鐘；PIN只存雜湊 */
-var PARENT_PIN_KEY="xiao-si-rpg-parent-pin-v1",parentUnlockUntil=0;
-function parentPinHash(pin){var h=2166136261,str="xingchen-parent:"+pin;for(var r=0;r<50;r++){for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}}return (h>>>0).toString(16)}
-function parentPinRec(){try{return JSON.parse(localStorage.getItem(PARENT_PIN_KEY)||"null")}catch(e){return null}}
-function parentLocked(){return Date.now()>=parentUnlockUntil}
-function lockParent(){parentUnlockUntil=0}
-document.addEventListener("visibilitychange",function(){if(document.hidden){lockParent();if($("parent-box"))renderParentBox()}});
-function renderParentLock(){
- var rec=parentPinRec(),setup=!rec||!rec.hash,locked=rec&&rec.lockUntil&&Date.now()<rec.lockUntil;
- $("parent-box").innerHTML='<h3>🔒 家長頁已鎖定</h3><p>'+(setup?'第一次使用，請家長設定 4–6 位數字 PIN。設定後，匯入／匯出／重置／存檔管理都要輸入 PIN，小孩不能隨便更改。':'請輸入家長 PIN 才能查看與更改。解鎖 5 分鐘，離開或切到背景自動上鎖。')+'</p>'
- +(locked?'<p>錯誤次數太多，請等冷卻結束再試。</p>':'<label>'+(setup?'設定 PIN':'家長 PIN')+' <input id="parent-pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="6" style="font-size:22px;letter-spacing:6px;width:170px"></label>'
- +(setup?'<br><label>再輸入一次 <input id="parent-pin-confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="6" style="font-size:22px;letter-spacing:6px;width:170px"></label>':'')
- +'<br><button type="button" id="parent-pin-go" class="primary-btn">'+(setup?'設定 PIN 並進入家長頁':'解鎖家長頁')+'</button> <span id="parent-pin-msg"></span>');
- if(locked)return;
- $("parent-pin-go").addEventListener("click",function(){
-  var pin=$("parent-pin-input").value.trim(),msg=$("parent-pin-msg");
-  if(!/^\d{4,6}$/.test(pin)){msg.textContent="請輸入 4–6 位數字";return}
-  rec=parentPinRec()||{};
-  if(setup){
-   if(pin!==$("parent-pin-confirm").value.trim()){msg.textContent="兩次 PIN 不一樣";return}
-   localStorage.setItem(PARENT_PIN_KEY,JSON.stringify({hash:parentPinHash(pin),fails:0,lockUntil:0}));
-  }else if(parentPinHash(pin)!==rec.hash){
-   rec.fails=(rec.fails||0)+1;if(rec.fails>=5){rec.lockUntil=Date.now()+5*60*1000;rec.fails=0}
-   localStorage.setItem(PARENT_PIN_KEY,JSON.stringify(rec));renderParentBox();return;
-  }else{rec.fails=0;rec.lockUntil=0;localStorage.setItem(PARENT_PIN_KEY,JSON.stringify(rec))}
-  parentUnlockUntil=Date.now()+5*60*1000;renderParentBox();
-  setTimeout(function(){var b=$("parent-box");if(b)b.scrollIntoView({block:"start"})},50);
- });
+/* ================= 家長頁 PIN 鎖（v1177） =================
+   家長頁內容（進度查看、測試解鎖、難度、看穿、測試情境、存檔快照還原、
+   匯出／匯入備份、清除存檔、優先單元、自測）全部在鎖內：renderParentBox
+   未解鎖時只顯示鎖定畫面，從怪物圖鑑、今日任務、尋寶指引跳轉進來也一樣，
+   玩家畫面沒有其他入口能碰到這些設定。
+   PIN 只存本機 localStorage（獨立 key，不動勇者存檔 key 與進度）：加鹽
+   SHA-256 多輪迭代雜湊，不存明文、不寫進備份檔（換裝置要重新設定）。
+   錯 5 次冷卻 5 分鐘，失敗次數與冷卻截止時間持久化，重整不能繞過；
+   解鎖 session 只存記憶體 5 分鐘（操作家長頁會延長），離開圖鑑面板
+   （關閉／Esc／進測試情境）或逾時自動上鎖。
+   忘記 PIN：不設「直接清除 PIN」按鈕（小孩也能按，等於沒鎖）；改用
+   備份檔內的家長復原鑰匙驗證身分後重設（只驗證、不覆寫目前勇者進度）。
+   復原鑰匙在設定 PIN 時隨機產生，PIN 紀錄只存它的雜湊，匯出備份時
+   才把鑰匙寫進備份檔——偽造的 JSON 沒有鑰匙，無法通過；設定 PIN 前
+   匯出的舊備份也沒有鑰匙，不能用來重設。備份檔等同家長鑰匙，
+   須收在小孩拿不到的地方。 */
+var PARENT_PIN_KEY="xiao-si-rpg-parent-pin-v1";
+var PARENT_RECOVERY_KEY="xiao-si-rpg-parent-recovery-v1";
+var PIN_MAX_FAILS=5,PIN_COOLDOWN_MS=5*60*1000,PIN_SESSION_MS=5*60*1000,PIN_ITER=8000;
+var parentUnlockUntil=0;
+var parentLockMode="unlock"; /* unlock｜recover｜recover-set */
+var parentLockMsg="",parentRecoverInfo="";
+var parentFilePickingUntil=0; /* 選備份檔期間切背景不誤鎖（匯入/復原檔案選擇器） */
+function sha256Hex(ascii){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  function rr(x,n){return (x>>>n)|(x<<(32-n));}
+  var bytes=[],i,j;
+  for(i=0;i<ascii.length;i++)bytes.push(ascii.charCodeAt(i)&0xff);
+  var bitLen=bytes.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56)bytes.push(0);
+  bytes.push(0,0,0,0,(bitLen>>>24)&0xff,(bitLen>>>16)&0xff,(bitLen>>>8)&0xff,bitLen&0xff);
+  var w=new Array(64);
+  for(var chunk=0;chunk<bytes.length;chunk+=64){
+    for(i=0;i<16;i++){j=chunk+i*4;w[i]=(bytes[j]<<24)|(bytes[j+1]<<16)|(bytes[j+2]<<8)|bytes[j+3];}
+    for(i=16;i<64;i++){
+      var s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3);
+      var s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){
+      var S1=rr(e,6)^rr(e,11)^rr(e,25);
+      var ch=(e&f)^(~e&g);
+      var t1=(h+S1+ch+K[i]+w[i])|0;
+      var S0=rr(a,2)^rr(a,13)^rr(a,22);
+      var maj=(a&b)^(a&c)^(b&c);
+      var t2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(x){return ("0000000"+(x>>>0).toString(16)).slice(-8);}).join("");
 }
+function pinHash(pin,salt,iter){
+  var h=sha256Hex(salt+":"+pin);
+  for(var i=1;i<iter;i++)h=sha256Hex(h+":"+salt+":"+pin);
+  return h;
+}
+function pinSalt(){
+  var bytes=new Uint8Array(16),i,out="";
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);
+  else for(i=0;i<16;i++)bytes[i]=Math.floor(Math.random()*256);
+  for(i=0;i<16;i++)out+=("0"+bytes[i].toString(16)).slice(-2);
+  return out;
+}
+function makePinRecord(pin,prev,secret){
+  var salt=pinSalt(),now=Date.now();
+  return {v:1,algo:"sha256-iter",iter:PIN_ITER,salt:salt,
+    hash:pinHash(pin,salt,PIN_ITER),fails:0,lockUntil:0,
+    recHash:secret?sha256Hex(secret):((prev&&prev.recHash)||null),
+    createdAt:(prev&&prev.createdAt)||now,updatedAt:now};
+}
+/* 家長復原鑰匙：設定/重設 PIN 時隨機產生並存本機（不顯示在畫面上），
+   PIN 紀錄只存其雜湊；匯出備份時寫入備份檔，忘記 PIN 時驗證雜湊。
+   沒有鑰匙的備份檔（偽造 JSON、設定 PIN 前的舊備份）無法重設 PIN。 */
+function loadRecoverySecret(){
+  try{
+    var v=localStorage.getItem(PARENT_RECOVERY_KEY);
+    return (typeof v==="string"&&v.length>=16)?v:null;
+  }catch(e){return null;}
+}
+function rotateRecoverySecret(){
+  var secret=pinSalt()+pinSalt();
+  try{localStorage.setItem(PARENT_RECOVERY_KEY,secret);}catch(e){}
+  return secret;
+}
+function verifyPinRecord(rec,pin){
+  if(!rec||typeof rec.salt!=="string"||typeof rec.hash!=="string")return false;
+  var h=pinHash(String(pin),rec.salt,rec.iter||PIN_ITER),diff=h.length^rec.hash.length;
+  for(var i=0;i<h.length&&i<rec.hash.length;i++)diff|=h.charCodeAt(i)^rec.hash.charCodeAt(i);
+  return diff===0;
+}
+function loadPinRecord(){
+  try{
+    var rec=JSON.parse(localStorage.getItem(PARENT_PIN_KEY)||"null");
+    if(rec&&typeof rec.salt==="string"&&typeof rec.hash==="string")return rec;
+  }catch(e){}
+  return null;
+}
+function savePinRecord(rec){
+  try{localStorage.setItem(PARENT_PIN_KEY,JSON.stringify(rec));return true;}
+  catch(e){return false;}
+}
+/* 一次 PIN 嘗試的狀態轉移（呼叫端負責把 rec 存回 localStorage，
+   失敗次數與冷卻才不會被重整洗掉）。冷卻中連正確 PIN 也拒絕。 */
+function pinAttempt(rec,pin,now){
+  if(!rec)return {ok:false,reason:"no-pin"};
+  if(rec.lockUntil&&now<rec.lockUntil)
+    return {ok:false,reason:"cooldown",lockUntil:rec.lockUntil};
+  if(verifyPinRecord(rec,pin)){rec.fails=0;rec.lockUntil=0;return {ok:true};}
+  rec.fails=(rec.fails||0)+1;
+  if(rec.fails>=PIN_MAX_FAILS){
+    rec.fails=0;rec.lockUntil=now+PIN_COOLDOWN_MS;
+    return {ok:false,reason:"cooldown",lockUntil:rec.lockUntil,justLocked:true};
+  }
+  return {ok:false,reason:"wrong",failsLeft:PIN_MAX_FAILS-rec.fails};
+}
+function parentUnlocked(){return Date.now()<parentUnlockUntil;}
+function refreshParentBtnLabel(){
+  var btn=$("btn-parent");
+  if(btn)btn.textContent=loadPinRecord()?"家長頁 🔒":"家長頁";
+}
+function unlockParentSession(){
+  parentUnlockUntil=Date.now()+PIN_SESSION_MS;
+  refreshParentBtnLabel();
+}
+function lockParent(){
+  parentUnlockUntil=0;parentLockMode="unlock";parentLockMsg="";parentRecoverInfo="";
+  refreshParentBtnLabel();
+}
+function fmtPinClock(ms){
+  var s=Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);
+}
+function validPinFormat(pin){return /^\d{4,6}$/.test(pin);}
+/* 忘記 PIN 復原驗證：確認是本遊戲的有效備份檔，且內含與本機 PIN 紀錄
+   雜湊相符的家長復原鑰匙；只驗證，不匯入、不覆寫進度。 */
+function validateBackupPayload(payload,rec){
+  if(!payload||typeof payload!=="object"||!payload.saves||typeof payload.saves!=="object")
+    return {ok:false,msg:"這不是遊戲的備份檔（找不到存檔內容）。"};
+  var fmt=Number(payload.saveFormatVersion)||0;
+  if(fmt>SAVE_FORMAT_VERSION)
+    return {ok:false,msg:"這份備份是較新格式 v"+fmt+"，這個版本無法驗證。"};
+  var found=[];
+  Object.keys(payload.saves).forEach(function(key){
+    var obj=payload.saves[key],g=backupGradeOf(key,obj,payload);
+    if(g&&obj&&typeof obj==="object"&&!Array.isArray(obj)&&!obj._corruptRaw
+      &&isFinite(Number(obj.level))&&Number(obj.level)>=1)
+      found.push(GRADE_NAME[g]+"（Lv."+Math.floor(Number(obj.level))+"）");
+  });
+  if(!found.length)
+    return {ok:false,msg:"備份檔裡找不到小學二年級／小學四年級勇者的有效存檔。"};
+  var key=payload.parentRecovery;
+  if(!rec||!rec.recHash||typeof key!=="string"||sha256Hex(key)!==rec.recHash)
+    return {ok:false,msg:"這份備份檔沒有家長復原鑰匙（可能是設定 PIN 前匯出的舊備份，"
+      +"或不是這台裝置匯出的），無法用來重設 PIN。"
+      +"請用設定 PIN 後從家長頁匯出的備份檔。"};
+  return {ok:true,msg:"備份檔驗證通過："+found.join("、")+"。"};
+}
+function pinInputHtml(id,label){
+  return '<label class="pin-label">'+label
+    +'<input class="pin-input" id="'+id+'" type="password" inputmode="numeric"'
+    +' pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="'+label+'"></label>';
+}
+function renderParentLock(){
+  var rec=loadPinRecord(),box=$("parent-box");
+  var html='<div id="parent-lock">';
+  if(!rec){
+    html+='<h3>家長頁：首次設定家長 PIN</h3>'
+      +'<p>家長頁包含學習進度、遊戲難度、測試解鎖、存檔快照還原、'
+      +'匯出／匯入備份與清除存檔。請家長設定 <b>4～6 位數字 PIN</b>（輸入兩次確認），'
+      +'之後每次進家長頁都要輸入，離開自動上鎖，小孩就不能隨便更改。</p>'
+      +'<div class="pin-row">'+pinInputHtml("pin-input","設定 PIN")
+      +pinInputHtml("pin-input2","再輸入一次")
+      +'<button type="button" class="preview-btn pin-submit" id="pin-submit">設定 PIN 並進入家長頁</button></div>'
+      +'<p class="pin-msg" id="pin-msg">'+escHtml(parentLockMsg)+'</p>'
+      +'<p class="pin-note">PIN 只存在這台裝置（加鹽雜湊，不存明文），不會寫進備份檔；'
+      +'換裝置或 App 要重新設定。忘記 PIN 時，需要用設定 PIN 後匯出的備份檔'
+      +'（內含家長復原鑰匙）驗證後才能重設，所以設定完請立即在家長頁「匯出備份檔」'
+      +'並收好——備份檔等同家長鑰匙，不要放在小孩拿得到的地方。'
+      +'怪物圖鑑本身不用 PIN，小孩可以正常看。</p>';
+  }else if(parentLockMode==="recover"){
+    html+='<h3>忘記家長 PIN？用備份檔重設</h3>'
+      +'<p>為了不讓小孩繞過，這裡<b>沒有「直接清除 PIN」按鈕</b>（小孩也能按，等於沒鎖）。'
+      +'重設方式：選一份<b>設定 PIN 後從家長頁匯出的備份檔</b>驗證身分'
+      +'（備份檔內含家長復原鑰匙，偽造的檔案無法通過；設定 PIN 前匯出的舊備份沒有鑰匙，不能用），'
+      +'驗證通過後設定新 PIN。驗證<b>只確認檔案有效，不會匯入或覆寫目前的勇者進度</b>。</p>'
+      +'<div class="pin-row">'
+      +'<button type="button" class="preview-btn pin-submit" id="pin-recover-btn">選擇備份檔驗證</button>'
+      +'<input type="file" id="pin-recover-file" accept=".json,application/json" style="display:none">'
+      +'<button type="button" class="preview-btn" id="pin-back">返回輸入 PIN</button></div>'
+      +'<p class="pin-msg" id="pin-msg">'+escHtml(parentLockMsg)+'</p>'
+      +'<p class="pin-note">安全取捨：備份檔等同家長鑰匙，拿到備份檔的人就能重設 PIN，'
+      +'請把備份檔收在小孩拿不到的地方。若連備份檔都沒有，遊戲內無法重設 PIN；'
+      +'只能清除這台裝置的網站資料重新開始（勇者進度也會一起消失），'
+      +'所以請務必先匯出備份收好。</p>';
+  }else if(parentLockMode==="recover-set"){
+    html+='<h3>設定新的家長 PIN</h3>'
+      +'<p>'+escHtml(parentRecoverInfo)+'目前勇者進度沒有被更動。'
+      +'請設定新的 <b>4～6 位數字 PIN</b>（輸入兩次確認）。</p>'
+      +'<div class="pin-row">'+pinInputHtml("pin-input","新 PIN")
+      +pinInputHtml("pin-input2","再輸入一次")
+      +'<button type="button" class="preview-btn pin-submit" id="pin-submit">重設 PIN 並進入家長頁</button>'
+      +'<button type="button" class="preview-btn" id="pin-back">取消</button></div>'
+      +'<p class="pin-msg" id="pin-msg">'+escHtml(parentLockMsg)+'</p>';
+  }else{
+    var remain=(rec.lockUntil||0)-Date.now();
+    html+='<h3>家長頁已上鎖 🔒</h3>'
+      +'<p>學習進度、難度與測試設定、存檔快照還原、匯出／匯入備份、清除存檔'
+      +'都在鎖內。請家長輸入 PIN 解鎖（解鎖 5 分鐘，離開自動上鎖）。</p>'
+      +'<div class="pin-row">'+pinInputHtml("pin-input","家長 PIN")
+      +'<button type="button" class="preview-btn pin-submit" id="pin-submit">解鎖家長頁</button>'
+      +'<button type="button" class="preview-btn" id="pin-forgot">忘記 PIN？</button></div>'
+      +'<p class="pin-msg" id="pin-msg">'
+      +(remain>0
+        ?'PIN 錯誤太多次，已暫時鎖定，請 <span id="pin-cooldown-left">'+fmtPinClock(remain)+'</span> 後再試（重整不會解除）。'
+        :escHtml(parentLockMsg))
+      +'</p>'
+      +'<p class="pin-note">版本 '+BUILD_VERSION+'。怪物圖鑑不用 PIN，往下捲就能看；'
+      +'家長設定需要 PIN。連續輸錯 '+PIN_MAX_FAILS+' 次會鎖定 '
+      +(PIN_COOLDOWN_MS/60000)+' 分鐘。</p>';
+  }
+  html+='</div>';
+  box.innerHTML=html;
+  wireParentLock(rec);
+  refreshParentBtnLabel();
+}
+function wireParentLock(rec){
+  document.querySelectorAll("#parent-lock .pin-input").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      inp.value=inp.value.replace(/\D/g,"").slice(0,6);
+    });
+    inp.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){var b=$("pin-submit");if(b)b.click();}
+    });
+  });
+  var submit=$("pin-submit");
+  if(submit)submit.addEventListener("click",function(){
+    var pin=($("pin-input")||{}).value||"";
+    if(!rec||parentLockMode==="recover-set"){
+      var pin2=($("pin-input2")||{}).value||"";
+      if(!validPinFormat(pin)){parentLockMsg="PIN 要是 4～6 位數字。";renderParentLock();return;}
+      if(pin!==pin2){parentLockMsg="兩次輸入的 PIN 不一樣，請重新輸入。";renderParentLock();return;}
+      var isReset=parentLockMode==="recover-set";
+      var secret=rotateRecoverySecret(); /* 首次設定/重設都換新復原鑰匙，舊備份失效 */
+      if(!savePinRecord(makePinRecord(pin,rec,secret))){
+        parentLockMsg="這台裝置無法儲存 PIN（瀏覽器儲存被擋），請換 Safari／App 再試。";
+        renderParentLock();return;
+      }
+      parentLockMode="unlock";parentLockMsg="";parentRecoverInfo="";
+      unlockParentSession();
+      toast(isReset?"家長 PIN 已重設，復原鑰匙已換新。請重新匯出備份檔收好，舊備份不能再用來重設 PIN。"
+        :"家長 PIN 已設定。請立即在下方「匯出備份檔」收好，忘記 PIN 時靠它重設。",6400);
+      renderParentBox();
+      return;
+    }
+    var r=pinAttempt(rec,pin,Date.now());
+    savePinRecord(rec); /* 失敗次數／冷卻持久化，重整不能繞過 */
+    if(r.ok){
+      parentLockMsg="";unlockParentSession();
+      toast("家長頁已解鎖（5 分鐘，離開自動上鎖）。",3600);
+      renderParentBox();
+    }else if(r.reason==="cooldown"){
+      parentLockMsg="";renderParentLock();
+    }else{
+      parentLockMsg="PIN 不正確，還可嘗試 "+r.failsLeft+" 次（錯滿 "
+        +PIN_MAX_FAILS+" 次鎖 "+(PIN_COOLDOWN_MS/60000)+" 分鐘）。";
+      renderParentLock();
+    }
+  });
+  if(rec&&parentLockMode==="unlock"&&(rec.lockUntil||0)>Date.now()){
+    var inp=$("pin-input");
+    if(inp)inp.disabled=true;
+    if(submit)submit.disabled=true;
+  }
+  var forgot=$("pin-forgot");
+  if(forgot)forgot.addEventListener("click",function(){
+    parentLockMode="recover";parentLockMsg="";renderParentLock();
+  });
+  var back=$("pin-back");
+  if(back)back.addEventListener("click",function(){
+    parentLockMode="unlock";parentLockMsg="";parentRecoverInfo="";renderParentLock();
+  });
+  var recBtn=$("pin-recover-btn"),recFile=$("pin-recover-file");
+  if(recBtn&&recFile){
+    recBtn.addEventListener("click",function(){
+      parentFilePickingUntil=Date.now()+120000;recFile.click();
+    });
+    recFile.addEventListener("change",function(){
+      parentFilePickingUntil=0;
+      var f=recFile.files&&recFile.files[0];
+      recFile.value="";
+      if(!f)return;
+      var reader=new FileReader();
+      reader.onload=function(){
+        var payload=null;
+        try{payload=JSON.parse(String(reader.result||""));}catch(e){}
+        var v=payload?validateBackupPayload(payload,rec)
+          :{ok:false,msg:"備份檔讀不出來（不是正確的 JSON）。"};
+        if(!v.ok){parentLockMsg=v.msg+"沒有更動任何進度，PIN 也未重設。";renderParentLock();return;}
+        parentRecoverInfo=v.msg;parentLockMode="recover-set";parentLockMsg="";
+        renderParentLock();
+      };
+      reader.onerror=function(){
+        parentLockMsg="備份檔讀取失敗，沒有更動任何進度。";renderParentLock();
+      };
+      reader.readAsText(f);
+    });
+  }
+  var first=$("pin-input");
+  if(first&&!first.disabled&&$("codex-overlay").classList.contains("open")){
+    try{first.focus({preventScroll:true});}catch(e){}
+  }
+}
+function parentPinBarHtml(){
+  return '<div class="pin-bar" id="pin-bar"><div class="pin-bar-head">'
+    +'<b>家長頁已解鎖</b><span>剩餘 <span id="pin-session-left">'
+    +fmtPinClock(parentUnlockUntil-Date.now())
+    +'</span>，離開家長頁或時間到自動上鎖</span>'
+    +'<button type="button" class="preview-btn" id="btn-pin-lock-now">立即上鎖</button>'
+    +'<button type="button" class="preview-btn" id="btn-pin-change-toggle">更改 PIN</button></div>'
+    +'<div id="pin-change-box" style="display:none">'
+    +'<div class="pin-row">'+pinInputHtml("pin-cur","目前 PIN")
+    +pinInputHtml("pin-new","新 PIN（4～6 位數字）")
+    +pinInputHtml("pin-new2","再輸入新 PIN")
+    +'<button type="button" class="preview-btn pin-submit" id="btn-pin-change">確認更改 PIN</button></div>'
+    +'<p class="pin-msg" id="pin-change-msg"></p>'
+    +'<p class="pin-note">更改 PIN 要先驗證目前 PIN；新 PIN 同樣只存本機加鹽雜湊，'
+    +'不寫進備份檔。</p></div></div>';
+}
+function wireParentPinBar(){
+  var lockBtn=$("btn-pin-lock-now");
+  if(lockBtn)lockBtn.addEventListener("click",function(){
+    lockParent();renderParentBox();toast("家長頁已上鎖。",3000);
+  });
+  var toggle=$("btn-pin-change-toggle"),changeBox=$("pin-change-box");
+  if(toggle&&changeBox)toggle.addEventListener("click",function(){
+    changeBox.style.display=changeBox.style.display==="none"?"":"none";
+  });
+  document.querySelectorAll("#pin-bar .pin-input").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      inp.value=inp.value.replace(/\D/g,"").slice(0,6);
+    });
+  });
+  var changeBtn=$("btn-pin-change");
+  if(changeBtn)changeBtn.addEventListener("click",function(){
+    var msgEl=$("pin-change-msg");
+    function fail(m){if(msgEl)msgEl.textContent=m;}
+    var cur=($("pin-cur")||{}).value||"",nw=($("pin-new")||{}).value||"",
+      nw2=($("pin-new2")||{}).value||"";
+    if(!validPinFormat(nw)){fail("新 PIN 要是 4～6 位數字。");return;}
+    if(nw!==nw2){fail("兩次輸入的新 PIN 不一樣，請重新輸入。");return;}
+    var rec=loadPinRecord();
+    if(!rec){fail("找不到目前的 PIN 紀錄，請重新進入家長頁設定。");return;}
+    var r=pinAttempt(rec,cur,Date.now());
+    if(!r.ok){
+      savePinRecord(rec);
+      if(r.reason==="cooldown"){
+        lockParent();renderParentBox();
+        toast("目前 PIN 錯誤太多次，家長頁已上鎖並冷卻 "
+          +(PIN_COOLDOWN_MS/60000)+" 分鐘。",5200);
+      }else fail("目前 PIN 不正確，還可嘗試 "+r.failsLeft+" 次。");
+      return;
+    }
+    var secret=loadRecoverySecret(),rotated=false;
+    if(!secret||sha256Hex(secret)!==rec.recHash){
+      secret=rotateRecoverySecret();rotated=true;
+    }
+    if(!savePinRecord(makePinRecord(nw,rec,secret))){
+      fail("這台裝置無法儲存新 PIN（瀏覽器儲存被擋），PIN 未更改。");return;
+    }
+    unlockParentSession();
+    toast(rotated?"家長 PIN 已更改，復原鑰匙已換新，請重新匯出備份檔收好。"
+      :"家長 PIN 已更改。",5200);
+    renderParentBox();
+  });
+}
+/* 解鎖倒數／冷卻倒數／逾時自動上鎖；操作家長頁延長 session */
+setInterval(function(){
+  var now=Date.now();
+  if(parentUnlockUntil&&now>=parentUnlockUntil){
+    lockParent();
+    if($("codex-overlay").classList.contains("open")){
+      renderParentBox();
+      toast("家長頁解鎖時間到，已自動上鎖。",4200);
+    }
+    return;
+  }
+  var left=$("pin-session-left");
+  if(left&&parentUnlocked())left.textContent=fmtPinClock(parentUnlockUntil-now);
+  var cd=$("pin-cooldown-left");
+  if(cd){
+    var rec=loadPinRecord(),remain=rec?(rec.lockUntil||0)-now:0;
+    if(remain>0)cd.textContent=fmtPinClock(remain);
+    else if($("parent-lock"))renderParentLock();
+  }
+},1000);
+(function(){
+  var box=$("parent-box");
+  if(!box)return;
+  ["click","keydown"].forEach(function(ev){
+    box.addEventListener(ev,function(){
+      if(parentUnlocked())parentUnlockUntil=Date.now()+PIN_SESSION_MS;
+    });
+  });
+  refreshParentBtnLabel();
+})();
+/* 切到背景／離開頁面自動上鎖（選備份檔的檔案選擇器期間豁免 2 分鐘，
+   避免匯入途中被誤鎖；session 本來就只存記憶體，重整必定上鎖） */
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)return;
+  if(Date.now()<parentFilePickingUntil)return;
+  if(parentUnlocked()){
+    lockParent();
+    if($("codex-overlay").classList.contains("open"))renderParentBox();
+  }
+});
+window.addEventListener("pagehide",function(){lockParent();});
 function renderParentBox(){
-  if(parentLocked()){renderParentLock();return}
+  if(!parentUnlocked()){renderParentLock();return;} /* 家長頁內容全在 PIN 鎖內 */
   var testOn=testEnabledFor(parentGrade);
   var data=(parentGrade===GRADE&&!testOn)?snapshot():readSave(parentGrade);
   var defeated=codexDefeatedCount(data.codex);
@@ -14844,8 +15303,8 @@ function renderParentBox(){
   var badges=badgesFor(data).map(function(b){
     return '<span class="badge-chip'+(b.got?" got":"")+'">'+(b.got?"★ ":"☆ ")+b.name+"</span>";
   }).join("");
-  $("parent-box").innerHTML=
-    '<img class="kling-portrait parent-hero-thumb" src="assets/img-761a1f532c94.webp" alt="目前查看勇者的正常狀態立繪">'
+  $("parent-box").innerHTML=parentPinBarHtml()
+    +'<img class="kling-portrait parent-hero-thumb" src="assets/img-761a1f532c94.webp" alt="目前查看勇者的正常狀態立繪">'
     +'<h3>家長看：收集與學習進度</h3>'
     +'<div class="parent-tabs">'
     +'<button type="button" data-parent="g2" class="'+(parentGrade==="g2"?"on":"")+'">小學二年級勇者</button>'
@@ -14959,7 +15418,7 @@ function renderParentBox(){
     +saveSectionHtml()
     +econParentHtml(data)
     +unitSectionHtml(data)
-    +'<div class="rescue-debug">版本 '+BUILD_VERSION+"（經濟・題庫・星神裝備・英文考試範圍版）・"
+    +'<div class="rescue-debug">版本 '+BUILD_VERSION+"（家長 PIN 鎖＋Kling 正常狀態人物版）・"
     +String(data.rescueDebug||"無救援紀錄").replace(/&/g,"&amp;").replace(/</g,"&lt;")
     +(data.rescuePending?"（此勇者尚未出發，救援將在選他出發時寫入存檔）":"")+"</div>"
     +'<div style="margin-top:10px"><button class="preview-btn" id="btn-reset-save" type="button">清除'+GRADE_NAME[parentGrade]+'存檔</button></div>';
@@ -14987,6 +15446,7 @@ function renderParentBox(){
   });
   wireSaveSection();
   wireUnitSection();
+  wireParentPinBar();
   document.querySelectorAll("[data-scenario]").forEach(function(b){
     b.addEventListener("click",function(){
       startScenario(b.getAttribute("data-scenario"));
@@ -16467,6 +16927,8 @@ function installNewMaps() {
                     ? win.snapshot() : win.readSave(pg);
                 const idx = Math.max(0, Math.min(11, Math.floor(Number(data?.mapIdx)) || 0));
                 const box = document.getElementById("parent-box");
+                if (box && box.querySelector("#parent-lock"))
+                    return; /* 家長頁上鎖中：不得改寫鎖定畫面（會洗掉 PIN 輸入事件） */
                 if (box && idx > 3)
                     box.innerHTML = box.innerHTML.replace(`目前在${MAPS[3].name}`, `目前在${MAPS[idx].name}`);
             }
@@ -20021,7 +20483,7 @@ window.__installRpgExpansion();
     try{
       var box=document.getElementById("parent-box");
       var thApi=window.__RPG_TH__, craftApi=window.__RPG_ITEMS_CRAFT__;
-      if(!box||!thApi||!craftApi)return;
+      if(!box||!thApi||!craftApi||box.querySelector("#parent-lock"))return; /* 上鎖時不附加家長進度 */
       var st=thApi.state();
       var esc=function(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
       var html='<h3 style="margin-top:14px">變身・隱藏・合成進度（v1175・目前出發勇者）</h3>';

@@ -1,14 +1,10 @@
-/* 星塵勇者 RPG 離線快取 v1178（GitHub Pages 根目錄部署） */
-var VERSION = "v1178";
-var CACHE = "xingchen-rpg-v1178-8c3b1302";
-var CORE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "assets/img-00f4d7ecfc22.webp", "assets/img-016b20b00dd6.webp", "assets/img-120242bb81c5.webp", "assets/img-1da7f9919131.webp", "assets/img-1de68ae4fee3.webp", "assets/img-1f7ebcae28a5.webp", "assets/img-25ec9f32687c.webp", "assets/img-2615896d0c22.webp", "assets/img-29a24f0c70b2.webp", "assets/img-310daa63c8d9.webp", "assets/img-3797d096d4d8.webp", "assets/img-469da09cb2fe.webp", "assets/img-48664191c445.webp", "assets/img-4abaea21e657.webp", "assets/img-54a0e246a3f9.webp", "assets/img-6460b55f1865.webp", "assets/img-64a4bbecda06.webp", "assets/img-68238b4eaf77.webp", "assets/img-686b10172b0a.webp", "assets/img-6c380808f81c.webp", "assets/img-6e1e58f2967b.webp", "assets/img-761a1f532c94.webp", "assets/img-7fc83c7ebc57.webp", "assets/img-815a4086c539.webp", "assets/img-83f3107f3a3e.webp", "assets/img-859957c7ea0e.webp", "assets/img-86eb88d46bf2.webp", "assets/img-8b711ba22a72.webp", "assets/img-8bbf94a16386.webp", "assets/img-969c75747d7f.webp", "assets/img-bf3afb890da5.webp", "assets/img-c49eefad0901.webp", "assets/img-c5018e98f2ce.webp", "assets/img-c5a4c9f37432.webp", "assets/img-cbdc14f940e1.webp", "assets/img-d4011774f2b7.webp", "assets/img-d4992f588324.webp", "assets/img-e00b0cbb065f.webp", "assets/img-eddea5e84b6e.webp", "assets/img-f2bf53993f19.webp", "assets/img-fb6692411fda.webp", "assets/img-fd555197a8f2.webp", "assets/img-ffbcbcbbb8b2.webp", "assets/battle-bg.webp", "assets/battle-forest.webp", "assets/battle-ruins.webp", "assets/battle-valley.webp", "assets/kling-form-gear.webp", "assets/kling-form-poemsword.webp", "assets/kling-form-stardust.webp", "assets/kling-form-starword.webp", "assets/map-bg.webp", "assets/map-forest.webp", "assets/map-ruins.webp", "assets/map-valley.webp"];
+/* 星塵勇者 RPG 離線快取 v1177（GitHub Pages 根目錄部署） */
+var VERSION = "v1177";
+var CACHE = "xingchen-rpg-v1177-82c18eb6";
+var CORE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "assets/img-00f4d7ecfc22.webp", "assets/img-016b20b00dd6.webp", "assets/img-120242bb81c5.webp", "assets/img-1da7f9919131.webp", "assets/img-1de68ae4fee3.webp", "assets/img-1f7ebcae28a5.webp", "assets/img-25ec9f32687c.webp", "assets/img-2615896d0c22.webp", "assets/img-29a24f0c70b2.webp", "assets/img-310daa63c8d9.webp", "assets/img-3797d096d4d8.webp", "assets/img-469da09cb2fe.webp", "assets/img-48664191c445.webp", "assets/img-4abaea21e657.webp", "assets/img-54a0e246a3f9.webp", "assets/img-64a4bbecda06.webp", "assets/img-68238b4eaf77.webp", "assets/img-686b10172b0a.webp", "assets/img-6c380808f81c.webp", "assets/img-6e1e58f2967b.webp", "assets/img-761a1f532c94.webp", "assets/img-7fc83c7ebc57.webp", "assets/img-815a4086c539.webp", "assets/img-83f3107f3a3e.webp", "assets/img-859957c7ea0e.webp", "assets/img-86eb88d46bf2.webp", "assets/img-8bbf94a16386.webp", "assets/img-969c75747d7f.webp", "assets/img-bf3afb890da5.webp", "assets/img-c49eefad0901.webp", "assets/img-c5018e98f2ce.webp", "assets/img-c5a4c9f37432.webp", "assets/img-cbdc14f940e1.webp", "assets/img-d4011774f2b7.webp", "assets/img-d4992f588324.webp", "assets/img-e00b0cbb065f.webp", "assets/img-eddea5e84b6e.webp", "assets/img-f2bf53993f19.webp", "assets/img-fb6692411fda.webp", "assets/img-fd555197a8f2.webp", "assets/img-ffbcbcbbb8b2.webp", "assets/battle-bg.webp", "assets/battle-forest.webp", "assets/battle-ruins.webp", "assets/battle-valley.webp", "assets/kling-form-gear.webp", "assets/kling-form-poemsword.webp", "assets/kling-form-stardust.webp", "assets/kling-form-starword.webp", "assets/map-bg.webp", "assets/map-forest.webp", "assets/map-ruins.webp", "assets/map-valley.webp"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return Promise.allSettled(CORE.map(function (u) {
-      return fetch(new Request(u, {cache:"reload"})).then(function(res){
-        if(res && res.ok) return c.put(u,res);
-      });
-    }));
+    return Promise.allSettled(CORE.map(function (u) { return fetch(new Request(u, {cache:"reload"})).then(function(res){ if(res && res.ok) return c.put(u,res); }); }));
   }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
@@ -19,10 +15,7 @@ self.addEventListener("activate", function (e) {
     return self.clients.matchAll({type:"window",includeUncontrolled:true});
   }).then(function(clients){
     clients.forEach(function(client){
-      try{
-        var u=new URL(client.url);
-        if(u.searchParams.get("v")!==VERSION){u.searchParams.set("v",VERSION);client.navigate(u.toString());}
-      }catch(err){}
+      try{ var u=new URL(client.url); if(u.searchParams.get("v")!==VERSION){u.searchParams.set("v",VERSION);client.navigate(u.toString());} }catch(err){}
     });
   }));
 });
@@ -32,9 +25,7 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== self.location.origin) return;
   if (e.request.mode === "navigate" || /\/(?:index\.html)?$/.test(url.pathname)) {
     e.respondWith(fetch(new Request(e.request, {cache:"no-store"})).then(function(res){
-      var copy=res.clone();
-      caches.open(CACHE).then(function(c){c.put("index.html",copy);});
-      return res;
+      var copy=res.clone(); caches.open(CACHE).then(function(c){c.put("index.html",copy);}); return res;
     }).catch(function () {
       return caches.match("index.html", { ignoreSearch: true });
     }));
