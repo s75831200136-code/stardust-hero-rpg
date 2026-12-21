@@ -726,7 +726,7 @@
   #map-transition .mt-sub{color:#b9c6ff;font-weight:900;font-size:clamp(15px,3.4vw,20px);line-height:1.8;margin:0}
 
   /* ================= 選擇勇者（開場） ================= */
-  #select-overlay{position:fixed;inset:0;z-index:130;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  #select-overlay{position:fixed;inset:0;z-index:130;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;
     background:radial-gradient(ellipse at 50% 26%,#1d2a6e 0%,#0a1030 58%,#04061a 100%);padding:18px;overflow-y:auto;touch-action:pan-y}
   #select-overlay.open{display:flex}
   #select-overlay h2{margin:0;font-family:"Noto Serif TC","PingFang TC",serif;font-size:clamp(34px,7vw,60px);letter-spacing:.18em;color:#ffe9a8;
@@ -743,7 +743,9 @@
   .sel-card.g4 img.kling-portrait{object-position:center 42%}
   .sel-card h3{margin:8px 0 4px;font-size:25px}
   .sel-card p{margin:3px 0;color:#b9c6ff;font-size:14px;line-height:1.65;font-weight:700}
-  .sel-card .sel-save{color:#7CFC9B;font-size:13px}
+  .sel-card .sel-grade{display:inline-block;margin:2px 0 6px;background:#f5c542;color:#231a00;border-radius:99px;padding:4px 16px;font-size:15px;font-weight:900;letter-spacing:.04em}
+  .sel-card.g4 .sel-grade{background:#8be9ff;color:#06283a}
+  .sel-card .sel-save{color:#7CFC9B;font-size:14.5px;font-weight:900;line-height:1.6}
   .build-version{color:#8fa3e8;font-size:12px;font-weight:700;letter-spacing:.06em;margin:0;text-align:center}
   .rescue-debug{margin-top:8px;padding:8px 10px;border:1px dashed #2b6f86;border-radius:10px;
     background:#0a0f2a;color:#aebcf5;font-size:12.5px;line-height:1.6;word-break:break-all}
@@ -1249,8 +1251,8 @@
   .bag-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
   .sel-cards{width:min(1020px,100%)}
   .sel-card{width:min(470px,94vw);padding:18px}
-  .sel-card img.kling-portrait{height:342px;width:min(262px,78%)}
-  .sel-card.g2 img.kling-portrait{height:318px}
+  .sel-card img.kling-portrait{height:272px;width:min(216px,78%)}
+  .sel-card.g2 img.kling-portrait{height:252px}
   .bag-hero-head img{width:118px;height:157px}
   .parent-hero-thumb{width:112px;height:149px}
   .codex-card .c-img.kling-codex{height:228px}
@@ -1437,7 +1439,7 @@
   <div id="stats-backdrop"></div>
   <section id="stats-drawer" aria-label="能力與功能">
     <div class="drawer-head">
-      <div class="hero-chip"><span class="name" id="hud-hero-name">小四勇者</span><span class="hud-map" id="hud-map">星落鎮周邊</span><span class="form">星痕覺醒中</span></div>
+      <div class="hero-chip"><span class="name" id="hud-hero-name">小學四年級勇者</span><span class="hud-map" id="hud-map">星落鎮周邊</span><span class="form">星痕覺醒中</span></div>
       <button id="btn-stats-close" type="button" aria-label="關閉能力面板">×</button>
     </div>
     <div class="stats-grid">
@@ -1487,7 +1489,7 @@
   <div id="hint">
     <span class="touch-hint"><b>平板操作：</b>左下搖桿移動、右側大按鈕互動。走近道具店、鐵匠工坊（西南綠頂小屋）、秘笈書庫、怪物（看 Lv 與挑戰題比例挑）、今日怪物或古樹後按「互動」。地圖東邊出口通往下一張地圖（打倒本圖精英才解鎖），西邊出口往回走；中央大路是安全通道，走路經過怪物不會開戰，要挑戰請點怪物本體，或走近後按「互動」。新地圖的營地可傳送回星落鎮回滿 HP／MP。</span>
     <span class="pc-hint"><b>電腦操作：</b>右鍵點地面移動（按住右鍵持續移動）、左鍵點道具店／鐵匠工坊／秘笈書庫／怪物／出口／營地互動（Lv 越高挑戰題越多），WASD 或方向鍵也能走。東邊出口往下一張地圖（打倒本圖精英／首領＋4隻其他怪物解鎖）、西邊往回，營地傳送回星落鎮回滿。中央大路是安全通道，路過怪物不會開戰，左鍵點怪物本體才挑戰。</span>
-小二／小四勇者存檔分開保存在這台裝置，輪流玩不互蓋。戰鬥之間 HP／MP 保留不回復，走回星落鎮城內自動回滿。
+小學二年級勇者／小學四年級勇者存檔分開保存在這台裝置，輪流玩不互蓋。戰鬥之間 HP／MP 保留不回復，走回星落鎮城內自動回滿。
   </div>
   </section>
 
@@ -1694,7 +1696,7 @@
 <div id="battle-overlay" role="dialog" aria-label="戰鬥">
   <div id="battle-top">
     <div class="nameplate hero" id="hero-plate">
-      <div class="fname"><span id="b-hero-name">小四勇者</span> <span id="b-hero-form" style="font-size:12px;color:#8be9ff"></span></div>
+      <div class="fname"><span id="b-hero-name">小學四年級勇者</span> <span id="b-hero-form" style="font-size:12px;color:#8be9ff"></span></div>
       <div class="fhp"><i id="b-hero-hp-ghost"></i><i id="b-hero-hp"></i></div>
       <div class="fhp-num" id="b-hero-hp-num"></div>
       <div class="fmp"><i id="b-hero-mp"></i></div>
@@ -1891,28 +1893,30 @@
 <!-- 開場選擇勇者 -->
 <div id="map-transition" aria-hidden="true"><p class="mt-name" id="mt-name">迷霧森林</p><p class="mt-sub" id="mt-sub"></p></div>
 
-<div id="select-overlay" role="dialog" aria-label="選擇勇者">
-  <h2>選擇勇者</h2>
-  <p class="sel-sub">題目難度跟著勇者年級走，怪物強弱看區域推薦等級。<br>兩位勇者的存檔分開保存，同一台平板輪流玩不互蓋。</p>
+<div id="select-overlay" role="dialog" aria-label="先選小學年級，再選勇者">
+  <h2>先選小學年級</h2>
+  <p class="sel-sub">你要用小學幾年級的勇者出發？題目難度跟著勇者年級走，怪物強弱看區域推薦等級。<br>小學二年級勇者與小學四年級勇者的存檔分開保存，同一台平板輪流玩不互蓋。</p>
   <button class="install-entry" id="btn-install-sel" type="button">📲 安裝成 App（全螢幕、沒有網址列）</button>
   <p class="install-note">裝到手機／平板主畫面，點圖示就直接全螢幕玩，不用再開瀏覽器。</p>
   <div class="sel-cards">
     <button class="sel-card g2" id="sel-g2" type="button">
-      <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小二勇者正常狀態：深藍頭髮帶銀色挑染、琥珀色眼睛、藍色圍巾與皮甲，持劍迎戰">
-      <h3>小二勇者</h3>
-      <p>以小三程度為主的題目（怪物等級越高，小三題越多）<br>5 個選項、先選再確定作答，答錯就被攻擊（普通難度基礎傷害＝最大 HP 的 9%，精英 15%，首領 19%，連錯怒氣最高 ×1.6，單回合上限 25%；家長頁可調難度）<br>推薦先打 Lv.1 區域</p>
+      <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小學二年級勇者正常狀態：深藍頭髮帶銀色挑染、琥珀色眼睛、藍色圍巾與皮甲，持劍迎戰">
+      <h3>小學二年級勇者</h3>
+      <span class="sel-grade">適合：小學二年級</span>
+      <p>題目難度：以小學三年級程度為主（怪物等級越高，三年級題越多）<br>科目：數學・國語古詩・英文，另有每日夜讀 3 題<br>5 個選項、先選再確定作答，答錯就被攻擊（普通難度基礎傷害＝最大 HP 的 9%，精英 15%，首領 19%，連錯怒氣最高 ×1.6，單回合上限 25%；家長頁可調難度）<br>推薦先打 Lv.1 區域</p>
       <p class="sel-save" id="sel-g2-save"></p>
-      <span class="sel-go">用小二勇者出發</span>
+      <span class="sel-go">用小學二年級勇者出發</span>
     </button>
     <button class="sel-card g4" id="sel-g4" type="button">
-      <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小四勇者正常狀態：深藍頭髮帶銀色挑染、琥珀色眼睛、藍色圍巾與皮甲，腰間掛星星吊飾">
-      <h3>小四勇者</h3>
-      <p>小四程度題目（數學最高小五）<br>5 個選項、先選再確定作答，答錯就被攻擊<br>可挑戰 Lv.2 區域今日怪物</p>
+      <img class="kling-portrait" src="assets/img-761a1f532c94.webp" alt="小學四年級勇者正常狀態：深藍頭髮帶銀色挑染、琥珀色眼睛、藍色圍巾與皮甲，腰間掛星星吊飾">
+      <h3>小學四年級勇者</h3>
+      <span class="sel-grade">適合：小學四年級</span>
+      <p>題目難度：小學四年級程度（數學最高到小學五年級）<br>科目：數學・國語古詩・英文，另有每日夜讀 5 題<br>5 個選項、先選再確定作答，答錯就被攻擊<br>可挑戰 Lv.2 區域今日怪物</p>
       <p class="sel-save" id="sel-g4-save"></p>
-      <span class="sel-go">用小四勇者出發</span>
+      <span class="sel-go">用小學四年級勇者出發</span>
     </button>
   </div>
-  <p class="build-version" id="build-version-sel">版本 v1175（PWA App 安裝版）</p>
+  <p class="build-version" id="build-version-sel">版本 v1176（年級選擇說明版）</p>
 </div>
 
 <!-- v1175 安裝 App 教學 -->
@@ -3539,10 +3543,11 @@ function dateLabel(){
 }
 
 /* ================= 雙勇者存檔（兩把 localStorage key 分開） ================= */
-var BUILD_VERSION="v1175"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
+var BUILD_VERSION="v1176"; /* 畫面角落版本號：選擇勇者頁底部＋家長頁，判斷公開版是否已更新（與存檔格式版本分開） */
 var GRADE="g4",saveReady=false;
 var SAVE_KEY={g2:"xiao-si-rpg-save-grade2-v1",g4:"xiao-si-rpg-save-grade4-v1"};
-var GRADE_NAME={g2:"小二勇者",g4:"小四勇者"};
+var GRADE_NAME={g2:"小學二年級勇者",g4:"小學四年級勇者"}; /* v1176 顯示一律完整年級，不用小二／小四縮寫 */
+var GRADE_LABEL={g2:"小學二年級",g4:"小學四年級"};
 var P={x:195,y:292,dir:1,face:"side",moving:false,walkT:0,
   level:1,exp:0,coins:150,hp:100,mp:100,atkBase:18,defBase:10,spdBase:12,
   awakened:false,awakenOff:false,rescueChecked:true,rescueV2:true,rescueDebug:""};
@@ -4886,7 +4891,9 @@ function restoreSnapshot(g,snapId){
 function exportBackup(){
   if(saveReady&&!TEST_MODE[GRADE])saveGame();
   var payload={exportedAt:new Date().toISOString(),gameVersion:BUILD_VERSION,
-    saveFormatVersion:SAVE_FORMAT_VERSION,saves:{},snapshots:{},upgradeSnapshots:{},
+    saveFormatVersion:SAVE_FORMAT_VERSION,
+    heroGrades:{g2:GRADE_LABEL.g2,g4:GRADE_LABEL.g4},
+    saves:{},snapshots:{},upgradeSnapshots:{},
     anomalies:saveAnomalies()};
   ["g2","g4"].forEach(function(g){
     var raw=null;try{raw=localStorage.getItem(SAVE_KEY[g]);}catch(e){}
@@ -4902,18 +4909,39 @@ function exportBackup(){
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},4000);
 }
-/* 匯入備份檔（v1175）：把匯出的兩位勇者存檔搬進目前裝置／App。
+/* 匯入備份檔（v1175，v1176 年級歸位）：把匯出的兩位勇者存檔搬進目前裝置／App。
    沿用快照還原的保護：匯入前先另存目前進度快照、較新格式不覆寫、驗證寫入。
-   主要用途：iOS 加入主畫面後存檔容器與 Safari 分開，用備份檔搬進度。 */
+   主要用途：iOS 加入主畫面後存檔容器與 Safari 分開，用備份檔搬進度。
+   年級歸位：優先看備份裡的年級標籤（heroGrades／gradeName），再看 key 別名
+   （g2／grade2／二年級、g4／grade4／四年級）；雲端版 Lv.93 那份標示為
+   小學二年級，必定寫入小學二年級勇者的存檔 key，不會跑到四年級。
+   同一年級出現兩份時只收第一份，另一份略過，避免互相覆寫。 */
+function backupGradeOf(key,obj,payload){
+  var label=(payload.heroGrades&&payload.heroGrades[key])
+    ||(obj&&(obj.gradeName||obj.heroGrade||obj.gradeLabel))||"";
+  var t=String(label),k=String(key).toLowerCase();
+  if(t.indexOf("二年級")>=0||/^g2$|^grade\s*-?\s*2$/i.test(t))return "g2";
+  if(t.indexOf("四年級")>=0||/^g4$|^grade\s*-?\s*4$/i.test(t))return "g4";
+  if(k==="g2"||k==="grade2"||k==="grade-2"||k.indexOf("二年級")>=0)return "g2";
+  if(k==="g4"||k==="grade4"||k==="grade-4"||k.indexOf("四年級")>=0)return "g4";
+  return null;
+}
 function importBackup(payload){
   if(!payload||typeof payload!=="object"||!payload.saves||typeof payload.saves!=="object")
     return {ok:false,msg:"這不是遊戲的備份檔（找不到存檔內容），沒有更動任何進度。"};
   var fmt=Number(payload.saveFormatVersion)||0;
   if(fmt>SAVE_FORMAT_VERSION)
     return {ok:false,msg:"這份備份是較新格式 v"+fmt+"，這個版本不能匯入，沒有更動任何進度。"};
-  var done=[],skipped=[];
-  for(var i=0;i<2;i++){
-    var g=["g2","g4"][i],obj=payload.saves[g];
+  var done=[],skipped=[],seenGrade={};
+  var entries=Object.keys(payload.saves).map(function(key){
+    return {key:key,obj:payload.saves[key],
+      grade:backupGradeOf(key,payload.saves[key],payload)};
+  }).filter(function(e){return e.grade;})
+    .sort(function(a,b){return a.grade<b.grade?-1:1;});
+  for(var i=0;i<entries.length;i++){
+    var g=entries[i].grade,obj=entries[i].obj;
+    if(seenGrade[g]){skipped.push(GRADE_NAME[g]);continue;}
+    seenGrade[g]=true;
     if(!obj||typeof obj!=="object"||Array.isArray(obj)||obj._corruptRaw){skipped.push(GRADE_NAME[g]);continue;}
     if(SAVE_CONFLICT[g]||testEnabledFor(g)){skipped.push(GRADE_NAME[g]);continue;}
     var objFmt=(obj._meta&&Number(obj._meta.formatVersion))||fmt||SAVE_FORMAT_VERSION;
@@ -4933,14 +4961,16 @@ function importBackup(payload){
     if(!writeSaveVerified(g,JSON.parse(newText),{force:true,keepLastPlayed:true})){
       SAVE_STATE[g]=prevState;skipped.push(GRADE_NAME[g]);continue;
     }
-    done.push(GRADE_NAME[g]);
+    done.push(GRADE_NAME[g]+"（Lv."+Math.max(1,Math.floor(Number(obj.level))||1)+"）");
   }
   if(done.length&&saveReady){
     applySave(readSave(GRADE));
     ensureMapAssets(CUR_MAP);refreshQuests();updateHUD();syncBattleHero();
   }
   if(!done.length)
-    return {ok:false,msg:"備份檔裡沒有可匯入的存檔（"+skipped.join("、")+"略過），沒有更動任何進度。"};
+    return {ok:false,msg:"備份檔裡沒有可匯入的存檔"
+      +(skipped.length?"（"+skipped.join("、")+"略過）":"（找不到小學二年級／小學四年級勇者的存檔）")
+      +"，沒有更動任何進度。"};
   return {ok:true,msg:"已匯入 "+done.join("、")+" 的進度"
     +(skipped.length?"（"+skipped.join("、")+"略過）":"")
     +"。匯入前的進度已另存快照，可在家長頁還原。"};
@@ -5318,8 +5348,8 @@ function refreshSelectSummaries(){
     var has=false;
     try{has=!!localStorage.getItem(SAVE_KEY[g])}catch(e){}
     el.textContent=has
-      ?"存檔："+(d.mapIdx>0?MAPS[clamp(Math.floor(d.mapIdx)||0,0,3)].name+"・":"")+"Lv."+d.level+"・金幣 "+d.coins+"・★ "+(d.learn?d.learn.stars:0)+"・圖鑑 "+codexDefeatedCount(d.codex)+"/"+CODEX_IDS.length
-      :"新存檔，從 Lv.1 開始";
+      ?"目前進度：Lv."+d.level+(d.mapIdx>0?"・"+MAPS[clamp(Math.floor(d.mapIdx)||0,0,3)].name:"")+"・金幣 "+d.coins+"・★ "+(d.learn?d.learn.stars:0)+"・圖鑑 "+codexDefeatedCount(d.codex)+"/"+CODEX_IDS.length
+      :"目前進度：新存檔，從 Lv.1 開始";
     if(has){
       var np=nightPassageForDate(g,todayKey()),nt=d.nightTask||{};
       var dr=normalizeDailyReward(d.dailyReward||defaultDailyReward());
@@ -9769,7 +9799,7 @@ function unitSectionHtml(data){
       +SUBJECT_LABEL[subj]+"單元</summary>"+rows+"</details>";
   });
   html+='<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝）</button></div>'
+    +'<button type="button" class="preview-btn" id="btn-selftest">執行自測（題庫＋雙分頁＋戰鬥黃金基準＋戰鬥畫面＋敵人技能＋圖鑑＋輪5新題＋輪7寶物保底隱藏＋輪8合成＋輪9每日獎勵＋輪10首領三階段＋輪11掉落回血＋輪12經濟題庫防重星神平衡＋v1169英文考試範圍＋v1170新地圖平衡＋v1171變身隱藏合成＋v1172四形態新造型＋v1173 Kling主圖＋v1174能力抽屜＋v1175 PWA安裝＋v1176年級選擇）</button></div>'
     +'<div id="selftest-result"></div></div>';
   return html;
 }
@@ -10583,7 +10613,7 @@ function runSelfTests(){
     !!swordEl6&&swordEl6.style.display==="none"&&!!weaponEl6
     &&parentNorm.g2.insight&&parentNorm.g4.insight
     &&!parentNormOff.g2.insight&&parentNormOff.g4.insight
-    &&BUILD_VERSION==="v1175",
+    &&BUILD_VERSION==="v1176",
     "v1163勇者素材換未裁切版（披風/翅膀/劍尖/劍光弧完整、留透明邊距），劍尖疊圖已停用；"
     +"武器圖示以舞台高度cqh定位；家長看穿設定無紀錄預設開啟、雙勇者各自獨立，舊存檔不洗檔");
 
@@ -10602,7 +10632,7 @@ function runSelfTests(){
     &&$("stats-drawer").contains($("st-atk"))&&!$("hud").contains($("st-atk"))
     &&$("hud").contains($("hud-lv"))&&$("hud").contains($("hp-fill"))
     &&$("hud").contains($("st-coin"))&&$("hud").contains($("btn-fullscreen"))
-    &&BUILD_VERSION==="v1175",
+    &&BUILD_VERSION==="v1176",
     "上方只留等級/HP/MP小條/金幣/全螢幕/能力按鈕；攻擊防禦速度等詳細值收進固定浮層抽屜，"
     +"展開不擠壓舞台，開關偏好另存UI key、不動勇者存檔");
   check("PWA App安裝（v1175）",
@@ -10611,9 +10641,22 @@ function runSelfTests(){
     &&!!document.querySelector('meta[name="apple-mobile-web-app-capable"]')
     &&!!$("btn-install")&&!!$("btn-install-sel")&&!!$("install-overlay")
     &&typeof isStandaloneApp==="function"&&typeof syncInstallUI==="function"
-    &&BUILD_VERSION==="v1175",
+    &&BUILD_VERSION==="v1176",
     "manifest（繁中名稱/fullscreen/橫向/192+512圖示）＋iOS主畫面設定＋中文安裝按鈕與教學；"
     +"安卓觸發beforeinstallprompt、iOS顯示分享加入主畫面步驟、standalone開啟自動隱藏安裝提示並填滿安全區；不改存檔key");
+  check("年級選擇說明（v1176）",
+    GRADE_NAME.g2==="小學二年級勇者"&&GRADE_NAME.g4==="小學四年級勇者"
+    &&SAVE_KEY.g2==="xiao-si-rpg-save-grade2-v1"
+    &&SAVE_KEY.g4==="xiao-si-rpg-save-grade4-v1"
+    &&backupGradeOf("g2",{level:93},{heroGrades:{g2:"小學二年級"}})==="g2"
+    &&backupGradeOf("grade2",{level:93},{})==="g2"
+    &&backupGradeOf("g4",{level:1},{heroGrades:{g4:"小學四年級"}})==="g4"
+    &&backupGradeOf("save",{gradeName:"小學二年級勇者",level:93},{})==="g2"
+    &&!!$("sel-g2")&&$("sel-g2").textContent.indexOf("小學二年級勇者")>=0
+    &&!!$("sel-g4")&&$("sel-g4").textContent.indexOf("小學四年級勇者")>=0
+    &&BUILD_VERSION==="v1176",
+    "首頁先選小學年級，卡片標示適合年級／題目難度／科目／目前進度；"
+    +"存檔 key 不變不洗檔；雲端 Lv.93 依年級標籤歸入小學二年級勇者，匯入訊息列完整年級與等級");
   var fdCheck=runFirstDropScenarioChecks();
   check("掉落保底測試情境（v1166）",
     fdCheck.pass&&!!SCENARIO_DEFS["first-drop"]
@@ -10705,7 +10748,7 @@ function runSelfTests(){
     &&clampTreasure.pity.stormeagle===2&&!clampTreasure.questCleared
     &&clampTreasure.condWins===5&&!!clampTreasure.futureField
     &&!!defaultSave().treasure&&!!SAVE_KNOWN_TOP.treasure
-    &&!!snapshot().treasure&&BUILD_VERSION==="v1175",
+    &&!!snapshot().treasure&&BUILD_VERSION==="v1176",
     "舊存檔無treasure欄位自動補預設不洗檔；精英寶物改45%＋3次保底（未掉計數+1）；"
     +"保底計數夾限0~3、未知欄位保留；升級前快照照舊");
 
@@ -10785,7 +10828,7 @@ function runSelfTests(){
     &&oldCraft.fails===0&&oldCraft.total===0
     &&clampCraft.fails===CRAFT_FAIL_PITY&&clampCraft.total===7&&!!clampCraft.futureField
     &&!!defaultSave().craft&&!!SAVE_KNOWN_TOP.craft&&!!snapshot().craft
-    &&BUILD_VERSION==="v1175",
+    &&BUILD_VERSION==="v1176",
     "已擁有稀有裝備不重複合成、不扣材料；舊存檔無 craft 欄位補預設不洗檔，"
     +"材料數量原樣保留，升級前快照照舊（版本變更觸發）");
 
@@ -10889,7 +10932,7 @@ function runSelfTests(){
     &&drClamp.chestLog.length===1&&drClamp.chestsOpened===1
     &&!!drClamp.futureField
     &&!!defaultSave().dailyReward&&!!SAVE_KNOWN_TOP.dailyReward
-    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1175",
+    &&!!snapshot().dailyReward&&BUILD_VERSION==="v1176",
     "舊存檔無dailyReward補預設不洗檔、夜讀歷史保留、從本版開始累計；"
     +"升級當天夜讀已完成補計今天1天、往回日期不計；進度夾限0~4、"
     +"日期去重、寶箱編號去重、未知欄位保留；升級前快照照舊（版本變更觸發）");
@@ -10975,7 +11018,7 @@ function runSelfTests(){
     !!SCENARIO_DEFS.boss3&&SCENARIO_DEFS.boss3.monsterId==="lion"
     &&scenarioQuestions().length===14
     &&!!defaultSave().boss3&&!!SAVE_KNOWN_TOP.boss3
-    &&!!snapshot().boss3&&BUILD_VERSION==="v1175",
+    &&!!snapshot().boss3&&BUILD_VERSION==="v1176",
     "家長頁「首領三階段」情境14題（情境標記不寫正式存檔、不影響進度與寶珠掉落保底）；"
     +"舊存檔無boss3補預設第1階段、升級前快照照舊（版本變更觸發）");
   /* ===== 輪11 難度與尋寶（v1166）自測 ===== */
@@ -11094,7 +11137,7 @@ function runSelfTests(){
     &&!!snapshot().drops&&!!snapshot().hidden11
     &&normalizeDrops(undefined).treasurePity.lion===0
     &&normalizeHidden11(undefined).catKey===false
-    &&BUILD_VERSION==="v1175",
+    &&BUILD_VERSION==="v1176",
     "舊存檔無drops/hidden11自動補預設不洗檔；已取得舊裝備不回收；升級前快照照舊");
   /* ===== 古詩白話題歧義修正（v1167）自測 =====
      白話同時涵蓋上下兩句、只問一句者，題幹只留正解那一句的白話；
@@ -11111,7 +11154,7 @@ function runSelfTests(){
   check("古詩白話題歧義修正（v1167）",
     poemFixOk&&!!n2p27&&n2p27.answer==="誰言寸草心"
     &&n2p27.options.indexOf("報得三春暉")>=0
-    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1175",
+    &&"報得三春暉"!==n2p27.answer&&BUILD_VERSION==="v1176",
     "n2p27題幹只問「誰說小草的心」，正解誰言寸草心判對、報得三春暉判錯；"
     +"同類n2p16/n2p19/n2p24題幹只留正解句白話，選項與判分不變");
   /* ===== 輪12 經濟＋題庫＋防重複自測 ===== */
@@ -14659,7 +14702,8 @@ function saveSectionHtml(){
     +'<button type="button" class="preview-btn" id="btn-export-backup">匯出備份檔（兩位勇者＋快照）</button>'
     +'<button type="button" class="preview-btn" id="btn-import-backup">匯入備份檔（搬進度到這台／App）</button>'
     +'<input type="file" id="import-backup-file" accept=".json,application/json" style="display:none"></div>'
-    +'<p class="save-note">還原前會先把目前進度另存成快照，並顯示還原前／後對照；'
+    +'<p class="save-note">雲端版匯出的備份檔：高等級那份（例如 Lv.93）是<b>小學二年級勇者</b>，匯入時會歸入小學二年級勇者，不會跑到小學四年級勇者；匯入完成訊息會列出每位勇者的年級與等級，請對照確認。'
+    +'還原前會先把目前進度另存成快照，並顯示還原前／後對照；'
     +'較新格式的存檔不會被這個版本覆寫。清除存檔時快照仍保留，可在此還原。</p></div>';
 }
 function wireSaveSection(){
@@ -14737,8 +14781,8 @@ function renderParentBox(){
     '<img class="kling-portrait parent-hero-thumb" src="assets/img-761a1f532c94.webp" alt="目前查看勇者的正常狀態立繪">'
     +'<h3>家長看：收集與學習進度</h3>'
     +'<div class="parent-tabs">'
-    +'<button type="button" data-parent="g2" class="'+(parentGrade==="g2"?"on":"")+'">小二勇者</button>'
-    +'<button type="button" data-parent="g4" class="'+(parentGrade==="g4"?"on":"")+'">小四勇者</button>'
+    +'<button type="button" data-parent="g2" class="'+(parentGrade==="g2"?"on":"")+'">小學二年級勇者</button>'
+    +'<button type="button" data-parent="g4" class="'+(parentGrade==="g4"?"on":"")+'">小學四年級勇者</button>'
     +'</div>'
     +GRADE_NAME[parentGrade]+"：目前在"+MAPS[clamp(Math.floor(Number(data.mapIdx))||0,0,3)].name
     +"・Lv."+data.level+"・金幣 "+data.coins
