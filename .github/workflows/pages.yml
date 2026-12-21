@@ -1,0 +1,49 @@
+name: Deploy GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site (decode base64 assets)
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, shutil
+          os.makedirs("_site/assets", exist_ok=True)
+          for name in ("index.html", "manifest.webmanifest", "sw.js"):
+              shutil.copy(name, f"_site/{name}")
+          for f in os.listdir("assets"):
+              if f.endswith(".b64"):
+                  data = base64.b64decode(open(f"assets/{f}").read())
+                  open(f"_site/assets/{f[:-4]}", "wb").write(data)
+          for f in os.listdir("icons"):
+              if f.endswith(".b64"):
+                  data = base64.b64decode(open(f"icons/{f}").read())
+                  open(f"_site/{f[:-4]}", "wb").write(data)
+          aliases = json.load(open("aliases.json"))
+          for alias, target in aliases.items():
+              shutil.copy(f"_site/assets/{target}", f"_site/assets/{alias}")
+          open("_site/.nojekyll", "w").close()
+          print("site files:", sum(len(files) for _, _, files in os.walk("_site")))
+          PY
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
